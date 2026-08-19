@@ -1,0 +1,99 @@
+{
+  "application": "Contoso Commercial Lending Desk v3.8.2",
+  "capturedWith": "mono 6.x on Linux (golden artifacts for UI parity testing)",
+  "screens": [
+    {
+      "id": "main",
+      "title": "Contoso Commercial Lending Desk v3.8.2",
+      "screenshot": "01_main_form.png",
+      "source": "src/LendingDesk/Forms/MainForm.cs",
+      "controls": [
+        { "type": "Button", "text": "New Loan Application", "action": "opens loan-application screen" },
+        { "type": "Button", "text": "Pricing & Amortization", "action": "opens pricing screen" },
+        { "type": "Button", "text": "Borrower Lookup", "action": "opens borrower-lookup screen" },
+        { "type": "Button", "text": "Statements Export", "action": "opens statements screen" },
+        { "type": "StatusBar", "text": "connection + user indicator" }
+      ]
+    },
+    {
+      "id": "loan-application",
+      "title": "New Loan Application",
+      "screenshot": "03_loan_application_form.png",
+      "source": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+      "controls": [
+        { "type": "TextBox", "label": "Borrower ID", "required": true, "format": "integer" },
+        { "type": "ComboBox", "label": "Product", "options": ["TERM", "LOC", "EQUIP"] },
+        { "type": "TextBox", "label": "Loan Amount ($)", "required": true, "format": "decimal" },
+        { "type": "TextBox", "label": "Term (months)", "required": true, "format": "integer" },
+        { "type": "TextBox", "label": "Annual Income ($)", "required": true, "format": "decimal" },
+        { "type": "TextBox", "label": "Monthly Debt Svc ($)", "required": true, "format": "decimal" },
+        { "type": "TextBox", "label": "Credit Score", "required": true, "format": "integer" },
+        { "type": "TextBox", "label": "Collateral Value ($)", "required": true, "format": "decimal" },
+        { "type": "TextBox", "label": "Years in Business", "required": true, "format": "integer" },
+        { "type": "Button", "text": "Check Eligibility & Submit", "action": "runs eligibility rules; APPROVED FOR UNDERWRITING or DECLINED + reason; inserts LOAN_APPLICATION row on approval" },
+        { "type": "Label", "role": "result panel", "behaviors": ["shows DTI/LTV and estimated payment on approval", "shows decline reason on rejection", "green text on approval, red on decline"] }
+      ],
+      "validations": [
+        "numeric parse failure -> 'One or more fields contain invalid numbers.' message box",
+        "amount < 25,000 -> declined",
+        "amount > 5,000,000 -> declined (refer to Credit Committee)",
+        "term outside 12..max(product) -> declined (TERM 120, EQUIP 84, LOC 36)",
+        "credit score below product minimum -> declined (TERM 640, LOC 660, EQUIP 620)",
+        "DTI above cap -> declined (LOC 0.40, others 0.45)",
+        "collateral <= 0 -> declined",
+        "LTV above cap -> declined (TERM 0.90, EQUIP 0.85, LOC 0.80)",
+        "LOC with years in business < 2 -> declined"
+      ]
+    },
+    {
+      "id": "pricing",
+      "title": "Pricing & Amortization",
+      "screenshot": "02_pricing_form.png",
+      "source": "src/LendingDesk/Forms/PricingForm.cs",
+      "controls": [
+        { "type": "ComboBox", "label": "Product", "options": ["TERM", "LOC", "EQUIP"] },
+        { "type": "TextBox", "label": "Loan Amount ($)" },
+        { "type": "TextBox", "label": "Term (months)" },
+        { "type": "TextBox", "label": "Credit Score" },
+        { "type": "TextBox", "label": "LTV (0-1)" },
+        { "type": "TextBox", "label": "Deposit Balance ($)" },
+        { "type": "Button", "text": "Price Loan", "action": "computes rate, origination fee, monthly payment; fills amortization grid" },
+        { "type": "Label", "role": "Rate result" },
+        { "type": "Label", "role": "Origination fee result" },
+        { "type": "Label", "role": "Monthly payment result" },
+        { "type": "TextBox", "label": "Days late" },
+        { "type": "Button", "text": "Late Fee (DB)", "action": "calls PKG_LENDING.CALC_LATE_FEE stored function" },
+        { "type": "Label", "role": "Late fee result" },
+        { "type": "DataGridView", "columns": ["Period", "Payment", "Interest", "Principal", "Balance"] }
+      ],
+      "knownQuirks": ["Late Fee button reuses the Loan Amount box as the payment amount (LEND-5102)"]
+    },
+    {
+      "id": "borrower-lookup",
+      "title": "Borrower Lookup",
+      "screenshot": "04_borrower_lookup_form.png",
+      "source": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+      "controls": [
+        { "type": "TextBox", "label": "Name or Tax ID", "behavior": "case-insensitive substring match" },
+        { "type": "Button", "text": "Search" },
+        { "type": "DataGridView", "columns": ["BORROWER_ID", "LEGAL_NAME", "TAX_ID", "CREDIT_SCORE", "DEPOSIT_BALANCE", "YEARS_IN_BUSINESS", "ACTIVE_LOANS"] },
+        { "type": "Label", "role": "pre-qualification hint", "behaviors": [">=660: TERM, LOC, EQUIP", "640-659: TERM, EQUIP", "620-639: EQUIP only", "<620: none - refer to special assets"] }
+      ],
+      "knownQuirks": ["pre-qualification thresholds duplicated from LoanApplicationForm (LEND-3987)"]
+    },
+    {
+      "id": "statements",
+      "title": "Statements Export",
+      "screenshot": "05_statements_form.png",
+      "source": "src/LendingDesk/Forms/StatementsForm.cs",
+      "controls": [
+        { "type": "TextBox", "label": "Loan ID" },
+        { "type": "Button", "text": "Load Schedule", "action": "loads PAYMENT_SCHEDULE rows" },
+        { "type": "Button", "text": "Export CSV", "action": "writes schedule CSV to temp path" },
+        { "type": "Button", "text": "Payoff Quote (DB)", "action": "calls PKG_LENDING.GET_PAYOFF_AMOUNT stored function" },
+        { "type": "DataGridView", "columns": ["PERIOD_NO", "DUE_DATE", "PAYMENT_AMT", "INTEREST_AMT", "PRINCIPAL_AMT", "BALANCE_AFTER"] },
+        { "type": "Label", "role": "payoff result" }
+      ]
+    }
+  ]
+}
