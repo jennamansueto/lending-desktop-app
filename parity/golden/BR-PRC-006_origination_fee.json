@@ -10,6 +10,30 @@
   {
     "ruleId": "BR-PRC-006",
     "input": {
+      "amount": 39999.0,
+      "productType": "TERM"
+    },
+    "expected": 500.0
+  },
+  {
+    "ruleId": "BR-PRC-006",
+    "input": {
+      "amount": 40000.0,
+      "productType": "TERM"
+    },
+    "expected": 500.0
+  },
+  {
+    "ruleId": "BR-PRC-006",
+    "input": {
+      "amount": 40001.0,
+      "productType": "TERM"
+    },
+    "expected": 500.0
+  },
+  {
+    "ruleId": "BR-PRC-006",
+    "input": {
       "amount": 46666.0,
       "productType": "TERM"
     },
@@ -26,10 +50,26 @@
   {
     "ruleId": "BR-PRC-006",
     "input": {
+      "amount": 49999.0,
+      "productType": "TERM"
+    },
+    "expected": 500.0
+  },
+  {
+    "ruleId": "BR-PRC-006",
+    "input": {
       "amount": 50000.0,
       "productType": "TERM"
     },
     "expected": 500.00
+  },
+  {
+    "ruleId": "BR-PRC-006",
+    "input": {
+      "amount": 50001.0,
+      "productType": "TERM"
+    },
+    "expected": 500.01
   },
   {
     "ruleId": "BR-PRC-006",
@@ -90,6 +130,30 @@
   {
     "ruleId": "BR-PRC-006",
     "input": {
+      "amount": 39999.0,
+      "productType": "LOC"
+    },
+    "expected": 350.0
+  },
+  {
+    "ruleId": "BR-PRC-006",
+    "input": {
+      "amount": 40000.0,
+      "productType": "LOC"
+    },
+    "expected": 350.0
+  },
+  {
+    "ruleId": "BR-PRC-006",
+    "input": {
+      "amount": 40001.0,
+      "productType": "LOC"
+    },
+    "expected": 350.0
+  },
+  {
+    "ruleId": "BR-PRC-006",
+    "input": {
       "amount": 46666.0,
       "productType": "LOC"
     },
@@ -106,10 +170,26 @@
   {
     "ruleId": "BR-PRC-006",
     "input": {
+      "amount": 49999.0,
+      "productType": "LOC"
+    },
+    "expected": 374.99
+  },
+  {
+    "ruleId": "BR-PRC-006",
+    "input": {
       "amount": 50000.0,
       "productType": "LOC"
     },
     "expected": 375.00
+  },
+  {
+    "ruleId": "BR-PRC-006",
+    "input": {
+      "amount": 50001.0,
+      "productType": "LOC"
+    },
+    "expected": 375.01
   },
   {
     "ruleId": "BR-PRC-006",
@@ -170,6 +250,30 @@
   {
     "ruleId": "BR-PRC-006",
     "input": {
+      "amount": 39999.0,
+      "productType": "EQUIP"
+    },
+    "expected": 500.0
+  },
+  {
+    "ruleId": "BR-PRC-006",
+    "input": {
+      "amount": 40000.0,
+      "productType": "EQUIP"
+    },
+    "expected": 500.00
+  },
+  {
+    "ruleId": "BR-PRC-006",
+    "input": {
+      "amount": 40001.0,
+      "productType": "EQUIP"
+    },
+    "expected": 500.01
+  },
+  {
+    "ruleId": "BR-PRC-006",
+    "input": {
       "amount": 46666.0,
       "productType": "EQUIP"
     },
@@ -186,10 +290,26 @@
   {
     "ruleId": "BR-PRC-006",
     "input": {
+      "amount": 49999.0,
+      "productType": "EQUIP"
+    },
+    "expected": 624.99
+  },
+  {
+    "ruleId": "BR-PRC-006",
+    "input": {
       "amount": 50000.0,
       "productType": "EQUIP"
     },
     "expected": 625.00
+  },
+  {
+    "ruleId": "BR-PRC-006",
+    "input": {
+      "amount": 50001.0,
+      "productType": "EQUIP"
+    },
+    "expected": 625.01
   },
   {
     "ruleId": "BR-PRC-006",
