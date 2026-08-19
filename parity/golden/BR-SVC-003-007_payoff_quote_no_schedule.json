@@ -1,0 +1,278 @@
+[
+  {
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
+    "input": {
+      "loanId": 9001,
+      "asOf": "2022-06-14",
+      "loanState": {
+        "principal": 250000.0,
+        "annualRate": 0.0,
+        "termMonths": 60,
+        "fundedDate": "2022-06-15",
+        "scheduleRows": 0,
+        "firstDueDate": null,
+        "lastDueDate": null
+      }
+    },
+    "expected": 250000.0
+  },
+  {
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
+    "input": {
+      "loanId": 9001,
+      "asOf": "2022-06-15",
+      "loanState": {
+        "principal": 250000.0,
+        "annualRate": 0.0,
+        "termMonths": 60,
+        "fundedDate": "2022-06-15",
+        "scheduleRows": 0,
+        "firstDueDate": null,
+        "lastDueDate": null
+      }
+    },
+    "expected": 250000.0
+  },
+  {
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
+    "input": {
+      "loanId": 9001,
+      "asOf": "2022-06-16",
+      "loanState": {
+        "principal": 250000.0,
+        "annualRate": 0.0,
+        "termMonths": 60,
+        "fundedDate": "2022-06-15",
+        "scheduleRows": 0,
+        "firstDueDate": null,
+        "lastDueDate": null
+      }
+    },
+    "expected": 250000.0
+  },
+  {
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
+    "input": {
+      "loanId": 9001,
+      "asOf": "2022-07-15",
+      "loanState": {
+        "principal": 250000.0,
+        "annualRate": 0.0,
+        "termMonths": 60,
+        "fundedDate": "2022-06-15",
+        "scheduleRows": 0,
+        "firstDueDate": null,
+        "lastDueDate": null
+      }
+    },
+    "expected": 250000.0
+  },
+  {
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
+    "input": {
+      "loanId": 9001,
+      "asOf": "2023-06-15",
+      "loanState": {
+        "principal": 250000.0,
+        "annualRate": 0.0,
+        "termMonths": 60,
+        "fundedDate": "2022-06-15",
+        "scheduleRows": 0,
+        "firstDueDate": null,
+        "lastDueDate": null
+      }
+    },
+    "expected": 250000.0
+  },
+  {
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
+    "input": {
+      "loanId": 9001,
+      "asOf": "2023-07-20",
+      "loanState": {
+        "principal": 250000.0,
+        "annualRate": 0.0,
+        "termMonths": 60,
+        "fundedDate": "2022-06-15",
+        "scheduleRows": 0,
+        "firstDueDate": null,
+        "lastDueDate": null
+      }
+    },
+    "expected": 250000.0
+  },
+  {
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
+    "input": {
+      "loanId": 9002,
+      "asOf": "2022-06-14",
+      "loanState": {
+        "principal": 300000.0,
+        "annualRate": 7.5,
+        "termMonths": 60,
+        "fundedDate": "2022-06-15",
+        "scheduleRows": 0,
+        "firstDueDate": null,
+        "lastDueDate": null
+      }
+    },
+    "expected": 300150.0
+  },
+  {
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
+    "input": {
+      "loanId": 9002,
+      "asOf": "2022-06-15",
+      "loanState": {
+        "principal": 300000.0,
+        "annualRate": 7.5,
+        "termMonths": 60,
+        "fundedDate": "2022-06-15",
+        "scheduleRows": 0,
+        "firstDueDate": null,
+        "lastDueDate": null
+      }
+    },
+    "expected": 300150.0
+  },
+  {
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
+    "input": {
+      "loanId": 9002,
+      "asOf": "2022-06-16",
+      "loanState": {
+        "principal": 300000.0,
+        "annualRate": 7.5,
+        "termMonths": 60,
+        "fundedDate": "2022-06-15",
+        "scheduleRows": 0,
+        "firstDueDate": null,
+        "lastDueDate": null
+      }
+    },
+    "expected": 300211.64
+  },
+  {
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
+    "input": {
+      "loanId": 9002,
+      "asOf": "2022-07-15",
+      "loanState": {
+        "principal": 300000.0,
+        "annualRate": 7.5,
+        "termMonths": 60,
+        "fundedDate": "2022-06-15",
+        "scheduleRows": 0,
+        "firstDueDate": null,
+        "lastDueDate": null
+      }
+    },
+    "expected": 301999.32
+  },
+  {
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
+    "input": {
+      "loanId": 9002,
+      "asOf": "2023-06-15",
+      "loanState": {
+        "principal": 300000.0,
+        "annualRate": 7.5,
+        "termMonths": 60,
+        "fundedDate": "2022-06-15",
+        "scheduleRows": 0,
+        "firstDueDate": null,
+        "lastDueDate": null
+      }
+    },
+    "expected": 322650.0
+  },
+  {
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
+    "input": {
+      "loanId": 9002,
+      "asOf": "2023-07-20",
+      "loanState": {
+        "principal": 300000.0,
+        "annualRate": 7.5,
+        "termMonths": 60,
+        "fundedDate": "2022-06-15",
+        "scheduleRows": 0,
+        "firstDueDate": null,
+        "lastDueDate": null
+      }
+    },
+    "expected": 324807.53
+  }
+]

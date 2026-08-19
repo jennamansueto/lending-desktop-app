@@ -1,0 +1,232 @@
+[
+  {
+    "ruleIds": [
+      "BR-ELG-012"
+    ],
+    "input": {
+      "productType": "TERM",
+      "amount": "not-a-number",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "500000",
+      "yearsInBusiness": "10",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "VALIDATION_DIALOG",
+      "ResultText": null,
+      "ResultForeColor": null,
+      "DialogTitle": "Validation",
+      "DialogText": "One or more fields contain invalid numbers."
+    }
+  },
+  {
+    "ruleIds": [
+      "BR-ELG-012"
+    ],
+    "input": {
+      "productType": "TERM",
+      "amount": "",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "500000",
+      "yearsInBusiness": "10",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "VALIDATION_DIALOG",
+      "ResultText": null,
+      "ResultForeColor": null,
+      "DialogTitle": "Validation",
+      "DialogText": "One or more fields contain invalid numbers."
+    }
+  },
+  {
+    "ruleIds": [
+      "BR-ELG-012"
+    ],
+    "input": {
+      "productType": "TERM",
+      "amount": "100 000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "500000",
+      "yearsInBusiness": "10",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "VALIDATION_DIALOG",
+      "ResultText": null,
+      "ResultForeColor": null,
+      "DialogTitle": "Validation",
+      "DialogText": "One or more fields contain invalid numbers."
+    }
+  },
+  {
+    "ruleIds": [
+      "BR-ELG-012"
+    ],
+    "input": {
+      "productType": "TERM",
+      "amount": "100000",
+      "termMonths": "60.5",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "500000",
+      "yearsInBusiness": "10",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "VALIDATION_DIALOG",
+      "ResultText": null,
+      "ResultForeColor": null,
+      "DialogTitle": "Validation",
+      "DialogText": "One or more fields contain invalid numbers."
+    }
+  },
+  {
+    "ruleIds": [
+      "BR-ELG-012"
+    ],
+    "input": {
+      "productType": "TERM",
+      "amount": "100000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "",
+      "collateralValue": "500000",
+      "yearsInBusiness": "10",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "VALIDATION_DIALOG",
+      "ResultText": null,
+      "ResultForeColor": null,
+      "DialogTitle": "Validation",
+      "DialogText": "One or more fields contain invalid numbers."
+    }
+  },
+  {
+    "ruleIds": [
+      "BR-ELG-012"
+    ],
+    "input": {
+      "productType": "EQUIP",
+      "amount": "100000",
+      "termMonths": "60",
+      "annualIncome": "abc",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "500000",
+      "yearsInBusiness": "10",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "VALIDATION_DIALOG",
+      "ResultText": null,
+      "ResultForeColor": null,
+      "DialogTitle": "Validation",
+      "DialogText": "One or more fields contain invalid numbers."
+    }
+  },
+  {
+    "ruleIds": [
+      "BR-ELG-012"
+    ],
+    "input": {
+      "productType": "EQUIP",
+      "amount": "100000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "$500,000",
+      "yearsInBusiness": "10",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "VALIDATION_DIALOG",
+      "ResultText": null,
+      "ResultForeColor": null,
+      "DialogTitle": "Validation",
+      "DialogText": "One or more fields contain invalid numbers."
+    }
+  },
+  {
+    "ruleIds": [
+      "BR-ELG-012"
+    ],
+    "input": {
+      "productType": "LOC",
+      "amount": "100000",
+      "termMonths": "36",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "500000",
+      "yearsInBusiness": "2.5",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "VALIDATION_DIALOG",
+      "ResultText": null,
+      "ResultForeColor": null,
+      "DialogTitle": "Validation",
+      "DialogText": "One or more fields contain invalid numbers."
+    }
+  },
+  {
+    "ruleIds": [
+      "BR-ELG-012"
+    ],
+    "input": {
+      "productType": "TERM",
+      "amount": "100000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "500000",
+      "yearsInBusiness": "10",
+      "borrowerId": "n/a"
+    },
+    "expected": {
+      "Outcome": "VALIDATION_DIALOG",
+      "ResultText": null,
+      "ResultForeColor": null,
+      "DialogTitle": "Validation",
+      "DialogText": "One or more fields contain invalid numbers."
+    }
+  },
+  {
+    "ruleIds": [
+      "BR-ELG-012"
+    ],
+    "input": {
+      "productType": "TERM",
+      "amount": "oops",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "300",
+      "collateralValue": "500000",
+      "yearsInBusiness": "10",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "VALIDATION_DIALOG",
+      "ResultText": null,
+      "ResultForeColor": null,
+      "DialogTitle": "Validation",
+      "DialogText": "One or more fields contain invalid numbers."
+    }
+  }
+]
