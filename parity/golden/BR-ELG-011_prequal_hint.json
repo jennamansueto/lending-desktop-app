@@ -1,0 +1,134 @@
+[
+  {
+    "ruleId": "BR-ELG-011",
+    "input": {
+      "borrowerId": 9001,
+      "legalName": "ZZ PARITY PREQUAL SCORE 300",
+      "creditScore": 300,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "PrequalText": "Pre-qualified products: None — refer to special assets"
+    }
+  },
+  {
+    "ruleId": "BR-ELG-011",
+    "input": {
+      "borrowerId": 9002,
+      "legalName": "ZZ PARITY PREQUAL SCORE 619",
+      "creditScore": 619,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "PrequalText": "Pre-qualified products: None — refer to special assets"
+    }
+  },
+  {
+    "ruleId": "BR-ELG-011",
+    "input": {
+      "borrowerId": 9003,
+      "legalName": "ZZ PARITY PREQUAL SCORE 620",
+      "creditScore": 620,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "PrequalText": "Pre-qualified products: EQUIP only"
+    }
+  },
+  {
+    "ruleId": "BR-ELG-011",
+    "input": {
+      "borrowerId": 9004,
+      "legalName": "ZZ PARITY PREQUAL SCORE 621",
+      "creditScore": 621,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "PrequalText": "Pre-qualified products: EQUIP only"
+    }
+  },
+  {
+    "ruleId": "BR-ELG-011",
+    "input": {
+      "borrowerId": 9005,
+      "legalName": "ZZ PARITY PREQUAL SCORE 639",
+      "creditScore": 639,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "PrequalText": "Pre-qualified products: EQUIP only"
+    }
+  },
+  {
+    "ruleId": "BR-ELG-011",
+    "input": {
+      "borrowerId": 9006,
+      "legalName": "ZZ PARITY PREQUAL SCORE 640",
+      "creditScore": 640,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "PrequalText": "Pre-qualified products: TERM, EQUIP"
+    }
+  },
+  {
+    "ruleId": "BR-ELG-011",
+    "input": {
+      "borrowerId": 9007,
+      "legalName": "ZZ PARITY PREQUAL SCORE 641",
+      "creditScore": 641,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "PrequalText": "Pre-qualified products: TERM, EQUIP"
+    }
+  },
+  {
+    "ruleId": "BR-ELG-011",
+    "input": {
+      "borrowerId": 9008,
+      "legalName": "ZZ PARITY PREQUAL SCORE 659",
+      "creditScore": 659,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "PrequalText": "Pre-qualified products: TERM, EQUIP"
+    }
+  },
+  {
+    "ruleId": "BR-ELG-011",
+    "input": {
+      "borrowerId": 9009,
+      "legalName": "ZZ PARITY PREQUAL SCORE 660",
+      "creditScore": 660,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "PrequalText": "Pre-qualified products: TERM, LOC, EQUIP"
+    }
+  },
+  {
+    "ruleId": "BR-ELG-011",
+    "input": {
+      "borrowerId": 9010,
+      "legalName": "ZZ PARITY PREQUAL SCORE 661",
+      "creditScore": 661,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "PrequalText": "Pre-qualified products: TERM, LOC, EQUIP"
+    }
+  },
+  {
+    "ruleId": "BR-ELG-011",
+    "input": {
+      "borrowerId": 9011,
+      "legalName": "ZZ PARITY PREQUAL SCORE 850",
+      "creditScore": 850,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "PrequalText": "Pre-qualified products: TERM, LOC, EQUIP"
+    }
+  }
+]
