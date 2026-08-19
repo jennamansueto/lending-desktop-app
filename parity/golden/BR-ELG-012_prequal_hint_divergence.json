@@ -1,0 +1,191 @@
+[
+  {
+    "ruleId": "BR-ELG-012",
+    "input": {
+      "borrowerId": 9020,
+      "legalName": "ZZ PARITY DIVERGENCE YIB 0",
+      "creditScore": 700,
+      "yearsInBusiness": 0,
+      "productType": "LOC",
+      "amount": "80000",
+      "termMonths": "36",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "collateralValue": "200000"
+    },
+    "expected": {
+      "BorrowerLookupFormPrequalText": "Pre-qualified products: TERM, LOC, EQUIP",
+      "LoanApplicationFormOutcome": "DECLINED",
+      "LoanApplicationFormResultText": "DECLINED\nLines of credit require at least 2 years in business.",
+      "ScreensAgree": false
+    }
+  },
+  {
+    "ruleId": "BR-ELG-012",
+    "input": {
+      "borrowerId": 9021,
+      "legalName": "ZZ PARITY DIVERGENCE YIB 1",
+      "creditScore": 700,
+      "yearsInBusiness": 1,
+      "productType": "LOC",
+      "amount": "80000",
+      "termMonths": "36",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "collateralValue": "200000"
+    },
+    "expected": {
+      "BorrowerLookupFormPrequalText": "Pre-qualified products: TERM, LOC, EQUIP",
+      "LoanApplicationFormOutcome": "DECLINED",
+      "LoanApplicationFormResultText": "DECLINED\nLines of credit require at least 2 years in business.",
+      "ScreensAgree": false
+    }
+  },
+  {
+    "ruleId": "BR-ELG-012",
+    "input": {
+      "borrowerId": 9022,
+      "legalName": "ZZ PARITY DIVERGENCE YIB 2",
+      "creditScore": 700,
+      "yearsInBusiness": 2,
+      "productType": "LOC",
+      "amount": "80000",
+      "termMonths": "36",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "collateralValue": "200000"
+    },
+    "expected": {
+      "BorrowerLookupFormPrequalText": "Pre-qualified products: TERM, LOC, EQUIP",
+      "LoanApplicationFormOutcome": "APPROVED",
+      "LoanApplicationFormResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.006   LTV: 0.400\nEst. payment at base rate: $2,479.32",
+      "ScreensAgree": true
+    }
+  },
+  {
+    "ruleId": "BR-ELG-012",
+    "input": {
+      "borrowerId": 9011,
+      "legalName": "ZZ PARITY PREQUAL SCORE 850",
+      "creditScore": 850,
+      "yearsInBusiness": 5,
+      "productType": "TERM",
+      "amount": "10000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "collateralValue": "500000"
+    },
+    "expected": {
+      "BorrowerLookupFormPrequalText": "Pre-qualified products: TERM, LOC, EQUIP",
+      "LoanApplicationFormOutcome": "DECLINED",
+      "LoanApplicationFormResultText": "DECLINED\nLoan amount below $25,000 minimum.",
+      "ScreensAgree": false
+    }
+  },
+  {
+    "ruleId": "BR-ELG-012",
+    "input": {
+      "borrowerId": 9011,
+      "legalName": "ZZ PARITY PREQUAL SCORE 850",
+      "creditScore": 850,
+      "yearsInBusiness": 5,
+      "productType": "TERM",
+      "amount": "100000",
+      "termMonths": "180",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "collateralValue": "500000"
+    },
+    "expected": {
+      "BorrowerLookupFormPrequalText": "Pre-qualified products: TERM, LOC, EQUIP",
+      "LoanApplicationFormOutcome": "DECLINED",
+      "LoanApplicationFormResultText": "DECLINED\nTerm must be between 12 and 120 months for product TERM.",
+      "ScreensAgree": false
+    }
+  },
+  {
+    "ruleId": "BR-ELG-012",
+    "input": {
+      "borrowerId": 9011,
+      "legalName": "ZZ PARITY PREQUAL SCORE 850",
+      "creditScore": 850,
+      "yearsInBusiness": 5,
+      "productType": "TERM",
+      "amount": "100000",
+      "termMonths": "60",
+      "annualIncome": "24000",
+      "monthlyDebt": "0",
+      "collateralValue": "500000"
+    },
+    "expected": {
+      "BorrowerLookupFormPrequalText": "Pre-qualified products: TERM, LOC, EQUIP",
+      "LoanApplicationFormOutcome": "DECLINED",
+      "LoanApplicationFormResultText": "DECLINED\nDTI 0.978 exceeds maximum 0.45.",
+      "ScreensAgree": false
+    }
+  },
+  {
+    "ruleId": "BR-ELG-012",
+    "input": {
+      "borrowerId": 9011,
+      "legalName": "ZZ PARITY PREQUAL SCORE 850",
+      "creditScore": 850,
+      "yearsInBusiness": 5,
+      "productType": "TERM",
+      "amount": "100000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "collateralValue": "100000"
+    },
+    "expected": {
+      "BorrowerLookupFormPrequalText": "Pre-qualified products: TERM, LOC, EQUIP",
+      "LoanApplicationFormOutcome": "DECLINED",
+      "LoanApplicationFormResultText": "DECLINED\nLTV 1.000 exceeds maximum 0.90 for TERM.",
+      "ScreensAgree": false
+    }
+  },
+  {
+    "ruleId": "BR-ELG-012",
+    "input": {
+      "borrowerId": 9006,
+      "legalName": "ZZ PARITY PREQUAL SCORE 640",
+      "creditScore": 640,
+      "yearsInBusiness": 5,
+      "productType": "LOC",
+      "amount": "80000",
+      "termMonths": "36",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "collateralValue": "200000"
+    },
+    "expected": {
+      "BorrowerLookupFormPrequalText": "Pre-qualified products: TERM, EQUIP",
+      "LoanApplicationFormOutcome": "DECLINED",
+      "LoanApplicationFormResultText": "DECLINED\nCredit score 640 below product minimum of 660.",
+      "ScreensAgree": true
+    }
+  },
+  {
+    "ruleId": "BR-ELG-012",
+    "input": {
+      "borrowerId": 9003,
+      "legalName": "ZZ PARITY PREQUAL SCORE 620",
+      "creditScore": 620,
+      "yearsInBusiness": 5,
+      "productType": "TERM",
+      "amount": "80000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "collateralValue": "200000"
+    },
+    "expected": {
+      "BorrowerLookupFormPrequalText": "Pre-qualified products: EQUIP only",
+      "LoanApplicationFormOutcome": "DECLINED",
+      "LoanApplicationFormResultText": "DECLINED\nCredit score 620 below product minimum of 640.",
+      "ScreensAgree": true
+    }
+  }
+]

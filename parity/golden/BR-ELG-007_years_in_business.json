@@ -1,0 +1,380 @@
+[
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "TERM",
+      "amount": "80000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "-1",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.004   LTV: 0.400\nEst. payment at base rate: $1,565.29",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "TERM",
+      "amount": "80000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "0",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.004   LTV: 0.400\nEst. payment at base rate: $1,565.29",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "TERM",
+      "amount": "80000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "1",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.004   LTV: 0.400\nEst. payment at base rate: $1,565.29",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "TERM",
+      "amount": "80000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "2",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.004   LTV: 0.400\nEst. payment at base rate: $1,565.29",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "TERM",
+      "amount": "80000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "3",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.004   LTV: 0.400\nEst. payment at base rate: $1,565.29",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "TERM",
+      "amount": "80000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "40",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.004   LTV: 0.400\nEst. payment at base rate: $1,565.29",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "LOC",
+      "amount": "80000",
+      "termMonths": "36",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "-1",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "DECLINED",
+      "ResultText": "DECLINED\nLines of credit require at least 2 years in business.",
+      "ResultForeColor": "Firebrick",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "LOC",
+      "amount": "80000",
+      "termMonths": "36",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "0",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "DECLINED",
+      "ResultText": "DECLINED\nLines of credit require at least 2 years in business.",
+      "ResultForeColor": "Firebrick",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "LOC",
+      "amount": "80000",
+      "termMonths": "36",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "1",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "DECLINED",
+      "ResultText": "DECLINED\nLines of credit require at least 2 years in business.",
+      "ResultForeColor": "Firebrick",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "LOC",
+      "amount": "80000",
+      "termMonths": "36",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "2",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.006   LTV: 0.400\nEst. payment at base rate: $2,479.32",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "LOC",
+      "amount": "80000",
+      "termMonths": "36",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "3",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.006   LTV: 0.400\nEst. payment at base rate: $2,479.32",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "LOC",
+      "amount": "80000",
+      "termMonths": "36",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "40",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.006   LTV: 0.400\nEst. payment at base rate: $2,479.32",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "EQUIP",
+      "amount": "80000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "-1",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.004   LTV: 0.400\nEst. payment at base rate: $1,580.32",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "EQUIP",
+      "amount": "80000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "0",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.004   LTV: 0.400\nEst. payment at base rate: $1,580.32",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "EQUIP",
+      "amount": "80000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "1",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.004   LTV: 0.400\nEst. payment at base rate: $1,580.32",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "EQUIP",
+      "amount": "80000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "2",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.004   LTV: 0.400\nEst. payment at base rate: $1,580.32",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "EQUIP",
+      "amount": "80000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "3",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.004   LTV: 0.400\nEst. payment at base rate: $1,580.32",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-007",
+    "input": {
+      "productType": "EQUIP",
+      "amount": "80000",
+      "termMonths": "60",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "200000",
+      "yearsInBusiness": "40",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.004   LTV: 0.400\nEst. payment at base rate: $1,580.32",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  }
+]

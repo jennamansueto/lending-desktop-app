@@ -1,25 +1,49 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
+using System.Threading;
 using Contoso.LendingDesk.Core;
 using Newtonsoft.Json;
 
 namespace Contoso.LendingDesk.ParityCorpus
 {
     /// <summary>
-    /// Executes the legacy pricing/amortization business logic across a matrix of
-    /// representative and edge-case inputs and records {ruleId, input, expectedOutput}
-    /// golden records. These files are the behavioral contract that the migrated
-    /// service layer must reproduce exactly.
+    /// Executes the legacy business logic across a matrix of representative and
+    /// edge-case inputs and records {ruleId, input, expectedOutput} golden records.
+    /// These files are the behavioral contract that the migrated service layer must
+    /// reproduce exactly.
     ///
-    /// Usage: ParityCorpusGenerator.exe [outputDir]   (default: parity/golden)
+    /// Sources of truth exercised here:
+    ///   * Core/LoanCalculator          — pricing + amortization (BR-PRC / BR-AMT)
+    ///   * Forms/LoanApplicationForm    — intake/eligibility rules (BR-ELG)
+    ///   * Forms/BorrowerLookupForm     — duplicated pre-qualification hints (BR-ELG)
+    ///   * PKG_LENDING in Oracle        — servicing rules (BR-SVC)
+    ///
+    /// The eligibility rules live in WinForms code-behind and the servicing rules in
+    /// the database, so those runs need a display (xvfb is fine) and the LENDING
+    /// schema on localhost:1521/FREEPDB1. Nothing is re-derived here: values that the
+    /// legacy code cannot be asked for are not recorded.
+    ///
+    /// Usage: ParityCorpusGenerator.exe [outputDir] [fixtureSql]
+    ///        (defaults: parity/golden, parity/fixtures/parity_fixtures.sql)
     /// </summary>
     internal static class Program
     {
         private static void Main(string[] args)
         {
             string outDir = args.Length > 0 ? args[0] : Path.Combine("parity", "golden");
+            string fixtureSql = args.Length > 1 ? args[1] : Path.Combine("parity", "fixtures", "parity_fixtures.sql");
             Directory.CreateDirectory(outDir);
+
+            // The intake screen formats its approved-application text with the current
+            // culture; pin it so the corpus is identical on every machine.
+            var culture = new CultureInfo("en-US");
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
+
+            Console.WriteLine("Applying parity fixtures from " + fixtureSql);
+            ServicingHarness.ApplyFixtures(fixtureSql);
 
             WriteCorpus(outDir, "BR-PRC-001_base_rate.json", GenBaseRate());
             WriteCorpus(outDir, "BR-PRC-002_risk_spread.json", GenRiskSpread());
@@ -30,7 +54,33 @@ namespace Contoso.LendingDesk.ParityCorpus
             WriteCorpus(outDir, "BR-AMT-001_monthly_payment.json", GenMonthlyPayment());
             WriteCorpus(outDir, "BR-AMT-002_amortization_schedule.json", GenSchedules());
 
+            WriteCorpus(outDir, "BR-ELG-001_amount_limits.json", EligibilityCorpus.AmountLimits());
+            WriteCorpus(outDir, "BR-ELG-002_term_limits.json", EligibilityCorpus.TermLimits());
+            WriteCorpus(outDir, "BR-ELG-003_minimum_credit_score.json", EligibilityCorpus.MinimumCreditScore());
+            WriteCorpus(outDir, "BR-ELG-004_dti_cap.json", EligibilityCorpus.DtiCap());
+            WriteCorpus(outDir, "BR-ELG-005_collateral_required.json", EligibilityCorpus.CollateralRequired());
+            WriteCorpus(outDir, "BR-ELG-006_ltv_cap.json", EligibilityCorpus.LtvCap());
+            WriteCorpus(outDir, "BR-ELG-007_years_in_business.json", EligibilityCorpus.YearsInBusiness());
+            WriteCorpus(outDir, "BR-ELG-008_approval_result.json", EligibilityCorpus.ApprovalResult());
+            WriteCorpus(outDir, "BR-ELG-009_rule_precedence.json", EligibilityCorpus.RulePrecedence());
+            WriteCorpus(outDir, "BR-ELG-010_numeric_validation.json", EligibilityCorpus.NumericValidation());
+            WriteCorpus(outDir, "BR-ELG-011_prequal_hint.json", EligibilityCorpus.PrequalHint());
+            WriteCorpus(outDir, "BR-ELG-012_prequal_hint_divergence.json", EligibilityCorpus.PrequalDivergence());
+
+            WriteCorpus(outDir, "BR-SVC-001_late_fee.json", ServicingCorpus.LateFee());
+            WriteCorpus(outDir, "BR-SVC-002_payoff_quote.json", ServicingCorpus.PayoffScheduledLoans());
+            WriteCorpus(outDir, "BR-SVC-003_payoff_quote_no_schedule.json", ServicingCorpus.PayoffUnscheduledLoans());
+
+            // The intake screen persists every application it approves; drop those rows
+            // so a re-run starts from the same database state it did this time.
+            int purged = ServicingHarness.PurgeGeneratedApplications();
+            Console.WriteLine("  purged " + purged + " application row(s) inserted by approved cases");
+
             Console.WriteLine("Parity corpus written to " + Path.GetFullPath(outDir));
+
+            // WinForms/ODP.NET background threads would otherwise outlive Main.
+            Console.Out.Flush();
+            Environment.Exit(0);
         }
 
         private static void WriteCorpus(string dir, string file, object records)
