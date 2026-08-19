@@ -1,0 +1,362 @@
+[
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "TERM",
+      "amount": 90000.00,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": 100001.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "reason": null,
+      "dti": 0.1380475,
+      "ltv": 0.89999100008999910000899991,
+      "estPaymentAtBaseRate": 1760.95
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "TERM",
+      "amount": 90000.00,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": 100000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "reason": null,
+      "dti": 0.1380475,
+      "ltv": 0.90,
+      "estPaymentAtBaseRate": 1760.95
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "TERM",
+      "amount": 90000.00,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": 99999.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "reason": "LTV 0.900 exceeds maximum 0.90 for TERM.",
+      "dti": null,
+      "ltv": null,
+      "estPaymentAtBaseRate": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "TERM",
+      "amount": 90000.00,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": 50000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "reason": "LTV 1.800 exceeds maximum 0.90 for TERM.",
+      "dti": null,
+      "ltv": null,
+      "estPaymentAtBaseRate": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "TERM",
+      "amount": 100000.0,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": 0.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "reason": "Collateral value required.",
+      "dti": null,
+      "ltv": null,
+      "estPaymentAtBaseRate": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "TERM",
+      "amount": 100000.0,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": -1.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "reason": "Collateral value required.",
+      "dti": null,
+      "ltv": null,
+      "estPaymentAtBaseRate": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "LOC",
+      "amount": 80000.00,
+      "termMonths": 24,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": 100001.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "reason": null,
+      "dti": 0.229544,
+      "ltv": 0.79999200007999920000799992,
+      "estPaymentAtBaseRate": 3590.88
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "LOC",
+      "amount": 80000.00,
+      "termMonths": 24,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": 100000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "reason": null,
+      "dti": 0.229544,
+      "ltv": 0.80,
+      "estPaymentAtBaseRate": 3590.88
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "LOC",
+      "amount": 80000.00,
+      "termMonths": 24,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": 99999.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "reason": "LTV 0.800 exceeds maximum 0.80 for LOC.",
+      "dti": null,
+      "ltv": null,
+      "estPaymentAtBaseRate": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "LOC",
+      "amount": 80000.00,
+      "termMonths": 24,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": 50000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "reason": "LTV 1.600 exceeds maximum 0.80 for LOC.",
+      "dti": null,
+      "ltv": null,
+      "estPaymentAtBaseRate": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "LOC",
+      "amount": 100000.0,
+      "termMonths": 24,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": 0.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "reason": "Collateral value required.",
+      "dti": null,
+      "ltv": null,
+      "estPaymentAtBaseRate": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "LOC",
+      "amount": 100000.0,
+      "termMonths": 24,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": -1.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "reason": "Collateral value required.",
+      "dti": null,
+      "ltv": null,
+      "estPaymentAtBaseRate": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "EQUIP",
+      "amount": 85000.00,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": 100001.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "reason": null,
+      "dti": 0.1339545,
+      "ltv": 0.849991500084999150008499915,
+      "estPaymentAtBaseRate": 1679.09
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "EQUIP",
+      "amount": 85000.00,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": 100000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "reason": null,
+      "dti": 0.1339545,
+      "ltv": 0.85,
+      "estPaymentAtBaseRate": 1679.09
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "EQUIP",
+      "amount": 85000.00,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": 99999.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "reason": "LTV 0.850 exceeds maximum 0.85 for EQUIP.",
+      "dti": null,
+      "ltv": null,
+      "estPaymentAtBaseRate": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "EQUIP",
+      "amount": 85000.00,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": 50000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "reason": "LTV 1.700 exceeds maximum 0.85 for EQUIP.",
+      "dti": null,
+      "ltv": null,
+      "estPaymentAtBaseRate": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "EQUIP",
+      "amount": 100000.0,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": 0.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "reason": "Collateral value required.",
+      "dti": null,
+      "ltv": null,
+      "estPaymentAtBaseRate": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-005",
+    "input": {
+      "productType": "EQUIP",
+      "amount": 100000.0,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 720,
+      "collateralValue": -1.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "reason": "Collateral value required.",
+      "dti": null,
+      "ltv": null,
+      "estPaymentAtBaseRate": null
+    }
+  }
+]

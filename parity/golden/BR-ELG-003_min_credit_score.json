@@ -1,0 +1,242 @@
+[
+  {
+    "ruleId": "BR-ELG-003",
+    "input": {
+      "productType": "TERM",
+      "amount": 100000.0,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 639,
+      "collateralValue": 200000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "reason": "Credit score 639 below product minimum of 640.",
+      "dti": null,
+      "ltv": null,
+      "estPaymentAtBaseRate": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-003",
+    "input": {
+      "productType": "TERM",
+      "amount": 100000.0,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 640,
+      "collateralValue": 200000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "reason": null,
+      "dti": 0.1478305,
+      "ltv": 0.5,
+      "estPaymentAtBaseRate": 1956.61
+    }
+  },
+  {
+    "ruleId": "BR-ELG-003",
+    "input": {
+      "productType": "TERM",
+      "amount": 100000.0,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 641,
+      "collateralValue": 200000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "reason": null,
+      "dti": 0.1478305,
+      "ltv": 0.5,
+      "estPaymentAtBaseRate": 1956.61
+    }
+  },
+  {
+    "ruleId": "BR-ELG-003",
+    "input": {
+      "productType": "TERM",
+      "amount": 100000.0,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 850,
+      "collateralValue": 200000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "reason": null,
+      "dti": 0.1478305,
+      "ltv": 0.5,
+      "estPaymentAtBaseRate": 1956.61
+    }
+  },
+  {
+    "ruleId": "BR-ELG-003",
+    "input": {
+      "productType": "LOC",
+      "amount": 100000.0,
+      "termMonths": 24,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 659,
+      "collateralValue": 200000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "reason": "Credit score 659 below product minimum of 660.",
+      "dti": null,
+      "ltv": null,
+      "estPaymentAtBaseRate": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-003",
+    "input": {
+      "productType": "LOC",
+      "amount": 100000.0,
+      "termMonths": 24,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 660,
+      "collateralValue": 200000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "reason": null,
+      "dti": 0.27443,
+      "ltv": 0.5,
+      "estPaymentAtBaseRate": 4488.60
+    }
+  },
+  {
+    "ruleId": "BR-ELG-003",
+    "input": {
+      "productType": "LOC",
+      "amount": 100000.0,
+      "termMonths": 24,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 661,
+      "collateralValue": 200000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "reason": null,
+      "dti": 0.27443,
+      "ltv": 0.5,
+      "estPaymentAtBaseRate": 4488.60
+    }
+  },
+  {
+    "ruleId": "BR-ELG-003",
+    "input": {
+      "productType": "LOC",
+      "amount": 100000.0,
+      "termMonths": 24,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 850,
+      "collateralValue": 200000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "reason": null,
+      "dti": 0.27443,
+      "ltv": 0.5,
+      "estPaymentAtBaseRate": 4488.60
+    }
+  },
+  {
+    "ruleId": "BR-ELG-003",
+    "input": {
+      "productType": "EQUIP",
+      "amount": 100000.0,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 619,
+      "collateralValue": 200000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "reason": "Credit score 619 below product minimum of 620.",
+      "dti": null,
+      "ltv": null,
+      "estPaymentAtBaseRate": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-003",
+    "input": {
+      "productType": "EQUIP",
+      "amount": 100000.0,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 620,
+      "collateralValue": 200000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "reason": null,
+      "dti": 0.1487705,
+      "ltv": 0.5,
+      "estPaymentAtBaseRate": 1975.41
+    }
+  },
+  {
+    "ruleId": "BR-ELG-003",
+    "input": {
+      "productType": "EQUIP",
+      "amount": 100000.0,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 621,
+      "collateralValue": 200000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "reason": null,
+      "dti": 0.1487705,
+      "ltv": 0.5,
+      "estPaymentAtBaseRate": 1975.41
+    }
+  },
+  {
+    "ruleId": "BR-ELG-003",
+    "input": {
+      "productType": "EQUIP",
+      "amount": 100000.0,
+      "termMonths": 60,
+      "annualIncome": 240000.0,
+      "monthlyDebt": 1000.0,
+      "creditScore": 850,
+      "collateralValue": 200000.0,
+      "yearsInBusiness": 5
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "reason": null,
+      "dti": 0.1487705,
+      "ltv": 0.5,
+      "estPaymentAtBaseRate": 1975.41
+    }
+  }
+]
