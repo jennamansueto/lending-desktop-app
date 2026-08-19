@@ -19,7 +19,8 @@ namespace Contoso.LendingDesk.ParityCorpus
     /// Deliberately NOT mirrored (they are side effects, not decision logic, and
     /// belong to other rule families):
     ///   * the <c>INSERT INTO LOAN_APPLICATION</c> in SaveApplication
-    ///     (LoanApplicationForm.cs:167-181, BR-DAT-*)
+    ///     (LoanApplicationForm.cs:166-181); the values it binds are mirrored
+    ///     separately by <see cref="PersistenceRules"/> for BR-ELG-010
     ///   * label colours / MessageBox chrome (BR-UI-*), except that the colour
     ///     assigned on each branch is recorded for reference.
     /// </summary>

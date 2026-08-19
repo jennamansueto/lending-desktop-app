@@ -44,8 +44,10 @@ namespace Contoso.LendingDesk.ParityCorpus
             WriteCorpus(outDir, "BR-PRC-004_relationship_discount.json", GenRelationshipDiscount());
             WriteCorpus(outDir, "BR-PRC-005_priced_rate.json", GenPricedRate());
             WriteCorpus(outDir, "BR-PRC-006_origination_fee.json", GenOriginationFee());
+            WriteCorpus(outDir, "BR-PRC-007_unknown_product_type.json", GenUnknownProductType());
             WriteCorpus(outDir, "BR-AMT-001_monthly_payment.json", GenMonthlyPayment());
             WriteCorpus(outDir, "BR-AMT-002_amortization_schedule.json", GenSchedules());
+            WriteCorpus(outDir, "BR-AMT-003_non_positive_term.json", GenNonPositiveTerm());
 
             WriteCorpus(outDir, "BR-ELG-001_amount_minimum.json", EligibilityCorpus.AmountMinimum());
             WriteCorpus(outDir, "BR-ELG-002_amount_desk_maximum.json", EligibilityCorpus.AmountDeskMaximum());
@@ -56,9 +58,11 @@ namespace Contoso.LendingDesk.ParityCorpus
             WriteCorpus(outDir, "BR-ELG-007_ltv_cap_by_product.json", EligibilityCorpus.LtvCap());
             WriteCorpus(outDir, "BR-ELG-008_loc_minimum_years_in_business.json", EligibilityCorpus.YearsInBusiness());
             WriteCorpus(outDir, "BR-ELG-009_eligibility_decision.json", EligibilityCorpus.Decision());
+            WriteCorpus(outDir, "BR-ELG-010_approved_application_persistence.json", PersistenceCorpus.ApprovedApplicationPersistence());
             WriteCorpus(outDir, "BR-PQL-001_prequalification_hint.json", EligibilityCorpus.PrequalificationHint());
 
-            // These two execute PL/SQL against the seeded Oracle schema.
+            // These three run SQL / PL-SQL against the seeded Oracle schema.
+            WriteCorpus(outDir, "BR-PQL-002_borrower_search.json", BorrowerSearchCorpus.Search());
             WriteCorpus(outDir, "BR-SVC-001_late_fee.json", ServicingCorpus.LateFee());
             WriteCorpus(outDir, "BR-SVC-002_payoff_quote.json", ServicingCorpus.PayoffQuote());
 
@@ -144,6 +148,88 @@ namespace Contoso.LendingDesk.ParityCorpus
                 foreach (var a in amounts)
                     records.Add(new { ruleId = "BR-PRC-006", input = new { amount = a, productType = p }, expected = LoanCalculator.CalcOriginationFee(a, p) });
             return records;
+        }
+
+        /// <summary>
+        /// BR-PRC-007 — every entry point that rejects an unknown product string.
+        /// The exception type and message come from actually calling the legacy
+        /// method and catching what it throws.
+        /// </summary>
+        private static List<object> GenUnknownProductType()
+        {
+            var records = new List<object>();
+            // Exact-case matching, so the lower-case and mixed-case spellings of the
+            // three real products are rejected too.
+            string[] bad = { "XYZ", "", " ", "term", "Term", "TERM ", "LOC1", "LINE_OF_CREDIT" };
+
+            foreach (var p in bad)
+            {
+                records.Add(new
+                {
+                    ruleId = "BR-PRC-007",
+                    description = "GetBaseRate rejects product '" + p + "'",
+                    input = new { entryPoint = "LoanCalculator.GetBaseRate", productType = p },
+                    expectedError = Capture(() => LoanCalculator.GetBaseRate(p)),
+                    sourceRef = "src/LendingDesk/Core/LoanCalculator.cs:24"
+                });
+                records.Add(new
+                {
+                    ruleId = "BR-PRC-007",
+                    description = "CalcOriginationFee rejects product '" + p + "'",
+                    input = new { entryPoint = "LoanCalculator.CalcOriginationFee", amount = 100000m, productType = p },
+                    expectedError = Capture(() => LoanCalculator.CalcOriginationFee(100000m, p)),
+                    sourceRef = "src/LendingDesk/Core/LoanCalculator.cs:82"
+                });
+            }
+            return records;
+        }
+
+        /// <summary>BR-AMT-003 — non-positive term rejection, thrown before any branch.</summary>
+        private static List<object> GenNonPositiveTerm()
+        {
+            var records = new List<object>();
+            int[] terms = { 0, -1, -12, int.MinValue };
+            decimal[] rates = { 0m, 6.50m };   // the guard precedes the zero-rate branch
+            foreach (var t in terms)
+                foreach (var r in rates)
+                    records.Add(new
+                    {
+                        ruleId = "BR-AMT-003",
+                        description = "MonthlyPayment rejects termMonths " + t + " at " + r.ToString("0.00") + "%",
+                        input = new { principal = 100000m, annualRatePct = r, termMonths = t },
+                        expectedError = Capture(() => LoanCalculator.MonthlyPayment(100000m, r, t)),
+                        sourceRef = "src/LendingDesk/Core/LoanCalculator.cs:89"
+                    });
+
+            // BuildSchedule delegates to MonthlyPayment, so the same guard fires there.
+            foreach (var t in terms)
+                records.Add(new
+                {
+                    ruleId = "BR-AMT-003",
+                    description = "BuildSchedule propagates the rejection of termMonths " + t,
+                    input = new { principal = 100000m, annualRatePct = 6.50m, termMonths = t },
+                    expectedError = Capture(() => LoanCalculator.BuildSchedule(100000m, 6.50m, t)),
+                    sourceRef = "src/LendingDesk/Core/LoanCalculator.cs:89"
+                });
+            return records;
+        }
+
+        /// <summary>
+        /// Executes the legacy call and records the exception it actually threw. A
+        /// call that does not throw is a defect in the case matrix, not a golden
+        /// record, so it fails the run loudly.
+        /// </summary>
+        private static object Capture(Action call)
+        {
+            try
+            {
+                call();
+            }
+            catch (Exception ex)
+            {
+                return new { type = ex.GetType().FullName, message = ex.Message };
+            }
+            throw new InvalidOperationException("expected the legacy call to throw, but it returned");
         }
 
         private static List<object> GenMonthlyPayment()
