@@ -43,9 +43,16 @@ as inference.
 | `BR-SVC-###` | Servicing (late fee, payoff, statements) |
 | `BR-DAT-###` | Data-level rules (constraints, defaults, sequences, config) |
 
-IDs already used by the parity corpus (`parity/golden/*.json`) are **preserved as-is**:
-`BR-PRC-001`…`BR-PRC-006`, `BR-AMT-001`, `BR-AMT-002`. All other IDs are new and were
-assigned in source order within each area.
+The IDs in this catalog are the **canonical** rule IDs of the migration: the single ID
+space that the parity corpus, `docs/parity-reconciliation.md` and Phase 2 service code
+cite. They were assigned in source order within each area, and `BR-PRC-001`…`BR-PRC-006`,
+`BR-AMT-001`, `BR-AMT-002` are the IDs the parity corpus already used.
+
+The corpus was authored in parallel with this catalog and its `BR-ELG-*`/`BR-SVC-*`
+numbering collided with the IDs here; Phase 1E retagged the corpus onto these IDs (no
+expected value changed). Every corpus record now carries a `ruleIds` **array** of the
+canonical rules that case exercises, and `docs/parity-reconciliation.md` maps all 49
+rules to their evidence in both directions.
 
 ### Conventions used in rule descriptions
 
@@ -64,59 +71,61 @@ assigned in source order within each area.
 
 | ID | Name | Source | Parity coverage |
 |---|---|---|---|
-| BR-ELG-001 | Minimum loan amount $25,000 | `LoanApplicationForm.cs:83` | none |
-| BR-ELG-002 | Maximum desk limit $5,000,000 | `LoanApplicationForm.cs:88` | none |
-| BR-ELG-003 | Term limits by product (12..120/84/36) | `LoanApplicationForm.cs:95` | none |
-| BR-ELG-004 | Minimum credit score by product (640/660/620) | `LoanApplicationForm.cs:103` | none |
-| BR-ELG-005 | DTI computation at **base** rate | `LoanApplicationForm.cs:113` | none |
-| BR-ELG-006 | DTI cap by product (0.40 LOC / 0.45 other) | `LoanApplicationForm.cs:115` | none |
-| BR-ELG-007 | Collateral value required (`> 0`) | `LoanApplicationForm.cs:123` | none |
-| BR-ELG-008 | LTV computation and cap (0.90/0.85/0.80) | `LoanApplicationForm.cs:128` | none |
-| BR-ELG-009 | LOC requires ≥ 2 years in business | `LoanApplicationForm.cs:137` | none |
-| BR-ELG-010 | Rule evaluation order / first-failure short circuit | `LoanApplicationForm.cs:82-141` | none |
-| BR-ELG-011 | Approval outcome + persistence as `SUBMITTED` | `LoanApplicationForm.cs:143-147`, `:167-181` | none |
-| BR-ELG-012 | Numeric input parsing and failure handling | `LoanApplicationForm.cs:73-80`, `:149-158` | none |
-| BR-ELG-013 | Product domain restricted to TERM/LOC/EQUIP | `LoanApplicationForm.cs:32`, `PricingForm.cs:32` | none |
-| BR-ELG-014 | Pre-qualification hint (duplicate of BR-ELG-004) | `BorrowerLookupForm.cs:60-70` | none |
-| BR-ELG-015 | Borrower search predicate | `BorrowerLookupForm.cs:43-51` | none |
-| BR-PRC-001 | Base rate by product | `LoanCalculator.cs:17-26` | `BR-PRC-001_base_rate.json` |
-| BR-PRC-002 | Risk spread by credit score | `LoanCalculator.cs:28-35` | `BR-PRC-002_risk_spread.json` |
-| BR-PRC-003 | LTV adjustment | `LoanCalculator.cs:37-43` | `BR-PRC-003_ltv_adjustment.json` |
-| BR-PRC-004 | Relationship (deposit) discount | `LoanCalculator.cs:45-50` | `BR-PRC-004_relationship_discount.json` |
-| BR-PRC-005 | Priced rate build-up, floor/ceiling clamp, rounding | `LoanCalculator.cs:52-61` | `BR-PRC-005_priced_rate.json` |
-| BR-PRC-006 | Origination fee by product with floors/cap | `LoanCalculator.cs:63-85` | `BR-PRC-006_origination_fee.json` |
-| BR-PRC-007 | Unknown product type rejection | `LoanCalculator.cs:24`, `:82` | none |
-| BR-PRC-008 | Pricing screen orchestration + blank deposits default | `PricingForm.cs:76-102` | none |
-| BR-AMT-001 | Monthly payment (annuity; zero-rate special case) | `LoanCalculator.cs:87-99` | `BR-AMT-001_monthly_payment.json` |
-| BR-AMT-002 | Amortization schedule construction | `LoanCalculator.cs:101-134` | `BR-AMT-002_amortization_schedule.json` |
-| BR-AMT-003 | Non-positive term rejection | `LoanCalculator.cs:89` | none |
-| BR-AMT-004 | Final-period drift absorption / early termination | `LoanCalculator.cs:114-131` | covered inside BR-AMT-002 |
-| BR-AMT-005 | Second (PL/SQL) implementation of BR-AMT-001/002 | `database/seed/generate_schedules.sql:3-51` | none |
-| BR-SVC-001 | Late fee grace period (≤ 10 days ⇒ 0) | `pkg_lending.sql:26-28` | none |
-| BR-SVC-002 | Late fee 5% of payment, floor $25, cap $150 | `pkg_lending.sql:30-38` | none |
-| BR-SVC-003 | Payoff = balance + accrued interest + late fees | `pkg_lending.sql:76` | none |
-| BR-SVC-004 | Payoff balance / last-due-date derivation | `pkg_lending.sql:55-59` | none |
-| BR-SVC-005 | Pre-first-payment payoff fallback | `pkg_lending.sql:61-64` | none |
-| BR-SVC-006 | Accrued interest actual/365, floored at 0 | `pkg_lending.sql:66-69` | none |
-| BR-SVC-007 | Late-fee component of payoff (all recorded fees) | `pkg_lending.sql:71-74` | none |
-| BR-SVC-008 | Late fee screen: payment amount source | `PricingForm.cs:104-118` | none |
-| BR-SVC-009 | Payoff quote screen: as-of date = today | `StatementsForm.cs:70-82` | none |
-| BR-SVC-010 | Statement schedule retrieval | `StatementsForm.cs:45-51` | none |
-| BR-SVC-011 | Statement CSV export format and destination | `StatementsForm.cs:53-68` | none |
-| BR-DAT-001 | `BORROWER` structure, defaults, uniqueness | `schema.sql:4-12` | none |
-| BR-DAT-002 | `LOAN_APPLICATION` product domain CHECK | `schema.sql:17` | none |
-| BR-DAT-003 | `LOAN_APPLICATION` defaults, nullability, DTI/LTV precision | `schema.sql:14-25` | none |
-| BR-DAT-004 | `LOAN` structure and defaults (no product CHECK) | `schema.sql:27-38` | none |
-| BR-DAT-005 | `PAYMENT_SCHEDULE` composite key | `schema.sql:40-49` | none |
-| BR-DAT-006 | `PAYMENT` structure and zero defaults | `schema.sql:51-59` | none |
-| BR-DAT-007 | Referential integrity, all `NO ACTION` | `schema.sql` (5 FKs) | none |
-| BR-DAT-008 | Sequences and their start values | `schema.sql:61-63` | none |
-| BR-DAT-009 | Access-path indexes | `schema.sql:65-67` | none |
-| BR-DAT-010 | Configuration values and environment labelling | `App.config:3-11`, `MainForm.cs:46` | none |
+| BR-ELG-001 | Minimum loan amount $25,000 | `LoanApplicationForm.cs:83` | `BR-ELG-001-002_amount_limits.json` (36) + 2 |
+| BR-ELG-002 | Maximum desk limit $5,000,000 | `LoanApplicationForm.cs:88` | `BR-ELG-001-002_amount_limits.json` (36) |
+| BR-ELG-003 | Term limits by product (12..120/84/36) | `LoanApplicationForm.cs:95` | `BR-ELG-003_term_limits.json` (30) + 2 |
+| BR-ELG-004 | Minimum credit score by product (640/660/620) | `LoanApplicationForm.cs:103` | `BR-ELG-004_minimum_credit_score.json` (42) + 3 |
+| BR-ELG-005 | DTI computation at **base** rate | `LoanApplicationForm.cs:113` | `BR-ELG-005-006_dti_cap.json` (30) |
+| BR-ELG-006 | DTI cap by product (0.40 LOC / 0.45 other) | `LoanApplicationForm.cs:115` | `BR-ELG-005-006_dti_cap.json` (30) + 3 |
+| BR-ELG-007 | Collateral value required (`> 0`) | `LoanApplicationForm.cs:123` | `BR-ELG-007_collateral_required.json` (15) + 1 |
+| BR-ELG-008 | LTV computation and cap (0.90/0.85/0.80) | `LoanApplicationForm.cs:128` | `BR-ELG-008_ltv_cap.json` (24) + 8 |
+| BR-ELG-009 | LOC requires ≥ 2 years in business | `LoanApplicationForm.cs:137` | `BR-ELG-009_years_in_business.json` (18) + 3 |
+| BR-ELG-010 | Rule evaluation order / first-failure short circuit | `LoanApplicationForm.cs:82-141` | `BR-ELG-010_rule_precedence.json` (8) |
+| BR-ELG-011 | Approval outcome + persistence as `SUBMITTED` | `LoanApplicationForm.cs:143-147`, `:167-181` | `BR-ELG-011_approval_result.json` (11) + 100 approvals across the other intake files |
+| BR-ELG-012 | Numeric input parsing and failure handling | `LoanApplicationForm.cs:73-80`, `:149-158` | `BR-ELG-012_numeric_validation.json` (10) |
+| BR-ELG-013 | Product domain restricted to TERM/LOC/EQUIP | `LoanApplicationForm.cs:32`, `PricingForm.cs:32` | none — L1 (`docs/golden/03_loan_application_form.png`, `screen-inventory.json`) |
+| BR-ELG-014 | Pre-qualification hint (duplicate of BR-ELG-004) | `BorrowerLookupForm.cs:60-70` | `BR-ELG-014_prequal_hint.json` (11), `BR-ELG-014_prequal_hint_divergence.json` (9) |
+| BR-ELG-015 | Borrower search predicate | `BorrowerLookupForm.cs:43-51` | none — L4 (query, not a decision) |
+| BR-PRC-001 | Base rate by product | `LoanCalculator.cs:17-26` | `BR-PRC-001_base_rate.json` (3) |
+| BR-PRC-002 | Risk spread by credit score | `LoanCalculator.cs:28-35` | `BR-PRC-002_risk_spread.json` (15) |
+| BR-PRC-003 | LTV adjustment | `LoanCalculator.cs:37-43` | `BR-PRC-003_ltv_adjustment.json` (12) |
+| BR-PRC-004 | Relationship (deposit) discount | `LoanCalculator.cs:45-50` | `BR-PRC-004_relationship_discount.json` (8) |
+| BR-PRC-005 | Priced rate build-up, floor/ceiling clamp, rounding | `LoanCalculator.cs:52-61` | `BR-PRC-005_priced_rate.json` (180) |
+| BR-PRC-006 | Origination fee by product with floors/cap | `LoanCalculator.cs:63-85` | `BR-PRC-006_origination_fee.json` (30) |
+| BR-PRC-007 | Unknown product type rejection | `LoanCalculator.cs:24`, `:82` | none — unreachable input (L1 combo box) |
+| BR-PRC-008 | Pricing screen orchestration + blank deposits default | `PricingForm.cs:76-102` | none — L1 (`02_pricing_form.png`) + L4 |
+| BR-AMT-001 | Monthly payment (annuity; zero-rate special case) | `LoanCalculator.cs:87-99` | `BR-AMT-001_monthly_payment.json` (125) |
+| BR-AMT-002 | Amortization schedule construction | `LoanCalculator.cs:101-134` | `BR-AMT-002+004_amortization_schedule.json` (5) |
+| BR-AMT-003 | Non-positive term rejection | `LoanCalculator.cs:89` | none — throws, no value to pin (L4) |
+| BR-AMT-004 | Final-period drift absorption / early termination | `LoanCalculator.cs:114-131` | `BR-AMT-002+004_amortization_schedule.json` (5) |
+| BR-AMT-005 | Second (PL/SQL) implementation of BR-AMT-001/002 | `database/seed/generate_schedules.sql:3-51` | none — L3 (`PAYMENT_SCHEDULE` checksums) |
+| BR-SVC-001 | Late fee grace period (≤ 10 days ⇒ 0) | `pkg_lending.sql:26-28` | `BR-SVC-001-002_late_fee.json` (150) |
+| BR-SVC-002 | Late fee 5% of payment, floor $25, cap $150 | `pkg_lending.sql:30-38` | `BR-SVC-001-002_late_fee.json` (75) |
+| BR-SVC-003 | Payoff = balance + accrued interest + late fees | `pkg_lending.sql:76` | `BR-SVC-003-007_payoff_quote_*.json` (67) |
+| BR-SVC-004 | Payoff balance / last-due-date derivation | `pkg_lending.sql:55-59` | `BR-SVC-003-007_payoff_quote_*.json` (67) |
+| BR-SVC-005 | Pre-first-payment payoff fallback | `pkg_lending.sql:61-64` | `BR-SVC-003-007_payoff_quote_*.json` (32) |
+| BR-SVC-006 | Accrued interest actual/365, floored at 0 | `pkg_lending.sql:66-69` | `BR-SVC-003-007_payoff_quote_*.json` (67) |
+| BR-SVC-007 | Late-fee component of payoff (all recorded fees) | `pkg_lending.sql:71-74` | `BR-SVC-003-007_payoff_quote_*.json` (67) |
+| BR-SVC-008 | Late fee screen: payment amount source | `PricingForm.cs:104-118` | none — UI wiring (L1 + L4) |
+| BR-SVC-009 | Payoff quote screen: as-of date = today | `StatementsForm.cs:70-82` | none — non-deterministic `DateTime.Today` (L1 + L4) |
+| BR-SVC-010 | Statement schedule retrieval | `StatementsForm.cs:45-51` | none — L3 (`PAYMENT_SCHEDULE` checksums) |
+| BR-SVC-011 | Statement CSV export format and destination | `StatementsForm.cs:53-68` | none — file artifact (L1 + L4) |
+| BR-DAT-001 | `BORROWER` structure, defaults, uniqueness | `schema.sql:4-12` | none — L3 (`BORROWER` checksums) |
+| BR-DAT-002 | `LOAN_APPLICATION` product domain CHECK | `schema.sql:17` | none — L3 (`profile-dictionary.sql` constraints) |
+| BR-DAT-003 | `LOAN_APPLICATION` defaults, nullability, DTI/LTV precision | `schema.sql:14-25` | none — L3 (`LOAN_APPLICATION` checksums) |
+| BR-DAT-004 | `LOAN` structure and defaults (no product CHECK) | `schema.sql:27-38` | none — L3 (`LOAN` checksums) |
+| BR-DAT-005 | `PAYMENT_SCHEDULE` composite key | `schema.sql:40-49` | none — L3 (`PAYMENT_SCHEDULE` checksums) |
+| BR-DAT-006 | `PAYMENT` structure and zero defaults | `schema.sql:51-59` | none — L3 (`PAYMENT` checksums) |
+| BR-DAT-007 | Referential integrity, all `NO ACTION` | `schema.sql` (5 FKs) | none — L3 (`profile-dictionary.sql` FK inventory) |
+| BR-DAT-008 | Sequences and their start values | `schema.sql:61-63` | none — L3 (sequence high-water marks) |
+| BR-DAT-009 | Access-path indexes | `schema.sql:65-67` | none — performance, no behavior (L3 inventory) |
+| BR-DAT-010 | Configuration values and environment labelling | `App.config:3-11`, `MainForm.cs:46` | none — config, not data (L1 `01_main_form.png`) |
 
-Parity gap (informational, not a defect to fix in this phase): the corpus covers only
-`BR-PRC-001`…`006`, `BR-AMT-001`, `BR-AMT-002`. Eligibility, servicing and data-level
-rules have no golden records.
+Parity status: **29 of the 49 canonical rules are corpus-covered** and the remaining 20
+are verified at another parity level. Per-rule evidence, the reverse
+corpus-file → rule mapping, and the reason for every non-corpus rule are in
+`docs/parity-reconciliation.md`; `(n)` above is the number of golden records citing the
+rule, and `+ n` records in other files that also exercise it.
 
 ---
 
@@ -524,7 +533,7 @@ Constants: `RateFloor = 4.00m` (`:13`), `RateCeiling = 12.50m` (`:14`).
   6. `if (balance <= 0m) break;`
 * **Output shape:** `AmortizationRow` (`:137-144`) with exactly those five properties;
   the grid column order on screen is that property order.
-* **Parity:** `BR-AMT-002_amortization_schedule.json` — 5 full schedules
+* **Parity:** `BR-AMT-002+004_amortization_schedule.json` — 5 full schedules
   (100000/6.50/60, 450000/7.25/84, 25000/12.50/12, 820000/6.35/120, 50000/0/36).
 * **Note:** there are no dates in the C# schedule; due dates exist only in the database
   copy (BR-AMT-005 / BR-DAT-005).
@@ -1106,22 +1115,43 @@ are Oracle-generated names for the DDL's unnamed inline constraints, and the
 ## Appendix E — Parity corpus mapping
 
 `tools/ParityCorpusGenerator/Program.cs` executes the legacy logic and writes
-`parity/golden/*.json` as `{ruleId, input, expected}` records — the behavioral contract
-for the migrated service layer.
+`parity/golden/*.json` as `{ruleIds, input, expected}` records — the behavioral contract
+for the migrated service layer. `ruleIds` is an array of the canonical IDs of this
+catalog: the rule(s) the file's matrix targets plus, for intake cases, the rule that
+actually decided that case. File names carry the canonical rules the matrix is built to
+pin (contiguous runs as `first-last`, non-contiguous joined with `+`).
 
-| Rule | File | Records | Input matrix (`Program.cs`) |
+| Canonical rules | File | Records | Input matrix |
 |---|---|---|---|
-| BR-PRC-001 | `BR-PRC-001_base_rate.json` | 3 | each product (`:45-51`) |
-| BR-PRC-002 | `BR-PRC-002_risk_spread.json` | 15 | scores 300, 550, 639-641, 679-681, 719-721, 759-761, 850 (`:53-61`) |
-| BR-PRC-003 | `BR-PRC-003_ltv_adjustment.json` | 12 | LTV 0.10, 0.59-0.61, 0.74-0.76, 0.84-0.86, 0.95, 1.00 (`:63-70`) |
-| BR-PRC-004 | `BR-PRC-004_relationship_discount.json` | 8 | 0, 50k, 99999.99, 100k, 100000.01, 249999.99, 250k, 1M (`:72-79`) |
-| BR-PRC-005 | `BR-PRC-005_priced_rate.json` | 180 | 3 products × scores {600,640,680,720,760} × LTV {0.50,0.70,0.80,0.90} × deposits {0,150k,300k} (`:81-98`) |
-| BR-PRC-006 | `BR-PRC-006_origination_fee.json` | 30 | 3 products × amounts {25k, 46666, 46667, 50k, 100k, 466666, 2499999, 2.5M, 2500001, 5M} (`:100-108`) |
-| BR-AMT-001 | `BR-AMT-001_monthly_payment.json` | 125 | principals {25k, 100k, 450k, 1234567.89, 5M} × rates {0, 4.00, 6.50, 7.77, 12.50} × terms {12,36,60,84,120} (`:110-126`) |
-| BR-AMT-002 | `BR-AMT-002_amortization_schedule.json` | 5 schedules | (100k, 6.50, 60), (450k, 7.25, 84), (25k, 12.50, 12), (820k, 6.35, 120), (50k, 0, 36) (`:128-149`) |
+| BR-PRC-001 | `BR-PRC-001_base_rate.json` | 3 | each product |
+| BR-PRC-002 | `BR-PRC-002_risk_spread.json` | 15 | scores 300, 550, 639-641, 679-681, 719-721, 759-761, 850 |
+| BR-PRC-003 | `BR-PRC-003_ltv_adjustment.json` | 12 | LTV 0.10, 0.59-0.61, 0.74-0.76, 0.84-0.86, 0.95, 1.00 |
+| BR-PRC-004 | `BR-PRC-004_relationship_discount.json` | 8 | 0, 50k, 99999.99, 100k, 100000.01, 249999.99, 250k, 1M |
+| BR-PRC-005 | `BR-PRC-005_priced_rate.json` | 180 | 3 products × scores {600,640,680,720,760} × LTV {0.50,0.70,0.80,0.90} × deposits {0,150k,300k} |
+| BR-PRC-006 | `BR-PRC-006_origination_fee.json` | 30 | 3 products × amounts {25k, 46666, 46667, 50k, 100k, 466666, 2499999, 2.5M, 2500001, 5M} |
+| BR-AMT-001 | `BR-AMT-001_monthly_payment.json` | 125 | principals {25k, 100k, 450k, 1234567.89, 5M} × rates {0, 4.00, 6.50, 7.77, 12.50} × terms {12,36,60,84,120} |
+| BR-AMT-002, BR-AMT-004 | `BR-AMT-002+004_amortization_schedule.json` | 5 schedules | (100k, 6.50, 60), (450k, 7.25, 84), (25k, 12.50, 12), (820k, 6.35, 120), (50k, 0, 36) — every schedule runs to its final period, so each record also pins BR-AMT-004 |
+| BR-ELG-001, BR-ELG-002 (+ BR-ELG-011 on the 15 approvals) | `BR-ELG-001-002_amount_limits.json` | 36 | 3 products × amounts {0, -1, 1, 24999.99, 25000, 25000.01, 1M, 4999999.99, 5M, 5000000.01, 5000001, 9999999} |
+| BR-ELG-003 (+ BR-ELG-011) | `BR-ELG-003_term_limits.json` | 30 | 3 products × {0, 1, 11, 12, 13, 24, max-1, max, max+1, 999} |
+| BR-ELG-004 (+ BR-ELG-011) | `BR-ELG-004_minimum_credit_score.json` | 42 | 3 products × scores {0, 300, 619, 620, 621, 639, 640, 641, 659, 660, 661, 719, 720, 850} |
+| BR-ELG-005, BR-ELG-006 (+ BR-ELG-011) | `BR-ELG-005-006_dti_cap.json` | 30 | 3 products × 10 monthly-debt values at and ±0.01/±1 around the debt that puts DTI exactly on the 0.40/0.45 cap, plus 0 and 5000 |
+| BR-ELG-007 (+ BR-ELG-008 on 6 cases) | `BR-ELG-007_collateral_required.json` | 15 | 3 products × collateral {0, -0.01, -100000, 0.01, 1} — the two positive-but-tiny values get past this rule and decline on LTV instead (BR-ELG-008) |
+| BR-ELG-008 (+ BR-ELG-011) | `BR-ELG-008_ltv_cap.json` | 24 | 3 products × 8 collateral values around the $100,000 that puts LTV exactly on the 0.80/0.85/0.90 cap |
+| BR-ELG-009 (+ BR-ELG-011) | `BR-ELG-009_years_in_business.json` | 18 | 3 products × years {-1, 0, 1, 2, 3, 40} — only LOC declines |
+| BR-ELG-010 (+ the rule each case stops at) | `BR-ELG-010_rule_precedence.json` | 8 | applications breaking several rules at once; the first-failure message is the expected value |
+| BR-ELG-011 | `BR-ELG-011_approval_result.json` | 12 | 3 products × 4 amount/collateral/income/debt combinations built to approve; the first LOC case declines on DTI (0.410 vs. the 0.40 LOC cap) instead and cites BR-ELG-006 |
+| BR-ELG-012 | `BR-ELG-012_numeric_validation.json` | 10 | one unparseable field at a time, plus a bad borrower id on an otherwise approvable application |
+| BR-ELG-014 | `BR-ELG-014_prequal_hint.json` | 11 | fixture borrowers on each of 619/620/621, 639/640/641, 659/660/661, 300, 850 |
+| BR-ELG-014 + the intake rule that declines the same borrower | `BR-ELG-014_prequal_hint_divergence.json` | 9 | both screens' answers for the same borrower + `ScreensAgree`; the disagreements are the contract |
+| BR-SVC-001 (all 150), BR-SVC-002 (the 75 past grace) | `BR-SVC-001-002_late_fee.json` | 150 | 15 payment amounts × 10 `days_late` values incl. 10 / 10.5 / 11 and negatives |
+| BR-SVC-003…007 (BR-SVC-005 on the 20 pre-first-payment cases) | `BR-SVC-003-007_payoff_quote_scheduled.json` | 55 | seeded loans 1-5 × as-of dates derived from their pinned funded/due dates |
+| BR-SVC-003…007 (BR-SVC-005 on all 12) | `BR-SVC-003-007_payoff_quote_no_schedule.json` | 12 | fixture loans with no `PAYMENT_SCHEDULE` rows, incl. a 0% loan and an as-of date before funding |
 
-**Coverage gaps to be aware of when migrating** (stated as findings; the corpus was not
-modified): no golden records exist for any `BR-ELG-*`, `BR-SVC-*` or `BR-DAT-*` rule —
-i.e. eligibility decisioning, late fees, payoff quotes, CSV export and every
-constraint-level rule are uncovered — and within the covered rules the `BR-PRC-005`
-matrix never reaches the `4.00` floor or the `12.50` ceiling (observed range 6.10-10.90).
+29 of the 49 canonical rules are covered here (840 records in 23 files). The other 20 —
+`BR-ELG-013`, `BR-ELG-015`, `BR-PRC-007`, `BR-PRC-008`, `BR-AMT-003`, `BR-AMT-005`,
+`BR-SVC-008`…`011` and all ten `BR-DAT-*` — are verified at another parity level;
+`docs/parity-reconciliation.md` states the level and the reason per rule.
+
+**Residual gap inside the covered rules:** the `BR-PRC-005` matrix never reaches the
+`4.00` floor or the `12.50` ceiling (observed range 6.10-10.90), so the clamp must be
+carried over from the code, not inferred from goldens.

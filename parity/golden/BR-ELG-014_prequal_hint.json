@@ -1,6 +1,8 @@
 [
   {
-    "ruleId": "BR-ELG-011",
+    "ruleIds": [
+      "BR-ELG-014"
+    ],
     "input": {
       "borrowerId": 9001,
       "legalName": "ZZ PARITY PREQUAL SCORE 300",
@@ -12,7 +14,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-011",
+    "ruleIds": [
+      "BR-ELG-014"
+    ],
     "input": {
       "borrowerId": 9002,
       "legalName": "ZZ PARITY PREQUAL SCORE 619",
@@ -24,7 +28,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-011",
+    "ruleIds": [
+      "BR-ELG-014"
+    ],
     "input": {
       "borrowerId": 9003,
       "legalName": "ZZ PARITY PREQUAL SCORE 620",
@@ -36,7 +42,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-011",
+    "ruleIds": [
+      "BR-ELG-014"
+    ],
     "input": {
       "borrowerId": 9004,
       "legalName": "ZZ PARITY PREQUAL SCORE 621",
@@ -48,7 +56,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-011",
+    "ruleIds": [
+      "BR-ELG-014"
+    ],
     "input": {
       "borrowerId": 9005,
       "legalName": "ZZ PARITY PREQUAL SCORE 639",
@@ -60,7 +70,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-011",
+    "ruleIds": [
+      "BR-ELG-014"
+    ],
     "input": {
       "borrowerId": 9006,
       "legalName": "ZZ PARITY PREQUAL SCORE 640",
@@ -72,7 +84,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-011",
+    "ruleIds": [
+      "BR-ELG-014"
+    ],
     "input": {
       "borrowerId": 9007,
       "legalName": "ZZ PARITY PREQUAL SCORE 641",
@@ -84,7 +98,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-011",
+    "ruleIds": [
+      "BR-ELG-014"
+    ],
     "input": {
       "borrowerId": 9008,
       "legalName": "ZZ PARITY PREQUAL SCORE 659",
@@ -96,7 +112,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-011",
+    "ruleIds": [
+      "BR-ELG-014"
+    ],
     "input": {
       "borrowerId": 9009,
       "legalName": "ZZ PARITY PREQUAL SCORE 660",
@@ -108,7 +126,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-011",
+    "ruleIds": [
+      "BR-ELG-014"
+    ],
     "input": {
       "borrowerId": 9010,
       "legalName": "ZZ PARITY PREQUAL SCORE 661",
@@ -120,7 +140,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-011",
+    "ruleIds": [
+      "BR-ELG-014"
+    ],
     "input": {
       "borrowerId": 9011,
       "legalName": "ZZ PARITY PREQUAL SCORE 850",

@@ -10,9 +10,14 @@ namespace Contoso.LendingDesk.ParityCorpus
 {
     /// <summary>
     /// Executes the legacy business logic across a matrix of representative and
-    /// edge-case inputs and records {ruleId, input, expectedOutput} golden records.
+    /// edge-case inputs and records {ruleIds, input, expectedOutput} golden records.
     /// These files are the behavioral contract that the migrated service layer must
     /// reproduce exactly.
+    ///
+    /// Rule IDs are the canonical IDs of docs/business-rules.md. Each record lists
+    /// every canonical rule the individual case exercises (see CanonicalRules), and
+    /// each file name lists the canonical rules its case matrix is built to pin —
+    /// ascending, contiguous runs written `first-last`, runs joined with `+`.
     ///
     /// Sources of truth exercised here:
     ///   * Core/LoanCalculator          — pricing + amortization (BR-PRC / BR-AMT)
@@ -52,24 +57,24 @@ namespace Contoso.LendingDesk.ParityCorpus
             WriteCorpus(outDir, "BR-PRC-005_priced_rate.json", GenPricedRate());
             WriteCorpus(outDir, "BR-PRC-006_origination_fee.json", GenOriginationFee());
             WriteCorpus(outDir, "BR-AMT-001_monthly_payment.json", GenMonthlyPayment());
-            WriteCorpus(outDir, "BR-AMT-002_amortization_schedule.json", GenSchedules());
+            WriteCorpus(outDir, "BR-AMT-002+004_amortization_schedule.json", GenSchedules());
 
-            WriteCorpus(outDir, "BR-ELG-001_amount_limits.json", EligibilityCorpus.AmountLimits());
-            WriteCorpus(outDir, "BR-ELG-002_term_limits.json", EligibilityCorpus.TermLimits());
-            WriteCorpus(outDir, "BR-ELG-003_minimum_credit_score.json", EligibilityCorpus.MinimumCreditScore());
-            WriteCorpus(outDir, "BR-ELG-004_dti_cap.json", EligibilityCorpus.DtiCap());
-            WriteCorpus(outDir, "BR-ELG-005_collateral_required.json", EligibilityCorpus.CollateralRequired());
-            WriteCorpus(outDir, "BR-ELG-006_ltv_cap.json", EligibilityCorpus.LtvCap());
-            WriteCorpus(outDir, "BR-ELG-007_years_in_business.json", EligibilityCorpus.YearsInBusiness());
-            WriteCorpus(outDir, "BR-ELG-008_approval_result.json", EligibilityCorpus.ApprovalResult());
-            WriteCorpus(outDir, "BR-ELG-009_rule_precedence.json", EligibilityCorpus.RulePrecedence());
-            WriteCorpus(outDir, "BR-ELG-010_numeric_validation.json", EligibilityCorpus.NumericValidation());
-            WriteCorpus(outDir, "BR-ELG-011_prequal_hint.json", EligibilityCorpus.PrequalHint());
-            WriteCorpus(outDir, "BR-ELG-012_prequal_hint_divergence.json", EligibilityCorpus.PrequalDivergence());
+            WriteCorpus(outDir, "BR-ELG-001-002_amount_limits.json", EligibilityCorpus.AmountLimits());
+            WriteCorpus(outDir, "BR-ELG-003_term_limits.json", EligibilityCorpus.TermLimits());
+            WriteCorpus(outDir, "BR-ELG-004_minimum_credit_score.json", EligibilityCorpus.MinimumCreditScore());
+            WriteCorpus(outDir, "BR-ELG-005-006_dti_cap.json", EligibilityCorpus.DtiCap());
+            WriteCorpus(outDir, "BR-ELG-007_collateral_required.json", EligibilityCorpus.CollateralRequired());
+            WriteCorpus(outDir, "BR-ELG-008_ltv_cap.json", EligibilityCorpus.LtvCap());
+            WriteCorpus(outDir, "BR-ELG-009_years_in_business.json", EligibilityCorpus.YearsInBusiness());
+            WriteCorpus(outDir, "BR-ELG-010_rule_precedence.json", EligibilityCorpus.RulePrecedence());
+            WriteCorpus(outDir, "BR-ELG-011_approval_result.json", EligibilityCorpus.ApprovalResult());
+            WriteCorpus(outDir, "BR-ELG-012_numeric_validation.json", EligibilityCorpus.NumericValidation());
+            WriteCorpus(outDir, "BR-ELG-014_prequal_hint.json", EligibilityCorpus.PrequalHint());
+            WriteCorpus(outDir, "BR-ELG-014_prequal_hint_divergence.json", EligibilityCorpus.PrequalDivergence());
 
-            WriteCorpus(outDir, "BR-SVC-001_late_fee.json", ServicingCorpus.LateFee());
-            WriteCorpus(outDir, "BR-SVC-002_payoff_quote.json", ServicingCorpus.PayoffScheduledLoans());
-            WriteCorpus(outDir, "BR-SVC-003_payoff_quote_no_schedule.json", ServicingCorpus.PayoffUnscheduledLoans());
+            WriteCorpus(outDir, "BR-SVC-001-002_late_fee.json", ServicingCorpus.LateFee());
+            WriteCorpus(outDir, "BR-SVC-003-007_payoff_quote_scheduled.json", ServicingCorpus.PayoffScheduledLoans());
+            WriteCorpus(outDir, "BR-SVC-003-007_payoff_quote_no_schedule.json", ServicingCorpus.PayoffUnscheduledLoans());
 
             // The intake screen persists every application it approves; drop those rows
             // so a re-run starts from the same database state it did this time.
@@ -96,7 +101,7 @@ namespace Contoso.LendingDesk.ParityCorpus
         {
             var records = new List<object>();
             foreach (var p in Products)
-                records.Add(new { ruleId = "BR-PRC-001", input = new { productType = p }, expected = LoanCalculator.GetBaseRate(p) });
+                records.Add(new { ruleIds = CanonicalRules.Set("BR-PRC-001"), input = new { productType = p }, expected = LoanCalculator.GetBaseRate(p) });
             return records;
         }
 
@@ -106,7 +111,7 @@ namespace Contoso.LendingDesk.ParityCorpus
             // Boundary values around every band edge.
             int[] scores = { 300, 550, 639, 640, 641, 679, 680, 681, 719, 720, 721, 759, 760, 761, 850 };
             foreach (var s in scores)
-                records.Add(new { ruleId = "BR-PRC-002", input = new { creditScore = s }, expected = LoanCalculator.GetRiskSpread(s) });
+                records.Add(new { ruleIds = CanonicalRules.Set("BR-PRC-002"), input = new { creditScore = s }, expected = LoanCalculator.GetRiskSpread(s) });
             return records;
         }
 
@@ -115,7 +120,7 @@ namespace Contoso.LendingDesk.ParityCorpus
             var records = new List<object>();
             decimal[] ltvs = { 0.10m, 0.59m, 0.60m, 0.61m, 0.74m, 0.75m, 0.76m, 0.84m, 0.85m, 0.86m, 0.95m, 1.00m };
             foreach (var l in ltvs)
-                records.Add(new { ruleId = "BR-PRC-003", input = new { ltv = l }, expected = LoanCalculator.GetLtvAdjustment(l) });
+                records.Add(new { ruleIds = CanonicalRules.Set("BR-PRC-003"), input = new { ltv = l }, expected = LoanCalculator.GetLtvAdjustment(l) });
             return records;
         }
 
@@ -124,7 +129,7 @@ namespace Contoso.LendingDesk.ParityCorpus
             var records = new List<object>();
             decimal[] balances = { 0m, 50000m, 99999.99m, 100000m, 100000.01m, 249999.99m, 250000m, 1000000m };
             foreach (var b in balances)
-                records.Add(new { ruleId = "BR-PRC-004", input = new { depositBalance = b }, expected = LoanCalculator.GetRelationshipDiscount(b) });
+                records.Add(new { ruleIds = CanonicalRules.Set("BR-PRC-004"), input = new { depositBalance = b }, expected = LoanCalculator.GetRelationshipDiscount(b) });
             return records;
         }
 
@@ -140,7 +145,7 @@ namespace Contoso.LendingDesk.ParityCorpus
                         foreach (var d in deposits)
                             records.Add(new
                             {
-                                ruleId = "BR-PRC-005",
+                                ruleIds = CanonicalRules.Set("BR-PRC-005"),
                                 input = new { productType = p, creditScore = s, ltv = l, depositBalance = d },
                                 expected = LoanCalculator.PriceRate(p, s, l, d)
                             });
@@ -153,7 +158,7 @@ namespace Contoso.LendingDesk.ParityCorpus
             decimal[] amounts = { 25000m, 46666m, 46667m, 50000m, 100000m, 466666m, 2499999m, 2500000m, 2500001m, 5000000m };
             foreach (var p in Products)
                 foreach (var a in amounts)
-                    records.Add(new { ruleId = "BR-PRC-006", input = new { amount = a, productType = p }, expected = LoanCalculator.CalcOriginationFee(a, p) });
+                    records.Add(new { ruleIds = CanonicalRules.Set("BR-PRC-006"), input = new { amount = a, productType = p }, expected = LoanCalculator.CalcOriginationFee(a, p) });
             return records;
         }
 
@@ -168,7 +173,7 @@ namespace Contoso.LendingDesk.ParityCorpus
                     foreach (var t in terms)
                         records.Add(new
                         {
-                            ruleId = "BR-AMT-001",
+                            ruleIds = CanonicalRules.Set("BR-AMT-001"),
                             input = new { principal = a, annualRatePct = r, termMonths = t },
                             expected = LoanCalculator.MonthlyPayment(a, r, t)
                         });
@@ -190,7 +195,9 @@ namespace Contoso.LendingDesk.ParityCorpus
             {
                 records.Add(new
                 {
-                    ruleId = "BR-AMT-002",
+                    // Every schedule runs to its final period, so each record also pins
+                    // the final-payment drift absorption (BR-AMT-004).
+                    ruleIds = CanonicalRules.Set("BR-AMT-002", "BR-AMT-004"),
                     input = new { principal = c.principal, annualRatePct = c.rate, termMonths = c.term },
                     expected = LoanCalculator.BuildSchedule(c.principal, c.rate, c.term)
                 });

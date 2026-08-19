@@ -1,6 +1,12 @@
 [
   {
-    "ruleId": "BR-SVC-003",
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
     "input": {
       "loanId": 9001,
       "asOf": "2022-06-14",
@@ -17,7 +23,13 @@
     "expected": 250000.0
   },
   {
-    "ruleId": "BR-SVC-003",
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
     "input": {
       "loanId": 9001,
       "asOf": "2022-06-15",
@@ -34,7 +46,13 @@
     "expected": 250000.0
   },
   {
-    "ruleId": "BR-SVC-003",
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
     "input": {
       "loanId": 9001,
       "asOf": "2022-06-16",
@@ -51,7 +69,13 @@
     "expected": 250000.0
   },
   {
-    "ruleId": "BR-SVC-003",
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
     "input": {
       "loanId": 9001,
       "asOf": "2022-07-15",
@@ -68,7 +92,13 @@
     "expected": 250000.0
   },
   {
-    "ruleId": "BR-SVC-003",
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
     "input": {
       "loanId": 9001,
       "asOf": "2023-06-15",
@@ -85,7 +115,13 @@
     "expected": 250000.0
   },
   {
-    "ruleId": "BR-SVC-003",
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
     "input": {
       "loanId": 9001,
       "asOf": "2023-07-20",
@@ -102,7 +138,13 @@
     "expected": 250000.0
   },
   {
-    "ruleId": "BR-SVC-003",
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
     "input": {
       "loanId": 9002,
       "asOf": "2022-06-14",
@@ -119,7 +161,13 @@
     "expected": 300150.0
   },
   {
-    "ruleId": "BR-SVC-003",
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
     "input": {
       "loanId": 9002,
       "asOf": "2022-06-15",
@@ -136,7 +184,13 @@
     "expected": 300150.0
   },
   {
-    "ruleId": "BR-SVC-003",
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
     "input": {
       "loanId": 9002,
       "asOf": "2022-06-16",
@@ -153,7 +207,13 @@
     "expected": 300211.64
   },
   {
-    "ruleId": "BR-SVC-003",
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
     "input": {
       "loanId": 9002,
       "asOf": "2022-07-15",
@@ -170,7 +230,13 @@
     "expected": 301999.32
   },
   {
-    "ruleId": "BR-SVC-003",
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
     "input": {
       "loanId": 9002,
       "asOf": "2023-06-15",
@@ -187,7 +253,13 @@
     "expected": 322650.0
   },
   {
-    "ruleId": "BR-SVC-003",
+    "ruleIds": [
+      "BR-SVC-003",
+      "BR-SVC-004",
+      "BR-SVC-005",
+      "BR-SVC-006",
+      "BR-SVC-007"
+    ],
     "input": {
       "loanId": 9002,
       "asOf": "2023-07-20",

@@ -1,6 +1,9 @@
 [
   {
-    "ruleId": "BR-AMT-002",
+    "ruleIds": [
+      "BR-AMT-002",
+      "BR-AMT-004"
+    ],
     "input": {
       "principal": 100000.0,
       "annualRatePct": 6.50,
@@ -430,7 +433,10 @@
     ]
   },
   {
-    "ruleId": "BR-AMT-002",
+    "ruleIds": [
+      "BR-AMT-002",
+      "BR-AMT-004"
+    ],
     "input": {
       "principal": 450000.0,
       "annualRatePct": 7.25,
@@ -1028,7 +1034,10 @@
     ]
   },
   {
-    "ruleId": "BR-AMT-002",
+    "ruleIds": [
+      "BR-AMT-002",
+      "BR-AMT-004"
+    ],
     "input": {
       "principal": 25000.0,
       "annualRatePct": 12.50,
@@ -1122,7 +1131,10 @@
     ]
   },
   {
-    "ruleId": "BR-AMT-002",
+    "ruleIds": [
+      "BR-AMT-002",
+      "BR-AMT-004"
+    ],
     "input": {
       "principal": 820000.0,
       "annualRatePct": 6.35,
@@ -1972,7 +1984,10 @@
     ]
   },
   {
-    "ruleId": "BR-AMT-002",
+    "ruleIds": [
+      "BR-AMT-002",
+      "BR-AMT-004"
+    ],
     "input": {
       "principal": 50000.0,
       "annualRatePct": 0.0,

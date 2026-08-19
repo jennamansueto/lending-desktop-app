@@ -1,6 +1,8 @@
 [
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008"
+    ],
     "input": {
       "productType": "TERM",
       "amount": "90000.00",
@@ -21,7 +23,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008"
+    ],
     "input": {
       "productType": "TERM",
       "amount": "90000.00",
@@ -42,7 +46,10 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008",
+      "BR-ELG-011"
+    ],
     "input": {
       "productType": "TERM",
       "amount": "90000.00",
@@ -63,7 +70,10 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008",
+      "BR-ELG-011"
+    ],
     "input": {
       "productType": "TERM",
       "amount": "90000.00",
@@ -84,7 +94,10 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008",
+      "BR-ELG-011"
+    ],
     "input": {
       "productType": "TERM",
       "amount": "90000.00",
@@ -105,7 +118,10 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008",
+      "BR-ELG-011"
+    ],
     "input": {
       "productType": "TERM",
       "amount": "90000.00",
@@ -126,7 +142,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008"
+    ],
     "input": {
       "productType": "TERM",
       "amount": "90000.00",
@@ -147,7 +165,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008"
+    ],
     "input": {
       "productType": "TERM",
       "amount": "90000.00",
@@ -168,7 +188,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008"
+    ],
     "input": {
       "productType": "LOC",
       "amount": "80000.00",
@@ -189,7 +211,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008"
+    ],
     "input": {
       "productType": "LOC",
       "amount": "80000.00",
@@ -210,7 +234,10 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008",
+      "BR-ELG-011"
+    ],
     "input": {
       "productType": "LOC",
       "amount": "80000.00",
@@ -231,7 +258,10 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008",
+      "BR-ELG-011"
+    ],
     "input": {
       "productType": "LOC",
       "amount": "80000.00",
@@ -252,7 +282,10 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008",
+      "BR-ELG-011"
+    ],
     "input": {
       "productType": "LOC",
       "amount": "80000.00",
@@ -273,7 +306,10 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008",
+      "BR-ELG-011"
+    ],
     "input": {
       "productType": "LOC",
       "amount": "80000.00",
@@ -294,7 +330,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008"
+    ],
     "input": {
       "productType": "LOC",
       "amount": "80000.00",
@@ -315,7 +353,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008"
+    ],
     "input": {
       "productType": "LOC",
       "amount": "80000.00",
@@ -336,7 +376,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008"
+    ],
     "input": {
       "productType": "EQUIP",
       "amount": "85000.00",
@@ -357,7 +399,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008"
+    ],
     "input": {
       "productType": "EQUIP",
       "amount": "85000.00",
@@ -378,7 +422,10 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008",
+      "BR-ELG-011"
+    ],
     "input": {
       "productType": "EQUIP",
       "amount": "85000.00",
@@ -399,7 +446,10 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008",
+      "BR-ELG-011"
+    ],
     "input": {
       "productType": "EQUIP",
       "amount": "85000.00",
@@ -420,7 +470,10 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008",
+      "BR-ELG-011"
+    ],
     "input": {
       "productType": "EQUIP",
       "amount": "85000.00",
@@ -441,7 +494,10 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008",
+      "BR-ELG-011"
+    ],
     "input": {
       "productType": "EQUIP",
       "amount": "85000.00",
@@ -462,7 +518,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008"
+    ],
     "input": {
       "productType": "EQUIP",
       "amount": "85000.00",
@@ -483,7 +541,9 @@
     }
   },
   {
-    "ruleId": "BR-ELG-006",
+    "ruleIds": [
+      "BR-ELG-008"
+    ],
     "input": {
       "productType": "EQUIP",
       "amount": "85000.00",

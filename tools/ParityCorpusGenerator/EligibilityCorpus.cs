@@ -9,6 +9,10 @@ namespace Contoso.LendingDesk.ParityCorpus
     /// Case matrices for the intake/eligibility rules and the lookup screen's
     /// pre-qualification hint. Every expected value comes back from
     /// EligibilityHarness/PrequalHarness, i.e. from executing the legacy screens.
+    ///
+    /// Rule IDs are the canonical IDs of docs/business-rules.md. A record's `ruleIds`
+    /// is the matrix's target rule(s) plus the rule that actually decided that case,
+    /// read back from the observed result (CanonicalRules.ForIntakeResult).
     /// </summary>
     internal static class EligibilityCorpus
     {
@@ -41,11 +45,13 @@ namespace Contoso.LendingDesk.ParityCorpus
             };
         }
 
-        private static object Record(string ruleId, EligibilityInput input)
+        private static object Record(EligibilityInput input, params string[] targetRuleIds)
         {
+            var outcome = EligibilityHarness.Evaluate(input);
+            var ruleIds = new List<string>(targetRuleIds) { CanonicalRules.ForIntakeResult(outcome) };
             return new
             {
-                ruleId,
+                ruleIds = CanonicalRules.Set(ruleIds.ToArray()),
                 input = new
                 {
                     productType = input.ProductType,
@@ -58,11 +64,11 @@ namespace Contoso.LendingDesk.ParityCorpus
                     yearsInBusiness = input.YearsInBusiness,
                     borrowerId = input.BorrowerId
                 },
-                expected = EligibilityHarness.Evaluate(input)
+                expected = outcome
             };
         }
 
-        /// <summary>BR-ELG-001: $25,000 floor and $5,000,000 desk ceiling.</summary>
+        /// <summary>BR-ELG-001 / BR-ELG-002: $25,000 floor and $5,000,000 desk ceiling.</summary>
         public static List<object> AmountLimits()
         {
             string[] amounts =
@@ -78,12 +84,12 @@ namespace Contoso.LendingDesk.ParityCorpus
                     input.Amount = amount;
                     input.AnnualIncome = "100000000";
                     input.CollateralValue = "20000000";
-                    records.Add(Record("BR-ELG-001", input));
+                    records.Add(Record(input, "BR-ELG-001", "BR-ELG-002"));
                 }
             return records;
         }
 
-        /// <summary>BR-ELG-002: 12-month floor, product-specific ceiling, and the message's embedded limit.</summary>
+        /// <summary>BR-ELG-003: 12-month floor, product-specific ceiling, and the message's embedded limit.</summary>
         public static List<object> TermLimits()
         {
             var records = new List<object>();
@@ -100,13 +106,13 @@ namespace Contoso.LendingDesk.ParityCorpus
                     var input = Baseline(product);
                     input.TermMonths = term;
                     input.AnnualIncome = "100000000";
-                    records.Add(Record("BR-ELG-002", input));
+                    records.Add(Record(input, "BR-ELG-003"));
                 }
             }
             return records;
         }
 
-        /// <summary>BR-ELG-003: minimum credit score per product (TERM 640, LOC 660, EQUIP 620).</summary>
+        /// <summary>BR-ELG-004: minimum credit score per product (TERM 640, LOC 660, EQUIP 620).</summary>
         public static List<object> MinimumCreditScore()
         {
             string[] scores =
@@ -120,13 +126,14 @@ namespace Contoso.LendingDesk.ParityCorpus
                 {
                     var input = Baseline(product);
                     input.CreditScore = score;
-                    records.Add(Record("BR-ELG-003", input));
+                    records.Add(Record(input, "BR-ELG-004"));
                 }
             return records;
         }
 
         /// <summary>
-        /// BR-ELG-004: DTI cap (0.40 LOC / 0.45 otherwise), including the exact
+        /// BR-ELG-005 / BR-ELG-006: the DTI computed at the product base rate and the
+        /// cap applied to it (0.40 LOC / 0.45 otherwise), including the exact
         /// boundary where DTI equals the cap. Monthly income is pinned at $10,000
         /// so the debt service that lands exactly on the cap is exact in decimal.
         /// </summary>
@@ -154,13 +161,13 @@ namespace Contoso.LendingDesk.ParityCorpus
                     input.Amount = Num(amount);
                     input.AnnualIncome = "120000";
                     input.MonthlyDebt = Num(debt);
-                    records.Add(Record("BR-ELG-004", input));
+                    records.Add(Record(input, "BR-ELG-005", "BR-ELG-006"));
                 }
             }
             return records;
         }
 
-        /// <summary>BR-ELG-005: collateral value must be present and positive.</summary>
+        /// <summary>BR-ELG-007: collateral value must be present and positive.</summary>
         public static List<object> CollateralRequired()
         {
             string[] collaterals = { "0", "-0.01", "-100000", "0.01", "1" };
@@ -170,13 +177,13 @@ namespace Contoso.LendingDesk.ParityCorpus
                 {
                     var input = Baseline(product);
                     input.CollateralValue = collateral;
-                    records.Add(Record("BR-ELG-005", input));
+                    records.Add(Record(input, "BR-ELG-007"));
                 }
             return records;
         }
 
         /// <summary>
-        /// BR-ELG-006: LTV cap per product (TERM 0.90, EQUIP 0.85, LOC 0.80).
+        /// BR-ELG-008: LTV cap per product (TERM 0.90, EQUIP 0.85, LOC 0.80).
         /// Amounts are chosen so a $100,000 collateral value sits exactly on the cap.
         /// </summary>
         public static List<object> LtvCap()
@@ -192,13 +199,13 @@ namespace Contoso.LendingDesk.ParityCorpus
                     var input = Baseline(product);
                     input.Amount = Num(amount);
                     input.CollateralValue = collateral;
-                    records.Add(Record("BR-ELG-006", input));
+                    records.Add(Record(input, "BR-ELG-008"));
                 }
             }
             return records;
         }
 
-        /// <summary>BR-ELG-007: two-years-in-business rule, which only the LOC product applies.</summary>
+        /// <summary>BR-ELG-009: two-years-in-business rule, which only the LOC product applies.</summary>
         public static List<object> YearsInBusiness()
         {
             string[] years = { "-1", "0", "1", "2", "3", "40" };
@@ -210,13 +217,13 @@ namespace Contoso.LendingDesk.ParityCorpus
                     input.Amount = "80000";
                     input.CollateralValue = "200000";
                     input.YearsInBusiness = y;
-                    records.Add(Record("BR-ELG-007", input));
+                    records.Add(Record(input, "BR-ELG-009"));
                 }
             return records;
         }
 
         /// <summary>
-        /// BR-ELG-008: the approved-application result text, including the 3-decimal
+        /// BR-ELG-011: the approved-application result text, including the 3-decimal
         /// DTI/LTV formatting and the currency-formatted estimated payment.
         /// </summary>
         public static List<object> ApprovalResult()
@@ -238,14 +245,17 @@ namespace Contoso.LendingDesk.ParityCorpus
                     input.CollateralValue = c.collateral;
                     input.AnnualIncome = c.income;
                     input.MonthlyDebt = c.debt;
-                    records.Add(Record("BR-ELG-008", input));
+                    // No target rule is passed: the case's rule is whichever one the
+                    // screen actually landed on, so a case built to approve but
+                    // declined by a rule cites that rule instead of BR-ELG-011.
+                    records.Add(Record(input));
                 }
             }
             return records;
         }
 
         /// <summary>
-        /// BR-ELG-009: which message wins when an application breaks several rules at
+        /// BR-ELG-010: which message wins when an application breaks several rules at
         /// once — the screen evaluates amount, term, score, DTI, collateral, LTV and
         /// years-in-business in that fixed order and stops at the first failure.
         /// </summary>
@@ -291,12 +301,12 @@ namespace Contoso.LendingDesk.ParityCorpus
             clean.YearsInBusiness = "5";
             cases.Add(clean);                     // approved
 
-            foreach (var input in cases) records.Add(Record("BR-ELG-009", input));
+            foreach (var input in cases) records.Add(Record(input, "BR-ELG-010"));
             return records;
         }
 
         /// <summary>
-        /// BR-ELG-010: the numeric-validation path. Any unparseable field aborts the
+        /// BR-ELG-012: the numeric-validation path. Any unparseable field aborts the
         /// whole evaluation with a modal dialog instead of a decline, and the borrower
         /// id is only parsed while saving — i.e. after all rules have already passed.
         /// </summary>
@@ -351,12 +361,12 @@ namespace Contoso.LendingDesk.ParityCorpus
             badAmountAndScore.CreditScore = "300";
             cases.Add(badAmountAndScore);
 
-            foreach (var input in cases) records.Add(Record("BR-ELG-010", input));
+            foreach (var input in cases) records.Add(Record(input, "BR-ELG-012"));
             return records;
         }
 
         /// <summary>
-        /// BR-ELG-011: pre-qualification hint on the borrower lookup screen. Executed
+        /// BR-ELG-014: pre-qualification hint on the borrower lookup screen. Executed
         /// against fixture borrowers sitting on every score threshold, through the
         /// screen's own search + row selection.
         /// </summary>
@@ -367,7 +377,7 @@ namespace Contoso.LendingDesk.ParityCorpus
             {
                 records.Add(new
                 {
-                    ruleId = "BR-ELG-011",
+                    ruleIds = CanonicalRules.Set("BR-ELG-014"),
                     input = new
                     {
                         borrowerId = observation.BorrowerId,
@@ -382,7 +392,8 @@ namespace Contoso.LendingDesk.ParityCorpus
         }
 
         /// <summary>
-        /// BR-ELG-012: the divergence between the duplicated hint rules and the intake
+        /// BR-ELG-014 vs. the intake screen: the divergence between the duplicated hint
+        /// rules and the intake
         /// screen. The hint is score-only: it happily pre-qualifies a borrower for LOC
         /// with under two years in business, and ignores amount, term, DTI and LTV,
         /// all of which the intake screen declines on. Captured as-is — both screens
@@ -437,7 +448,7 @@ namespace Contoso.LendingDesk.ParityCorpus
 
                 records.Add(new
                 {
-                    ruleId = "BR-ELG-012",
+                    ruleIds = CanonicalRules.Set("BR-ELG-014", CanonicalRules.ForIntakeResult(intake)),
                     input = new
                     {
                         borrowerId = hint.BorrowerId,
