@@ -2232,5 +2232,996 @@
         "Balance": 0.00
       }
     ]
+  },
+  {
+    "ruleId": "BR-AMT-002",
+    "input": {
+      "principal": 0.55,
+      "annualRatePct": 0.0,
+      "termMonths": 12
+    },
+    "expected": [
+      {
+        "Period": 1,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.50
+      },
+      {
+        "Period": 2,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.45
+      },
+      {
+        "Period": 3,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.40
+      },
+      {
+        "Period": 4,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.35
+      },
+      {
+        "Period": 5,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.30
+      },
+      {
+        "Period": 6,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.25
+      },
+      {
+        "Period": 7,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.20
+      },
+      {
+        "Period": 8,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.15
+      },
+      {
+        "Period": 9,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.10
+      },
+      {
+        "Period": 10,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.05
+      },
+      {
+        "Period": 11,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.00
+      }
+    ]
+  },
+  {
+    "ruleId": "BR-AMT-002",
+    "input": {
+      "principal": 0.65,
+      "annualRatePct": 4.00,
+      "termMonths": 12
+    },
+    "expected": [
+      {
+        "Period": 1,
+        "Payment": 0.06,
+        "Interest": 0.00,
+        "Principal": 0.06,
+        "Balance": 0.59
+      },
+      {
+        "Period": 2,
+        "Payment": 0.06,
+        "Interest": 0.00,
+        "Principal": 0.06,
+        "Balance": 0.53
+      },
+      {
+        "Period": 3,
+        "Payment": 0.06,
+        "Interest": 0.00,
+        "Principal": 0.06,
+        "Balance": 0.47
+      },
+      {
+        "Period": 4,
+        "Payment": 0.06,
+        "Interest": 0.00,
+        "Principal": 0.06,
+        "Balance": 0.41
+      },
+      {
+        "Period": 5,
+        "Payment": 0.06,
+        "Interest": 0.00,
+        "Principal": 0.06,
+        "Balance": 0.35
+      },
+      {
+        "Period": 6,
+        "Payment": 0.06,
+        "Interest": 0.00,
+        "Principal": 0.06,
+        "Balance": 0.29
+      },
+      {
+        "Period": 7,
+        "Payment": 0.06,
+        "Interest": 0.00,
+        "Principal": 0.06,
+        "Balance": 0.23
+      },
+      {
+        "Period": 8,
+        "Payment": 0.06,
+        "Interest": 0.00,
+        "Principal": 0.06,
+        "Balance": 0.17
+      },
+      {
+        "Period": 9,
+        "Payment": 0.06,
+        "Interest": 0.00,
+        "Principal": 0.06,
+        "Balance": 0.11
+      },
+      {
+        "Period": 10,
+        "Payment": 0.06,
+        "Interest": 0.00,
+        "Principal": 0.06,
+        "Balance": 0.05
+      },
+      {
+        "Period": 11,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.00
+      }
+    ]
+  },
+  {
+    "ruleId": "BR-AMT-002",
+    "input": {
+      "principal": 1.15,
+      "annualRatePct": 0.0,
+      "termMonths": 24
+    },
+    "expected": [
+      {
+        "Period": 1,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 1.10
+      },
+      {
+        "Period": 2,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 1.05
+      },
+      {
+        "Period": 3,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 1.00
+      },
+      {
+        "Period": 4,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.95
+      },
+      {
+        "Period": 5,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.90
+      },
+      {
+        "Period": 6,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.85
+      },
+      {
+        "Period": 7,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.80
+      },
+      {
+        "Period": 8,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.75
+      },
+      {
+        "Period": 9,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.70
+      },
+      {
+        "Period": 10,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.65
+      },
+      {
+        "Period": 11,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.60
+      },
+      {
+        "Period": 12,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.55
+      },
+      {
+        "Period": 13,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.50
+      },
+      {
+        "Period": 14,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.45
+      },
+      {
+        "Period": 15,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.40
+      },
+      {
+        "Period": 16,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.35
+      },
+      {
+        "Period": 17,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.30
+      },
+      {
+        "Period": 18,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.25
+      },
+      {
+        "Period": 19,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.20
+      },
+      {
+        "Period": 20,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.15
+      },
+      {
+        "Period": 21,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.10
+      },
+      {
+        "Period": 22,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.05
+      },
+      {
+        "Period": 23,
+        "Payment": 0.05,
+        "Interest": 0.00,
+        "Principal": 0.05,
+        "Balance": 0.00
+      }
+    ]
+  },
+  {
+    "ruleId": "BR-AMT-002",
+    "input": {
+      "principal": 0.60,
+      "annualRatePct": 4.00,
+      "termMonths": 24
+    },
+    "expected": [
+      {
+        "Period": 1,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.57
+      },
+      {
+        "Period": 2,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.54
+      },
+      {
+        "Period": 3,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.51
+      },
+      {
+        "Period": 4,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.48
+      },
+      {
+        "Period": 5,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.45
+      },
+      {
+        "Period": 6,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.42
+      },
+      {
+        "Period": 7,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.39
+      },
+      {
+        "Period": 8,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.36
+      },
+      {
+        "Period": 9,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.33
+      },
+      {
+        "Period": 10,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.30
+      },
+      {
+        "Period": 11,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.27
+      },
+      {
+        "Period": 12,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.24
+      },
+      {
+        "Period": 13,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.21
+      },
+      {
+        "Period": 14,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.18
+      },
+      {
+        "Period": 15,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.15
+      },
+      {
+        "Period": 16,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.12
+      },
+      {
+        "Period": 17,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.09
+      },
+      {
+        "Period": 18,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.06
+      },
+      {
+        "Period": 19,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.03
+      },
+      {
+        "Period": 20,
+        "Payment": 0.03,
+        "Interest": 0.00,
+        "Principal": 0.03,
+        "Balance": 0.00
+      }
+    ]
+  },
+  {
+    "ruleId": "BR-AMT-002",
+    "input": {
+      "principal": 0.70,
+      "annualRatePct": 0.0,
+      "termMonths": 36
+    },
+    "expected": [
+      {
+        "Period": 1,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.68
+      },
+      {
+        "Period": 2,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.66
+      },
+      {
+        "Period": 3,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.64
+      },
+      {
+        "Period": 4,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.62
+      },
+      {
+        "Period": 5,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.60
+      },
+      {
+        "Period": 6,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.58
+      },
+      {
+        "Period": 7,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.56
+      },
+      {
+        "Period": 8,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.54
+      },
+      {
+        "Period": 9,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.52
+      },
+      {
+        "Period": 10,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.50
+      },
+      {
+        "Period": 11,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.48
+      },
+      {
+        "Period": 12,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.46
+      },
+      {
+        "Period": 13,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.44
+      },
+      {
+        "Period": 14,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.42
+      },
+      {
+        "Period": 15,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.40
+      },
+      {
+        "Period": 16,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.38
+      },
+      {
+        "Period": 17,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.36
+      },
+      {
+        "Period": 18,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.34
+      },
+      {
+        "Period": 19,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.32
+      },
+      {
+        "Period": 20,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.30
+      },
+      {
+        "Period": 21,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.28
+      },
+      {
+        "Period": 22,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.26
+      },
+      {
+        "Period": 23,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.24
+      },
+      {
+        "Period": 24,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.22
+      },
+      {
+        "Period": 25,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.20
+      },
+      {
+        "Period": 26,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.18
+      },
+      {
+        "Period": 27,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.16
+      },
+      {
+        "Period": 28,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.14
+      },
+      {
+        "Period": 29,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.12
+      },
+      {
+        "Period": 30,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.10
+      },
+      {
+        "Period": 31,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.08
+      },
+      {
+        "Period": 32,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.06
+      },
+      {
+        "Period": 33,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.04
+      },
+      {
+        "Period": 34,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.02
+      },
+      {
+        "Period": 35,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.00
+      }
+    ]
+  },
+  {
+    "ruleId": "BR-AMT-002",
+    "input": {
+      "principal": 0.65,
+      "annualRatePct": 6.50,
+      "termMonths": 36
+    },
+    "expected": [
+      {
+        "Period": 1,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.63
+      },
+      {
+        "Period": 2,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.61
+      },
+      {
+        "Period": 3,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.59
+      },
+      {
+        "Period": 4,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.57
+      },
+      {
+        "Period": 5,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.55
+      },
+      {
+        "Period": 6,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.53
+      },
+      {
+        "Period": 7,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.51
+      },
+      {
+        "Period": 8,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.49
+      },
+      {
+        "Period": 9,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.47
+      },
+      {
+        "Period": 10,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.45
+      },
+      {
+        "Period": 11,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.43
+      },
+      {
+        "Period": 12,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.41
+      },
+      {
+        "Period": 13,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.39
+      },
+      {
+        "Period": 14,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.37
+      },
+      {
+        "Period": 15,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.35
+      },
+      {
+        "Period": 16,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.33
+      },
+      {
+        "Period": 17,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.31
+      },
+      {
+        "Period": 18,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.29
+      },
+      {
+        "Period": 19,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.27
+      },
+      {
+        "Period": 20,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.25
+      },
+      {
+        "Period": 21,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.23
+      },
+      {
+        "Period": 22,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.21
+      },
+      {
+        "Period": 23,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.19
+      },
+      {
+        "Period": 24,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.17
+      },
+      {
+        "Period": 25,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.15
+      },
+      {
+        "Period": 26,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.13
+      },
+      {
+        "Period": 27,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.11
+      },
+      {
+        "Period": 28,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.09
+      },
+      {
+        "Period": 29,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.07
+      },
+      {
+        "Period": 30,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.05
+      },
+      {
+        "Period": 31,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.03
+      },
+      {
+        "Period": 32,
+        "Payment": 0.02,
+        "Interest": 0.00,
+        "Principal": 0.02,
+        "Balance": 0.01
+      },
+      {
+        "Period": 33,
+        "Payment": 0.01,
+        "Interest": 0.00,
+        "Principal": 0.01,
+        "Balance": 0.00
+      }
+    ]
   }
 ]

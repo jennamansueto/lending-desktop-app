@@ -1,23 +1,40 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
+using System.Threading;
 using Contoso.LendingDesk.Core;
 using Newtonsoft.Json;
 
 namespace Contoso.LendingDesk.ParityCorpus
 {
     /// <summary>
-    /// Executes the legacy pricing/amortization business logic across a matrix of
-    /// representative and edge-case inputs and records {ruleId, input, expectedOutput}
-    /// golden records. These files are the behavioral contract that the migrated
-    /// service layer must reproduce exactly.
+    /// Executes the legacy business logic across a matrix of representative and
+    /// edge-case inputs and records {ruleId, input, expectedOutput} golden records.
+    /// These files are the behavioral contract that the migrated service layer must
+    /// reproduce exactly.
+    ///
+    /// Pricing/amortization rules run the Core.LoanCalculator code the WinForms
+    /// client calls; eligibility and pre-qualification run verbatim mirrors of the
+    /// form code-behind (see EligibilityRules / PrequalRules); servicing rules call
+    /// the PL/SQL stored functions in the seeded Oracle schema. No expected value is
+    /// hand-derived.
     ///
     /// Usage: ParityCorpusGenerator.exe [outputDir]   (default: parity/golden)
+    /// Requires the seeded database (docker compose up -d; ./database/setup-db.sh)
+    /// for the BR-SVC files.
     /// </summary>
     internal static class Program
     {
         private static void Main(string[] args)
         {
+            // The legacy client runs on en-US Windows desktops, so the currency and
+            // decimal formats baked into the user-visible result strings are en-US.
+            // Pinning the culture keeps the corpus byte-identical on any host.
+            var culture = new CultureInfo("en-US");
+            Thread.CurrentThread.CurrentCulture = culture;
+            CultureInfo.DefaultThreadCurrentCulture = culture;
+
             string outDir = args.Length > 0 ? args[0] : Path.Combine("parity", "golden");
             Directory.CreateDirectory(outDir);
 
@@ -30,7 +47,28 @@ namespace Contoso.LendingDesk.ParityCorpus
             WriteCorpus(outDir, "BR-AMT-001_monthly_payment.json", GenMonthlyPayment());
             WriteCorpus(outDir, "BR-AMT-002_amortization_schedule.json", GenSchedules());
 
+            WriteCorpus(outDir, "BR-ELG-001_amount_minimum.json", EligibilityCorpus.AmountMinimum());
+            WriteCorpus(outDir, "BR-ELG-002_amount_desk_maximum.json", EligibilityCorpus.AmountDeskMaximum());
+            WriteCorpus(outDir, "BR-ELG-003_term_limits_by_product.json", EligibilityCorpus.TermLimits());
+            WriteCorpus(outDir, "BR-ELG-004_minimum_credit_score_by_product.json", EligibilityCorpus.MinimumCreditScore());
+            WriteCorpus(outDir, "BR-ELG-005_dti_cap.json", EligibilityCorpus.DtiCap());
+            WriteCorpus(outDir, "BR-ELG-006_collateral_value_required.json", EligibilityCorpus.CollateralRequired());
+            WriteCorpus(outDir, "BR-ELG-007_ltv_cap_by_product.json", EligibilityCorpus.LtvCap());
+            WriteCorpus(outDir, "BR-ELG-008_loc_minimum_years_in_business.json", EligibilityCorpus.YearsInBusiness());
+            WriteCorpus(outDir, "BR-ELG-009_eligibility_decision.json", EligibilityCorpus.Decision());
+            WriteCorpus(outDir, "BR-PQL-001_prequalification_hint.json", EligibilityCorpus.PrequalificationHint());
+
+            // These two execute PL/SQL against the seeded Oracle schema.
+            WriteCorpus(outDir, "BR-SVC-001_late_fee.json", ServicingCorpus.LateFee());
+            WriteCorpus(outDir, "BR-SVC-002_payoff_quote.json", ServicingCorpus.PayoffQuote());
+
             Console.WriteLine("Parity corpus written to " + Path.GetFullPath(outDir));
+            Console.Out.Flush();
+
+            // The Oracle managed driver leaves a pool-manager thread behind that mono
+            // cannot join at shutdown (it throws ExecutionEngineException after Main
+            // returns), which would otherwise poison the exit code.
+            Environment.Exit(0);
         }
 
         private static void WriteCorpus(string dir, string file, object records)
@@ -39,6 +77,7 @@ namespace Contoso.LendingDesk.ParityCorpus
                 JsonConvert.SerializeObject(records, Formatting.Indented));
             Console.WriteLine("  wrote " + file);
         }
+
 
         private static readonly string[] Products = { "TERM", "LOC", "EQUIP" };
 
@@ -134,7 +173,19 @@ namespace Contoso.LendingDesk.ParityCorpus
                 new { principal = 450000m, rate = 7.25m, term = 84 },
                 new { principal = 25000m, rate = 12.50m, term = 12 },
                 new { principal = 820000m, rate = 6.35m, term = 120 },
-                new { principal = 50000m, rate = 0m, term = 36 }
+                new { principal = 50000m, rate = 0m, term = 36 },
+
+                // principalPortion >= balance before the final period
+                // (LoanCalculator.cs:114) — the early-termination branch. It needs the
+                // accumulated away-from-zero payment rounding to exceed one payment,
+                // which only happens on principals small relative to the term; found
+                // by scanning the real BuildSchedule, not by hand derivation.
+                new { principal = 0.55m, rate = 0m, term = 12 },     // ends at period 11
+                new { principal = 0.65m, rate = 4.00m, term = 12 },  // ends at period 11
+                new { principal = 1.15m, rate = 0m, term = 24 },     // ends at period 23
+                new { principal = 0.60m, rate = 4.00m, term = 24 },  // ends at period 20
+                new { principal = 0.70m, rate = 0m, term = 36 },     // ends at period 35
+                new { principal = 0.65m, rate = 6.50m, term = 36 }
             };
             foreach (var c in cases)
             {
