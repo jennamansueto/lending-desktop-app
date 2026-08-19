@@ -1,0 +1,170 @@
+[
+  {
+    "ruleId": "BR-ELG-009",
+    "input": {
+      "productType": "LOC",
+      "amount": "1000",
+      "termMonths": "999",
+      "annualIncome": "12000",
+      "monthlyDebt": "0",
+      "creditScore": "300",
+      "collateralValue": "0",
+      "yearsInBusiness": "0",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "DECLINED",
+      "ResultText": "DECLINED\nLoan amount below $25,000 minimum.",
+      "ResultForeColor": "Firebrick",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-009",
+    "input": {
+      "productType": "LOC",
+      "amount": "100000",
+      "termMonths": "999",
+      "annualIncome": "12000",
+      "monthlyDebt": "0",
+      "creditScore": "300",
+      "collateralValue": "0",
+      "yearsInBusiness": "0",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "DECLINED",
+      "ResultText": "DECLINED\nTerm must be between 12 and 36 months for product LOC.",
+      "ResultForeColor": "Firebrick",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-009",
+    "input": {
+      "productType": "LOC",
+      "amount": "100000",
+      "termMonths": "36",
+      "annualIncome": "12000",
+      "monthlyDebt": "0",
+      "creditScore": "300",
+      "collateralValue": "0",
+      "yearsInBusiness": "0",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "DECLINED",
+      "ResultText": "DECLINED\nCredit score 300 below product minimum of 660.",
+      "ResultForeColor": "Firebrick",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-009",
+    "input": {
+      "productType": "LOC",
+      "amount": "100000",
+      "termMonths": "36",
+      "annualIncome": "12000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "0",
+      "yearsInBusiness": "0",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "DECLINED",
+      "ResultText": "DECLINED\nDTI 3.099 exceeds maximum 0.40.",
+      "ResultForeColor": "Firebrick",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-009",
+    "input": {
+      "productType": "LOC",
+      "amount": "100000",
+      "termMonths": "36",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "0",
+      "yearsInBusiness": "0",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "DECLINED",
+      "ResultText": "DECLINED\nCollateral value required.",
+      "ResultForeColor": "Firebrick",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-009",
+    "input": {
+      "productType": "LOC",
+      "amount": "100000",
+      "termMonths": "36",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "50000",
+      "yearsInBusiness": "0",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "DECLINED",
+      "ResultText": "DECLINED\nLTV 2.000 exceeds maximum 0.80 for LOC.",
+      "ResultForeColor": "Firebrick",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-009",
+    "input": {
+      "productType": "LOC",
+      "amount": "100000",
+      "termMonths": "36",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "500000",
+      "yearsInBusiness": "0",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "DECLINED",
+      "ResultText": "DECLINED\nLines of credit require at least 2 years in business.",
+      "ResultForeColor": "Firebrick",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  },
+  {
+    "ruleId": "BR-ELG-009",
+    "input": {
+      "productType": "LOC",
+      "amount": "100000",
+      "termMonths": "36",
+      "annualIncome": "5000000",
+      "monthlyDebt": "0",
+      "creditScore": "800",
+      "collateralValue": "500000",
+      "yearsInBusiness": "5",
+      "borrowerId": "1"
+    },
+    "expected": {
+      "Outcome": "APPROVED",
+      "ResultText": "APPROVED FOR UNDERWRITING\nDTI: 0.007   LTV: 0.200\nEst. payment at base rate: $3,099.15",
+      "ResultForeColor": "DarkGreen",
+      "DialogTitle": null,
+      "DialogText": null
+    }
+  }
+]

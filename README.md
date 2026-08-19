@@ -51,7 +51,9 @@ mono src/LendingDesk/bin/Debug/net472/LendingDesk.exe
 mono tools/ParityCorpusGenerator/bin/Debug/net472/ParityCorpusGenerator.exe parity/golden
 ```
 
-Generates `parity/golden/*.json` — the behavioral contract (rule ID → input → expected output) used to verify the migrated service layer.
+Generates `parity/golden/*.json` — the behavioral contract (rule ID → input → expected output) used to verify the migrated service layer. Run it from the repo root, with the database up and a display available (`xvfb-run` is fine): the eligibility rules are captured by driving the real WinForms screens and the servicing rules by calling `PKG_LENDING`.
+
+See `parity/README.md` for the rule-ID → file → case-count inventory and the legacy quirks the corpus pins down.
 
 ## Business rule inventory (high level)
 
