@@ -1,0 +1,3918 @@
+{
+  "GeneratedAtUtc": "2026-08-26T10:49:23.6076168Z",
+  "Sweeps": [
+    {
+      "Id": "S1",
+      "Name": "Screen / form inventory",
+      "Method": "Roslyn: classes deriving from System.Windows.Forms.Form; control graph from field and local declarations of Control-derived types",
+      "Hits": 5,
+      "NegativeResult": false,
+      "Patterns": [],
+      "Note": "Adapted: no .Designer.cs files exist \u2014 UI is constructed imperatively in constructors."
+    },
+    {
+      "Id": "S2",
+      "Name": "Event-handler enumeration",
+      "Method": "Roslyn: \u0027\u002B=\u0027 assignments whose left symbol is an event; right side resolved as method group or anonymous function",
+      "Hits": 12,
+      "NegativeResult": false,
+      "Patterns": [],
+      "Note": "4 of 12 handlers are lambdas. Non-button triggers are included (a DataGridView SelectionChanged fires a business rule)."
+    },
+    {
+      "Id": "S3",
+      "Name": "Static call graph",
+      "Method": "Roslyn semantic-model callee resolution, restricted to callees with source declarations",
+      "Hits": 42,
+      "NegativeResult": false,
+      "Patterns": [],
+      "Note": "No reflection, DI or late binding exists in this codebase, so resolution is complete rather than over-approximate."
+    },
+    {
+      "Id": "S4/S5",
+      "Name": "Data-access site extraction and SQL parsing",
+      "Method": "Roslyn: *Command construction sites; command text resolved as constant or traced one hop to calling sites; Oracle-dialect statement parse",
+      "Hits": 5,
+      "NegativeResult": false,
+      "Patterns": [],
+      "Note": "Probe result: 100% of statements are literal with named binds. No concatenation, no query builder \u2014 the DB-side capture fallback is not required."
+    },
+    {
+      "Id": "M1",
+      "Name": "Modal navigation mapper (added)",
+      "Method": "Roslyn: ShowDialog/Show invocations on Form-derived receivers, attributed to the enclosing handler (including lambda handlers)",
+      "Hits": 4,
+      "NegativeResult": false,
+      "Patterns": [],
+      "Note": "Not present in the source methodology; without it this application has no journey spine."
+    },
+    {
+      "Id": "S6",
+      "Name": "Schema and constraint pull",
+      "Method": "DDL parse of database/*.sql (CREATE TABLE, REFERENCES, CHECK IN, DEFAULT)",
+      "Hits": 5,
+      "NegativeResult": false,
+      "Patterns": [],
+      "Note": "Schema is in the repository as DDL, so this is a file parse rather than a live DBA_* pull. No triggers and no CREATE JOB exist in the DDL."
+    },
+    {
+      "Id": "S4b/S5b",
+      "Name": "PL/SQL routine and embedded-SQL extraction",
+      "Method": "Package-body parse: FUNCTION/PROCEDURE blocks, SELECT INTO / DML inside bodies",
+      "Hits": 5,
+      "NegativeResult": false,
+      "Patterns": [],
+      "Note": "Adaptation: in-database logic is a data-access site, not an opaque endpoint."
+    },
+    {
+      "Id": "S6b",
+      "Name": "Seed and setup script DML (added)",
+      "Method": "Statement split over database/**/*.sql files that contain no routine definitions",
+      "Hits": 25,
+      "NegativeResult": false,
+      "Patterns": [],
+      "Note": "Labelled seed-tooling and excluded from the application write set, so that a table written only by seed data is still reported as having no application writer."
+    },
+    {
+      "Id": "S7",
+      "Name": "Job and timer inventory",
+      "Method": "Pattern scan across all source, SQL, project and configuration files of the system under discovery (the pipeline\u0027s own sources are excluded)",
+      "Hits": 0,
+      "NegativeResult": true,
+      "Patterns": [
+        "DBA_SCHEDULER",
+        "DBMS_SCHEDULER",
+        "CREATE\\s\u002BJOB",
+        "System\\.Timers\\.Timer",
+        "System\\.Threading\\.Timer",
+        "ServiceBase",
+        "\u003CTask\\b",
+        "crontab",
+        "Quartz"
+      ],
+      "Note": "No scheduler jobs, service timers or Task Scheduler definitions. Note that database/seed/generate_schedules.sql is an anonymous PL/SQL block that looks like batch process logic and is in fact seed tooling \u2014 classified explicitly so it is not migrated as a job."
+    },
+    {
+      "Id": "S8",
+      "Name": "Queue topology",
+      "Method": "Pattern scan across all source, SQL, project and configuration files of the system under discovery (the pipeline\u0027s own sources are excluded)",
+      "Hits": 0,
+      "NegativeResult": true,
+      "Patterns": [
+        "RabbitMQ",
+        "IModel\\b",
+        "BasicPublish",
+        "routingKey",
+        "ExchangeDeclare",
+        "System\\.Messaging",
+        "MSMQ",
+        "ServiceBusClient",
+        "KafkaProducer",
+        "IBusControl"
+      ],
+      "Note": "No messaging of any kind. Evidence class E3 is empty for this system."
+    },
+    {
+      "Id": "S9",
+      "Name": "External integration sites",
+      "Method": "Pattern scan across all source, SQL, project and configuration files of the system under discovery (the pipeline\u0027s own sources are excluded)",
+      "Hits": 0,
+      "NegativeResult": true,
+      "Patterns": [
+        "HttpClient",
+        "WebRequest",
+        "WebClient",
+        "System\\.ServiceModel",
+        "ChannelFactory",
+        "SoapHttpClientProtocol",
+        "RestClient",
+        "\u003Cendpoint\\b",
+        "https?://"
+      ],
+      "Note": "No HTTP/WCF/SOAP clients and no endpoints in configuration. The only out-of-process boundary is Oracle, so evidence class E5 is empty."
+    },
+    {
+      "Id": "S10",
+      "Name": "Shared-library fan-in",
+      "Method": "ProjectReference graph across the solution",
+      "Hits": 1,
+      "NegativeResult": false,
+      "Patterns": [],
+      "Note": "2 projects, 1 project reference(s): ParityCorpusGenerator \u2192 LendingDesk. No load-bearing shared library exists, so fan-in cannot be used to prioritise the slice the way the source methodology assumes."
+    },
+    {
+      "Id": "M3",
+      "Name": "Configuration-key reachability (added)",
+      "Method": "Parse *.config add/@key and add/@name; search source for the literal key",
+      "Hits": 3,
+      "NegativeResult": false,
+      "Patterns": [],
+      "Note": "2 of 3 keys are never read."
+    },
+    {
+      "Id": "S12",
+      "Name": "Business-rule candidates",
+      "Method": "Roslyn matchers: guard-clause rejects, descending band ladders, product-keyed conditional chains, threshold constants, rounding/precision sites",
+      "Hits": 23,
+      "NegativeResult": false,
+      "Patterns": [],
+      "Note": "Retuned for this codebase: rules are guard clauses and nested ternaries in code-behind, not a rules engine."
+    },
+    {
+      "Id": "M2",
+      "Name": "Cross-copy rule equivalence (added)",
+      "Method": "Decision-table diff over shared thresholds; comparison artifact generated rather than asserted",
+      "Hits": 2,
+      "NegativeResult": false,
+      "Patterns": []
+    },
+    {
+      "Id": "E6",
+      "Name": "Runtime confirmation of in-database rules",
+      "Method": "PKG_LENDING routines executed over a boundary matrix against the live Oracle instance; observed results recorded as golden records",
+      "Hits": 100,
+      "NegativeResult": false,
+      "Patterns": [],
+      "Note": "CALC_LATE_FEE: 80 cases; GET_PAYOFF_AMOUNT: 20 cases"
+    },
+    {
+      "Id": "P1",
+      "Name": "Parity-corpus coverage",
+      "Method": "Match rule owner method names against parity/golden/*.json",
+      "Hits": 6,
+      "NegativeResult": false,
+      "Patterns": [],
+      "Note": "24 of 30 located rules have no golden record."
+    },
+    {
+      "Id": "S11",
+      "Name": "Reachability",
+      "Method": "Entry-point closure over the S3 call graph, seeded with Main, screen constructors and every wired event handler",
+      "Hits": 0,
+      "NegativeResult": true,
+      "Patterns": [],
+      "Note": "No unreached methods. Unusually trustworthy here because there is no reflection to under-approximate the graph."
+    }
+  ],
+  "Nodes": [
+    {
+      "Id": "screen:BorrowerLookupForm",
+      "Kind": "Screen",
+      "Label": "Borrower Lookup",
+      "Owner": "LendingDesk",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+          "Line": 9,
+          "Matcher": "S1.FormDerivedClass",
+          "Snippet": "class BorrowerLookupForm : Form"
+        }
+      ],
+      "Attributes": {
+        "type": "Contoso.LendingDesk.Forms.BorrowerLookupForm",
+        "controls": "TextBox txtSearch; DataGridView grid; Label lblEligibility; TextBox txtSearch; DataGridView grid; Label lblEligibility; Label lbl; Button btnSearch",
+        "labelCandidates": ""
+      }
+    },
+    {
+      "Id": "screen:LoanApplicationForm",
+      "Kind": "Screen",
+      "Label": "New Loan Application",
+      "Owner": "LendingDesk",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 9,
+          "Matcher": "S1.FormDerivedClass",
+          "Snippet": "class LoanApplicationForm : Form"
+        }
+      ],
+      "Attributes": {
+        "type": "Contoso.LendingDesk.Forms.LoanApplicationForm",
+        "controls": "TextBox txtBorrowerId; ComboBox cboProduct; TextBox txtAmount; TextBox txtTermMonths; TextBox txtAnnualIncome; TextBox txtMonthlyDebt; TextBox txtCreditScore; TextBox txtCollateralValue; TextBox txtYearsInBusiness; Label lblResult; Button btnSubmit; TextBox txtBorrowerId; ComboBox cboProduct; TextBox txtAmount; TextBox txtTermMonths; TextBox txtAnnualIncome; TextBox txtMonthlyDebt; TextBox txtCreditScore; TextBox txtCollateralValue; TextBox txtYearsInBusiness; Label lblResult; Button btnSubmit; Label lbl",
+        "labelCandidates": "Borrower ID:; Product:; Loan Amount ($):; Term (months):; Annual Income ($):; Monthly Debt Svc ($):; Credit Score:; Collateral Value ($):; Years in Business:"
+      }
+    },
+    {
+      "Id": "screen:MainForm",
+      "Kind": "Screen",
+      "Label": "Contoso Commercial Lending Desk v3.8.2",
+      "Owner": "LendingDesk",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/MainForm.cs",
+          "Line": 7,
+          "Matcher": "S1.FormDerivedClass",
+          "Snippet": "class MainForm : Form"
+        }
+      ],
+      "Attributes": {
+        "type": "Contoso.LendingDesk.Forms.MainForm",
+        "controls": "Label header; Label sub; Button btnNewApp; Button btnPricing; Button btnLookup; Button btnStatements; Label status",
+        "labelCandidates": ""
+      }
+    },
+    {
+      "Id": "screen:PricingForm",
+      "Kind": "Screen",
+      "Label": "Pricing \u0026 Amortization",
+      "Owner": "LendingDesk",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/PricingForm.cs",
+          "Line": 9,
+          "Matcher": "S1.FormDerivedClass",
+          "Snippet": "class PricingForm : Form"
+        }
+      ],
+      "Attributes": {
+        "type": "Contoso.LendingDesk.Forms.PricingForm",
+        "controls": "ComboBox cboProduct; TextBox txtAmount; TextBox txtTermMonths; TextBox txtCreditScore; TextBox txtLtv; TextBox txtDeposits; Label lblRate; Label lblFee; Label lblPayment; DataGridView grid; TextBox txtLateDays; Label lblLateFee; ComboBox cboProduct; TextBox txtAmount; TextBox txtTermMonths; TextBox txtCreditScore; TextBox txtLtv; TextBox txtDeposits; Label lblRate; Label lblFee; Label lblPayment; DataGridView grid; TextBox txtLateDays; Label lblLateFee; Button btnPrice; Label lblLate; Button btnLate; Label lbl",
+        "labelCandidates": "Product:; Loan Amount ($):; Term (months):; Credit Score:; LTV (0-1):; Deposit Balance ($):"
+      }
+    },
+    {
+      "Id": "screen:StatementsForm",
+      "Kind": "Screen",
+      "Label": "Statements Export",
+      "Owner": "LendingDesk",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/StatementsForm.cs",
+          "Line": 11,
+          "Matcher": "S1.FormDerivedClass",
+          "Snippet": "class StatementsForm : Form"
+        }
+      ],
+      "Attributes": {
+        "type": "Contoso.LendingDesk.Forms.StatementsForm",
+        "controls": "TextBox txtLoanId; DataGridView grid; Label lblPayoff; TextBox txtLoanId; DataGridView grid; Label lblPayoff; Label lbl; Button btnLoad; Button btnExport; Button btnPayoff",
+        "labelCandidates": ""
+      }
+    },
+    {
+      "Id": "handler:BorrowerLookupForm.btnSearch_Click",
+      "Kind": "Handler",
+      "Label": "BorrowerLookupForm: btnSearch.Click",
+      "Owner": "screen:BorrowerLookupForm",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+          "Line": 25,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnSearch.Click \u002B= btnSearch_Click"
+        }
+      ],
+      "Attributes": {
+        "event": "Click",
+        "trigger": "btnSearch"
+      }
+    },
+    {
+      "Id": "handler:BorrowerLookupForm.grid_SelectionChanged",
+      "Kind": "Handler",
+      "Label": "BorrowerLookupForm: grid.SelectionChanged",
+      "Owner": "screen:BorrowerLookupForm",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+          "Line": 32,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "grid.SelectionChanged \u002B= grid_SelectionChanged"
+        }
+      ],
+      "Attributes": {
+        "event": "SelectionChanged",
+        "trigger": "grid"
+      }
+    },
+    {
+      "Id": "handler:LoanApplicationForm.btnSubmit_Click",
+      "Kind": "Handler",
+      "Label": "LoanApplicationForm: btnSubmit.Click",
+      "Owner": "screen:LoanApplicationForm",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 46,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnSubmit.Click \u002B= btnSubmit_Click"
+        }
+      ],
+      "Attributes": {
+        "event": "Click",
+        "trigger": "btnSubmit"
+      }
+    },
+    {
+      "Id": "handler:MainForm.lambda_btnNewApp_Click",
+      "Kind": "Handler",
+      "Label": "MainForm: btnNewApp.Click",
+      "Owner": "screen:MainForm",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/MainForm.cs",
+          "Line": 33,
+          "Matcher": "S2.LambdaHandler",
+          "Snippet": "btnNewApp.Click \u002B= (s, e) =\u003E new LoanApplicationForm().ShowDialog(this)"
+        }
+      ],
+      "Attributes": {
+        "event": "Click",
+        "trigger": "btnNewApp"
+      }
+    },
+    {
+      "Id": "handler:MainForm.lambda_btnPricing_Click",
+      "Kind": "Handler",
+      "Label": "MainForm: btnPricing.Click",
+      "Owner": "screen:MainForm",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/MainForm.cs",
+          "Line": 36,
+          "Matcher": "S2.LambdaHandler",
+          "Snippet": "btnPricing.Click \u002B= (s, e) =\u003E new PricingForm().ShowDialog(this)"
+        }
+      ],
+      "Attributes": {
+        "event": "Click",
+        "trigger": "btnPricing"
+      }
+    },
+    {
+      "Id": "handler:MainForm.lambda_btnLookup_Click",
+      "Kind": "Handler",
+      "Label": "MainForm: btnLookup.Click",
+      "Owner": "screen:MainForm",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/MainForm.cs",
+          "Line": 39,
+          "Matcher": "S2.LambdaHandler",
+          "Snippet": "btnLookup.Click \u002B= (s, e) =\u003E new BorrowerLookupForm().ShowDialog(this)"
+        }
+      ],
+      "Attributes": {
+        "event": "Click",
+        "trigger": "btnLookup"
+      }
+    },
+    {
+      "Id": "handler:MainForm.lambda_btnStatements_Click",
+      "Kind": "Handler",
+      "Label": "MainForm: btnStatements.Click",
+      "Owner": "screen:MainForm",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/MainForm.cs",
+          "Line": 42,
+          "Matcher": "S2.LambdaHandler",
+          "Snippet": "btnStatements.Click \u002B= (s, e) =\u003E new StatementsForm().ShowDialog(this)"
+        }
+      ],
+      "Attributes": {
+        "event": "Click",
+        "trigger": "btnStatements"
+      }
+    },
+    {
+      "Id": "handler:PricingForm.btnPrice_Click",
+      "Kind": "Handler",
+      "Label": "PricingForm: btnPrice.Click",
+      "Owner": "screen:PricingForm",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/PricingForm.cs",
+          "Line": 42,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnPrice.Click \u002B= btnPrice_Click"
+        }
+      ],
+      "Attributes": {
+        "event": "Click",
+        "trigger": "btnPrice"
+      }
+    },
+    {
+      "Id": "handler:PricingForm.btnLateFee_Click",
+      "Kind": "Handler",
+      "Label": "PricingForm: btnLate.Click",
+      "Owner": "screen:PricingForm",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/PricingForm.cs",
+          "Line": 54,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnLate.Click \u002B= btnLateFee_Click"
+        }
+      ],
+      "Attributes": {
+        "event": "Click",
+        "trigger": "btnLate"
+      }
+    },
+    {
+      "Id": "handler:StatementsForm.btnLoad_Click",
+      "Kind": "Handler",
+      "Label": "StatementsForm: btnLoad.Click",
+      "Owner": "screen:StatementsForm",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/StatementsForm.cs",
+          "Line": 27,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnLoad.Click \u002B= btnLoad_Click"
+        }
+      ],
+      "Attributes": {
+        "event": "Click",
+        "trigger": "btnLoad"
+      }
+    },
+    {
+      "Id": "handler:StatementsForm.btnExport_Click",
+      "Kind": "Handler",
+      "Label": "StatementsForm: btnExport.Click",
+      "Owner": "screen:StatementsForm",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/StatementsForm.cs",
+          "Line": 29,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnExport.Click \u002B= btnExport_Click"
+        }
+      ],
+      "Attributes": {
+        "event": "Click",
+        "trigger": "btnExport"
+      }
+    },
+    {
+      "Id": "handler:StatementsForm.btnPayoff_Click",
+      "Kind": "Handler",
+      "Label": "StatementsForm: btnPayoff.Click",
+      "Owner": "screen:StatementsForm",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/StatementsForm.cs",
+          "Line": 31,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnPayoff.Click \u002B= btnPayoff_Click"
+        }
+      ],
+      "Attributes": {
+        "event": "Click",
+        "trigger": "btnPayoff"
+      }
+    },
+    {
+      "Id": "dataaccess:1f64d8b8",
+      "Kind": "DataAccessSite",
+      "Label": "BorrowerLookupForm.btnSearch_Click \u2014 SELECT LOAN,BORROWER",
+      "Owner": "method:BorrowerLookupForm.btnSearch_Click",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+          "Line": 44,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "SELECT B.BORROWER_ID, B.LEGAL_NAME, B.TAX_ID, B.CREDIT_SCORE, B.DEPOSIT_BALANCE, B.YEARS_IN_BUSINESS, (SELECT COUNT(*) FROM LOAN L WHERE L.BORROWER_ID = B.BORRO"
+        }
+      ],
+      "Attributes": {
+        "storedProcedure": "false"
+      }
+    },
+    {
+      "Id": "dataaccess:195d7e0a",
+      "Kind": "DataAccessSite",
+      "Label": "StatementsForm.btnLoad_Click \u2014 SELECT PAYMENT_SCHEDULE",
+      "Owner": "method:StatementsForm.btnLoad_Click",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/StatementsForm.cs",
+          "Line": 47,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "SELECT PERIOD_NO, DUE_DATE, PAYMENT_AMT, INTEREST_AMT, PRINCIPAL_AMT, BALANCE_AFTER FROM PAYMENT_SCHEDULE WHERE LOAN_ID = :id ORDER BY PERIOD_NO"
+        }
+      ],
+      "Attributes": {
+        "storedProcedure": "false"
+      }
+    },
+    {
+      "Id": "dataaccess:ee5f6888",
+      "Kind": "DataAccessSite",
+      "Label": "LoanApplicationForm.SaveApplication \u2014 INSERT LOAN_APPLICATION",
+      "Owner": "method:LoanApplicationForm.SaveApplication",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 169,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "INSERT INTO LOAN_APPLICATION (APP_ID, BORROWER_ID, PRODUCT_TYPE, AMOUNT, TERM_MONTHS, CREDIT_SCORE, DTI, LTV, STATUS, CREATED_AT) VALUES (SEQ_LOAN_APPLICATION.N"
+        }
+      ],
+      "Attributes": {
+        "storedProcedure": "false"
+      }
+    },
+    {
+      "Id": "dataaccess:e533ba3b",
+      "Kind": "DataAccessSite",
+      "Label": "OracleDb.CalcLateFee \u2014 CALL PKG_LENDING.CALC_LATE_FEE",
+      "Owner": "method:OracleDb.CalcLateFee",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Data/OracleDb.cs",
+          "Line": 58,
+          "Matcher": "S4.LiteralCommandText",
+          "Snippet": "PKG_LENDING.CALC_LATE_FEE"
+        }
+      ],
+      "Attributes": {
+        "storedProcedure": "true"
+      }
+    },
+    {
+      "Id": "dataaccess:02264d94",
+      "Kind": "DataAccessSite",
+      "Label": "OracleDb.GetPayoffAmount \u2014 CALL PKG_LENDING.GET_PAYOFF_AMOUNT",
+      "Owner": "method:OracleDb.GetPayoffAmount",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Data/OracleDb.cs",
+          "Line": 74,
+          "Matcher": "S4.LiteralCommandText",
+          "Snippet": "PKG_LENDING.GET_PAYOFF_AMOUNT"
+        }
+      ],
+      "Attributes": {
+        "storedProcedure": "true"
+      }
+    },
+    {
+      "Id": "table:BORROWER",
+      "Kind": "Table",
+      "Label": "BORROWER",
+      "Provenance": [
+        {
+          "File": "database/schema.sql",
+          "Line": 4,
+          "Matcher": "S6.CreateTable",
+          "Snippet": "CREATE TABLE BORROWER"
+        }
+      ],
+      "Attributes": {
+        "columns": "BORROWER_ID,LEGAL_NAME,TAX_ID,CREDIT_SCORE,DEPOSIT_BALANCE,YEARS_IN_BUSINESS,CREATED_AT"
+      }
+    },
+    {
+      "Id": "table:LOAN_APPLICATION",
+      "Kind": "Table",
+      "Label": "LOAN_APPLICATION",
+      "Provenance": [
+        {
+          "File": "database/schema.sql",
+          "Line": 14,
+          "Matcher": "S6.CreateTable",
+          "Snippet": "CREATE TABLE LOAN_APPLICATION"
+        }
+      ],
+      "Attributes": {
+        "columns": "APP_ID,BORROWER_ID,PRODUCT_TYPE,AMOUNT,TERM_MONTHS,CREDIT_SCORE,DTI,LTV,STATUS,CREATED_AT"
+      }
+    },
+    {
+      "Id": "table:LOAN",
+      "Kind": "Table",
+      "Label": "LOAN",
+      "Provenance": [
+        {
+          "File": "database/schema.sql",
+          "Line": 27,
+          "Matcher": "S6.CreateTable",
+          "Snippet": "CREATE TABLE LOAN"
+        }
+      ],
+      "Attributes": {
+        "columns": "LOAN_ID,APP_ID,BORROWER_ID,PRODUCT_TYPE,PRINCIPAL,ANNUAL_RATE,TERM_MONTHS,ORIG_FEE,FUNDED_DATE,STATUS"
+      }
+    },
+    {
+      "Id": "table:PAYMENT_SCHEDULE",
+      "Kind": "Table",
+      "Label": "PAYMENT_SCHEDULE",
+      "Provenance": [
+        {
+          "File": "database/schema.sql",
+          "Line": 40,
+          "Matcher": "S6.CreateTable",
+          "Snippet": "CREATE TABLE PAYMENT_SCHEDULE"
+        }
+      ],
+      "Attributes": {
+        "columns": "LOAN_ID,PERIOD_NO,DUE_DATE,PAYMENT_AMT,INTEREST_AMT,PRINCIPAL_AMT,BALANCE_AFTER"
+      }
+    },
+    {
+      "Id": "table:PAYMENT",
+      "Kind": "Table",
+      "Label": "PAYMENT",
+      "Provenance": [
+        {
+          "File": "database/schema.sql",
+          "Line": 51,
+          "Matcher": "S6.CreateTable",
+          "Snippet": "CREATE TABLE PAYMENT"
+        }
+      ],
+      "Attributes": {
+        "columns": "PAYMENT_ID,LOAN_ID,PERIOD_NO,PAID_DATE,AMOUNT,DAYS_LATE,LATE_FEE"
+      }
+    },
+    {
+      "Id": "plsql:PKG_LENDING.CALC_LATE_FEE",
+      "Kind": "PlSqlRoutine",
+      "Label": "PKG_LENDING.CALC_LATE_FEE",
+      "Owner": "database/plsql/pkg_lending.sql",
+      "Provenance": [
+        {
+          "File": "database/plsql/pkg_lending.sql",
+          "Line": 5,
+          "Matcher": "S4.PlSqlRoutine",
+          "Snippet": "FUNCTION CALC_LATE_FEE ("
+        },
+        {
+          "File": "database/plsql/pkg_lending.sql",
+          "Line": 20,
+          "Matcher": "S4.PlSqlRoutine",
+          "Snippet": "FUNCTION CALC_LATE_FEE ("
+        }
+      ],
+      "Attributes": {
+        "kind": "FUNCTION",
+        "classification": "in-database-business-logic"
+      }
+    },
+    {
+      "Id": "plsql:PKG_LENDING.GET_PAYOFF_AMOUNT",
+      "Kind": "PlSqlRoutine",
+      "Label": "PKG_LENDING.GET_PAYOFF_AMOUNT",
+      "Owner": "database/plsql/pkg_lending.sql",
+      "Provenance": [
+        {
+          "File": "database/plsql/pkg_lending.sql",
+          "Line": 9,
+          "Matcher": "S4.PlSqlRoutine",
+          "Snippet": "FUNCTION GET_PAYOFF_AMOUNT ("
+        },
+        {
+          "File": "database/plsql/pkg_lending.sql",
+          "Line": 43,
+          "Matcher": "S4.PlSqlRoutine",
+          "Snippet": "FUNCTION GET_PAYOFF_AMOUNT ("
+        }
+      ],
+      "Attributes": {
+        "kind": "FUNCTION",
+        "classification": "in-database-business-logic"
+      }
+    },
+    {
+      "Id": "plsql:BUILD_SCHEDULE",
+      "Kind": "PlSqlRoutine",
+      "Label": "BUILD_SCHEDULE",
+      "Owner": "database/seed/generate_schedules.sql",
+      "Provenance": [
+        {
+          "File": "database/seed/generate_schedules.sql",
+          "Line": 4,
+          "Matcher": "S4.PlSqlRoutine",
+          "Snippet": "PROCEDURE build_schedule("
+        }
+      ],
+      "Attributes": {
+        "kind": "PROCEDURE",
+        "classification": "seed-tooling"
+      }
+    },
+    {
+      "Id": "script:database/seed/seed_data.sql",
+      "Kind": "PlSqlRoutine",
+      "Label": "database/seed/seed_data.sql",
+      "Owner": "database/seed/seed_data.sql",
+      "Provenance": [
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 1,
+          "Matcher": "S6b.SeedScript",
+          "Snippet": "database/seed/seed_data.sql"
+        }
+      ],
+      "Attributes": {
+        "classification": "seed-tooling"
+      }
+    },
+    {
+      "Id": "config:LendingDb",
+      "Kind": "ConfigKey",
+      "Label": "LendingDb",
+      "Owner": "src/LendingDesk/App.config",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/App.config",
+          "Line": 4,
+          "Matcher": "M3.ConfigKey",
+          "Snippet": "connectionStrings: LendingDb"
+        }
+      ],
+      "Attributes": {
+        "section": "connectionStrings",
+        "referencedInCode": "true"
+      }
+    },
+    {
+      "Id": "config:Environment",
+      "Kind": "ConfigKey",
+      "Label": "Environment",
+      "Owner": "src/LendingDesk/App.config",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/App.config",
+          "Line": 9,
+          "Matcher": "M3.ConfigKey",
+          "Snippet": "appSettings: Environment"
+        }
+      ],
+      "Attributes": {
+        "section": "appSettings",
+        "referencedInCode": "false"
+      }
+    },
+    {
+      "Id": "config:StatementExportPath",
+      "Kind": "ConfigKey",
+      "Label": "StatementExportPath",
+      "Owner": "src/LendingDesk/App.config",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/App.config",
+          "Line": 10,
+          "Matcher": "M3.ConfigKey",
+          "Snippet": "appSettings: StatementExportPath"
+        }
+      ],
+      "Attributes": {
+        "section": "appSettings",
+        "referencedInCode": "false"
+      }
+    }
+  ],
+  "Edges": [
+    {
+      "Id": "edge:69cb1e6e",
+      "From": "screen:BorrowerLookupForm",
+      "To": "handler:BorrowerLookupForm.btnSearch_Click",
+      "Class": "E1",
+      "Matcher": "S2.NamedHandler",
+      "Label": "btnSearch.Click",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+          "Line": 25,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnSearch.Click \u002B= btnSearch_Click"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "event subscription resolved by the semantic model on the screen that declares it"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:8d5416bd",
+      "From": "screen:BorrowerLookupForm",
+      "To": "handler:BorrowerLookupForm.grid_SelectionChanged",
+      "Class": "E1",
+      "Matcher": "S2.NamedHandler",
+      "Label": "grid.SelectionChanged",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+          "Line": 32,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "grid.SelectionChanged \u002B= grid_SelectionChanged"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "event subscription resolved by the semantic model on the screen that declares it"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:45d185fe",
+      "From": "screen:LoanApplicationForm",
+      "To": "handler:LoanApplicationForm.btnSubmit_Click",
+      "Class": "E1",
+      "Matcher": "S2.NamedHandler",
+      "Label": "btnSubmit.Click",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 46,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnSubmit.Click \u002B= btnSubmit_Click"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "event subscription resolved by the semantic model on the screen that declares it"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:574bca28",
+      "From": "screen:MainForm",
+      "To": "handler:MainForm.lambda_btnNewApp_Click",
+      "Class": "E1",
+      "Matcher": "S2.LambdaHandler",
+      "Label": "btnNewApp.Click",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/MainForm.cs",
+          "Line": 33,
+          "Matcher": "S2.LambdaHandler",
+          "Snippet": "btnNewApp.Click \u002B= (s, e) =\u003E new LoanApplicationForm().ShowDialog(this)"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "event subscription resolved by the semantic model on the screen that declares it"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:eb0f1a66",
+      "From": "screen:MainForm",
+      "To": "handler:MainForm.lambda_btnPricing_Click",
+      "Class": "E1",
+      "Matcher": "S2.LambdaHandler",
+      "Label": "btnPricing.Click",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/MainForm.cs",
+          "Line": 36,
+          "Matcher": "S2.LambdaHandler",
+          "Snippet": "btnPricing.Click \u002B= (s, e) =\u003E new PricingForm().ShowDialog(this)"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "event subscription resolved by the semantic model on the screen that declares it"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:b695306d",
+      "From": "screen:MainForm",
+      "To": "handler:MainForm.lambda_btnLookup_Click",
+      "Class": "E1",
+      "Matcher": "S2.LambdaHandler",
+      "Label": "btnLookup.Click",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/MainForm.cs",
+          "Line": 39,
+          "Matcher": "S2.LambdaHandler",
+          "Snippet": "btnLookup.Click \u002B= (s, e) =\u003E new BorrowerLookupForm().ShowDialog(this)"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "event subscription resolved by the semantic model on the screen that declares it"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:ce24e76b",
+      "From": "screen:MainForm",
+      "To": "handler:MainForm.lambda_btnStatements_Click",
+      "Class": "E1",
+      "Matcher": "S2.LambdaHandler",
+      "Label": "btnStatements.Click",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/MainForm.cs",
+          "Line": 42,
+          "Matcher": "S2.LambdaHandler",
+          "Snippet": "btnStatements.Click \u002B= (s, e) =\u003E new StatementsForm().ShowDialog(this)"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "event subscription resolved by the semantic model on the screen that declares it"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:39c908da",
+      "From": "screen:PricingForm",
+      "To": "handler:PricingForm.btnPrice_Click",
+      "Class": "E1",
+      "Matcher": "S2.NamedHandler",
+      "Label": "btnPrice.Click",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/PricingForm.cs",
+          "Line": 42,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnPrice.Click \u002B= btnPrice_Click"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "event subscription resolved by the semantic model on the screen that declares it"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:f2507fe4",
+      "From": "screen:PricingForm",
+      "To": "handler:PricingForm.btnLateFee_Click",
+      "Class": "E1",
+      "Matcher": "S2.NamedHandler",
+      "Label": "btnLate.Click",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/PricingForm.cs",
+          "Line": 54,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnLate.Click \u002B= btnLateFee_Click"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "event subscription resolved by the semantic model on the screen that declares it"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:e5af4bd6",
+      "From": "screen:StatementsForm",
+      "To": "handler:StatementsForm.btnLoad_Click",
+      "Class": "E1",
+      "Matcher": "S2.NamedHandler",
+      "Label": "btnLoad.Click",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/StatementsForm.cs",
+          "Line": 27,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnLoad.Click \u002B= btnLoad_Click"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "event subscription resolved by the semantic model on the screen that declares it"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:3731cbd3",
+      "From": "screen:StatementsForm",
+      "To": "handler:StatementsForm.btnExport_Click",
+      "Class": "E1",
+      "Matcher": "S2.NamedHandler",
+      "Label": "btnExport.Click",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/StatementsForm.cs",
+          "Line": 29,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnExport.Click \u002B= btnExport_Click"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "event subscription resolved by the semantic model on the screen that declares it"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:0d525533",
+      "From": "screen:StatementsForm",
+      "To": "handler:StatementsForm.btnPayoff_Click",
+      "Class": "E1",
+      "Matcher": "S2.NamedHandler",
+      "Label": "btnPayoff.Click",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/StatementsForm.cs",
+          "Line": 31,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnPayoff.Click \u002B= btnPayoff_Click"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "event subscription resolved by the semantic model on the screen that declares it"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:75dbab04",
+      "From": "handler:MainForm.lambda_btnNewApp_Click",
+      "To": "screen:LoanApplicationForm",
+      "Class": "E1NAV",
+      "Matcher": "M1.ModalNavigation",
+      "Label": "opens LoanApplicationForm (ShowDialog)",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/MainForm.cs",
+          "Line": 33,
+          "Matcher": "M1.ModalNavigation",
+          "Snippet": "new LoanApplicationForm().ShowDialog(this)"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "resolved type, direct construction"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:09c115fd",
+      "From": "handler:MainForm.lambda_btnPricing_Click",
+      "To": "screen:PricingForm",
+      "Class": "E1NAV",
+      "Matcher": "M1.ModalNavigation",
+      "Label": "opens PricingForm (ShowDialog)",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/MainForm.cs",
+          "Line": 36,
+          "Matcher": "M1.ModalNavigation",
+          "Snippet": "new PricingForm().ShowDialog(this)"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "resolved type, direct construction"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:62c71a56",
+      "From": "handler:MainForm.lambda_btnLookup_Click",
+      "To": "screen:BorrowerLookupForm",
+      "Class": "E1NAV",
+      "Matcher": "M1.ModalNavigation",
+      "Label": "opens BorrowerLookupForm (ShowDialog)",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/MainForm.cs",
+          "Line": 39,
+          "Matcher": "M1.ModalNavigation",
+          "Snippet": "new BorrowerLookupForm().ShowDialog(this)"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "resolved type, direct construction"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:1d9c1c67",
+      "From": "handler:MainForm.lambda_btnStatements_Click",
+      "To": "screen:StatementsForm",
+      "Class": "E1NAV",
+      "Matcher": "M1.ModalNavigation",
+      "Label": "opens StatementsForm (ShowDialog)",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/MainForm.cs",
+          "Line": 42,
+          "Matcher": "M1.ModalNavigation",
+          "Snippet": "new StatementsForm().ShowDialog(this)"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "resolved type, direct construction"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:acf2fc2f",
+      "From": "handler:BorrowerLookupForm.btnSearch_Click",
+      "To": "dataaccess:1f64d8b8",
+      "Class": "E1",
+      "Matcher": "B2.EntryPointExpansion",
+      "Label": "SELECT",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+          "Line": 25,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnSearch.Click \u002B= btnSearch_Click"
+        },
+        {
+          "File": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+          "Line": 44,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "SELECT B.BORROWER_ID, B.LEGAL_NAME, B.TAX_ID, B.CREDIT_SCORE, B.DEPOSIT_BALANCE, B.YEARS_IN_BUSINESS, (SELECT COUNT(*) FROM LOAN L WHERE L.BORROWER_ID = B.BORRO"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "resolved call chain from handler to data-access site"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:240b9bf8",
+      "From": "handler:StatementsForm.btnLoad_Click",
+      "To": "dataaccess:195d7e0a",
+      "Class": "E1",
+      "Matcher": "B2.EntryPointExpansion",
+      "Label": "SELECT",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/StatementsForm.cs",
+          "Line": 27,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnLoad.Click \u002B= btnLoad_Click"
+        },
+        {
+          "File": "src/LendingDesk/Forms/StatementsForm.cs",
+          "Line": 47,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "SELECT PERIOD_NO, DUE_DATE, PAYMENT_AMT, INTEREST_AMT, PRINCIPAL_AMT, BALANCE_AFTER FROM PAYMENT_SCHEDULE WHERE LOAN_ID = :id ORDER BY PERIOD_NO"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "resolved call chain from handler to data-access site"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:5bdd0e3c",
+      "From": "handler:LoanApplicationForm.btnSubmit_Click",
+      "To": "dataaccess:ee5f6888",
+      "Class": "E1",
+      "Matcher": "B2.EntryPointExpansion",
+      "Label": "INSERT",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 46,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnSubmit.Click \u002B= btnSubmit_Click"
+        },
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 169,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "INSERT INTO LOAN_APPLICATION (APP_ID, BORROWER_ID, PRODUCT_TYPE, AMOUNT, TERM_MONTHS, CREDIT_SCORE, DTI, LTV, STATUS, CREATED_AT) VALUES (SEQ_LOAN_APPLICATION.N"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "resolved call chain from handler to data-access site"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:48c961d1",
+      "From": "handler:PricingForm.btnLateFee_Click",
+      "To": "dataaccess:e533ba3b",
+      "Class": "E1",
+      "Matcher": "B2.EntryPointExpansion",
+      "Label": "calls PKG_LENDING.CALC_LATE_FEE",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/PricingForm.cs",
+          "Line": 54,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnLate.Click \u002B= btnLateFee_Click"
+        },
+        {
+          "File": "src/LendingDesk/Data/OracleDb.cs",
+          "Line": 58,
+          "Matcher": "S4.LiteralCommandText",
+          "Snippet": "PKG_LENDING.CALC_LATE_FEE"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "resolved call chain from handler to data-access site"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:c4332338",
+      "From": "dataaccess:e533ba3b",
+      "To": "plsql:PKG_LENDING.CALC_LATE_FEE",
+      "Class": "E1",
+      "Matcher": "S4b.CrossLanguageCall",
+      "Label": "stored-procedure call",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Data/OracleDb.cs",
+          "Line": 58,
+          "Matcher": "S4.LiteralCommandText",
+          "Snippet": "PKG_LENDING.CALC_LATE_FEE"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "literal routine name \u002B CommandType.StoredProcedure resolved to a package body in this repository"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:6a5bc072",
+      "From": "handler:StatementsForm.btnPayoff_Click",
+      "To": "dataaccess:02264d94",
+      "Class": "E1",
+      "Matcher": "B2.EntryPointExpansion",
+      "Label": "calls PKG_LENDING.GET_PAYOFF_AMOUNT",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Forms/StatementsForm.cs",
+          "Line": 31,
+          "Matcher": "S2.NamedHandler",
+          "Snippet": "btnPayoff.Click \u002B= btnPayoff_Click"
+        },
+        {
+          "File": "src/LendingDesk/Data/OracleDb.cs",
+          "Line": 74,
+          "Matcher": "S4.LiteralCommandText",
+          "Snippet": "PKG_LENDING.GET_PAYOFF_AMOUNT"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "resolved call chain from handler to data-access site"
+        ]
+      },
+      "Status": "Candidate"
+    },
+    {
+      "Id": "edge:2418754c",
+      "From": "dataaccess:02264d94",
+      "To": "plsql:PKG_LENDING.GET_PAYOFF_AMOUNT",
+      "Class": "E1",
+      "Matcher": "S4b.CrossLanguageCall",
+      "Label": "stored-procedure call",
+      "Provenance": [
+        {
+          "File": "src/LendingDesk/Data/OracleDb.cs",
+          "Line": 74,
+          "Matcher": "S4.LiteralCommandText",
+          "Snippet": "PKG_LENDING.GET_PAYOFF_AMOUNT"
+        }
+      ],
+      "Rank": {
+        "Score": 100,
+        "Reasons": [
+          "literal routine name \u002B CommandType.StoredProcedure resolved to a package body in this repository"
+        ]
+      },
+      "Status": "Candidate"
+    }
+  ],
+  "Rules": [
+    {
+      "Id": "BR-SVC-f7c65898",
+      "Area": "Servicing",
+      "Statement": "In PKG_LENDING.CALC_LATE_FEE: when p_days_late \u003C= 10, RETURN 0.",
+      "Owner": "PKG_LENDING.CALC_LATE_FEE",
+      "Matcher": "S12.PlSqlThreshold",
+      "Inputs": [],
+      "Literals": [
+        "10",
+        "0"
+      ],
+      "Provenance": {
+        "File": "database/plsql/pkg_lending.sql",
+        "Line": 26,
+        "Matcher": "S12.PlSqlThreshold",
+        "Snippet": "IF p_days_late \u003C= 10 THEN RETURN 0;"
+      },
+      "ParityCorpus": "parity/golden/BR-SVC-001_late_fee.json"
+    },
+    {
+      "Id": "BR-SVC-06b389d9",
+      "Area": "Servicing",
+      "Statement": "In PKG_LENDING.CALC_LATE_FEE: when v_fee \u003C 25, v_fee := 25.",
+      "Owner": "PKG_LENDING.CALC_LATE_FEE",
+      "Matcher": "S12.PlSqlThreshold",
+      "Inputs": [],
+      "Literals": [
+        "25"
+      ],
+      "Provenance": {
+        "File": "database/plsql/pkg_lending.sql",
+        "Line": 32,
+        "Matcher": "S12.PlSqlThreshold",
+        "Snippet": "IF v_fee \u003C 25 THEN v_fee := 25;"
+      },
+      "ParityCorpus": "parity/golden/BR-SVC-001_late_fee.json"
+    },
+    {
+      "Id": "BR-SVC-b511bc56",
+      "Area": "Servicing",
+      "Statement": "In PKG_LENDING.CALC_LATE_FEE: ROUND(p_payment_amt * 0.05, 2).",
+      "Owner": "PKG_LENDING.CALC_LATE_FEE",
+      "Matcher": "S12.PlSqlRounding",
+      "Inputs": [],
+      "Literals": [],
+      "Rounding": "Oracle ROUND(x, 2) \u2014 half-away-from-zero; differs from IEEE/banker\u0027s rounding and from .NET default MidpointRounding.ToEven",
+      "Provenance": {
+        "File": "database/plsql/pkg_lending.sql",
+        "Line": 30,
+        "Matcher": "S12.PlSqlRounding",
+        "Snippet": "ROUND(p_payment_amt * 0.05, 2)"
+      },
+      "ParityCorpus": "parity/golden/BR-SVC-001_late_fee.json"
+    },
+    {
+      "Id": "BR-SVC-e3a4319b",
+      "Area": "Servicing",
+      "Statement": "In PKG_LENDING.GET_PAYOFF_AMOUNT: when v_balance IS NULL, SELECT L.PRINCIPAL INTO v_balance FROM LOAN L WHERE L.LOAN_ID = p_loan_id.",
+      "Owner": "PKG_LENDING.GET_PAYOFF_AMOUNT",
+      "Matcher": "S12.PlSqlThreshold",
+      "Inputs": [],
+      "Literals": [],
+      "Provenance": {
+        "File": "database/plsql/pkg_lending.sql",
+        "Line": 61,
+        "Matcher": "S12.PlSqlThreshold",
+        "Snippet": "IF v_balance IS NULL THEN SELECT L.PRINCIPAL INTO v_balance FROM LOAN L WHERE L.LOAN_ID = p_loan_id;"
+      },
+      "ParityCorpus": "parity/golden/BR-SVC-002_payoff.json"
+    },
+    {
+      "Id": "BR-SVC-b8e3beab",
+      "Area": "Servicing",
+      "Statement": "In PKG_LENDING.GET_PAYOFF_AMOUNT: when v_accrued \u003C 0, v_accrued := 0.",
+      "Owner": "PKG_LENDING.GET_PAYOFF_AMOUNT",
+      "Matcher": "S12.PlSqlThreshold",
+      "Inputs": [],
+      "Literals": [
+        "0"
+      ],
+      "Provenance": {
+        "File": "database/plsql/pkg_lending.sql",
+        "Line": 67,
+        "Matcher": "S12.PlSqlThreshold",
+        "Snippet": "IF v_accrued \u003C 0 THEN v_accrued := 0;"
+      },
+      "ParityCorpus": "parity/golden/BR-SVC-002_payoff.json"
+    },
+    {
+      "Id": "BR-SVC-31908c11",
+      "Area": "Servicing",
+      "Statement": "In PKG_LENDING.GET_PAYOFF_AMOUNT: ROUND(v_balance * (v_rate / 100).",
+      "Owner": "PKG_LENDING.GET_PAYOFF_AMOUNT",
+      "Matcher": "S12.PlSqlRounding",
+      "Inputs": [],
+      "Literals": [],
+      "Rounding": "Oracle ROUND(x, 2) \u2014 half-away-from-zero; differs from IEEE/banker\u0027s rounding and from .NET default MidpointRounding.ToEven",
+      "Provenance": {
+        "File": "database/plsql/pkg_lending.sql",
+        "Line": 66,
+        "Matcher": "S12.PlSqlRounding",
+        "Snippet": "ROUND(v_balance * (v_rate / 100)"
+      },
+      "ParityCorpus": "parity/golden/BR-SVC-002_payoff.json"
+    },
+    {
+      "Id": "BR-SVC-38f7f107",
+      "Area": "Servicing",
+      "Statement": "In PKG_LENDING.GET_PAYOFF_AMOUNT: ROUND(v_balance \u002B v_accrued \u002B v_late_fees, 2).",
+      "Owner": "PKG_LENDING.GET_PAYOFF_AMOUNT",
+      "Matcher": "S12.PlSqlRounding",
+      "Inputs": [],
+      "Literals": [],
+      "Rounding": "Oracle ROUND(x, 2) \u2014 half-away-from-zero; differs from IEEE/banker\u0027s rounding and from .NET default MidpointRounding.ToEven",
+      "Provenance": {
+        "File": "database/plsql/pkg_lending.sql",
+        "Line": 76,
+        "Matcher": "S12.PlSqlRounding",
+        "Snippet": "ROUND(v_balance \u002B v_accrued \u002B v_late_fees, 2)"
+      },
+      "ParityCorpus": "parity/golden/BR-SVC-002_payoff.json"
+    },
+    {
+      "Id": "BR-PRIC-03888b15",
+      "Area": "Pricing",
+      "Statement": "Get risk spread by creditScore: creditScore \u003E= 760 \u2192 0.00m; creditScore \u003E= 720 \u2192 0.35m; creditScore \u003E= 680 \u2192 0.85m; creditScore \u003E= 640 \u2192 1.60m; otherwise \u2192 2.75m",
+      "Owner": "LoanCalculator.GetRiskSpread",
+      "Matcher": "S12.BandLadder",
+      "Inputs": [
+        "creditScore"
+      ],
+      "Literals": [
+        "760",
+        "0.00",
+        "720",
+        "0.35",
+        "680",
+        "0.85",
+        "640",
+        "1.60",
+        "2.75"
+      ],
+      "DecisionTable": {
+        "Input": "creditScore",
+        "Rows": [
+          {
+            "Condition": "creditScore \u003E= 760",
+            "Result": "0.00m"
+          },
+          {
+            "Condition": "creditScore \u003E= 720",
+            "Result": "0.35m"
+          },
+          {
+            "Condition": "creditScore \u003E= 680",
+            "Result": "0.85m"
+          },
+          {
+            "Condition": "creditScore \u003E= 640",
+            "Result": "1.60m"
+          },
+          {
+            "Condition": "otherwise",
+            "Result": "2.75m"
+          }
+        ]
+      },
+      "Provenance": {
+        "File": "src/LendingDesk/Core/LoanCalculator.cs",
+        "Line": 28,
+        "Matcher": "S12.BandLadder",
+        "Snippet": "GetRiskSpread"
+      },
+      "ParityCorpus": "parity/golden/BR-PRC-002_risk_spread.json"
+    },
+    {
+      "Id": "BR-PRIC-1ddf4124",
+      "Area": "Pricing",
+      "Statement": "Get ltv adjustment by ltv: ltv \u003C= 0.60m \u2192 -0.15m; ltv \u003C= 0.75m \u2192 0.00m; ltv \u003C= 0.85m \u2192 0.40m; otherwise \u2192 0.90m",
+      "Owner": "LoanCalculator.GetLtvAdjustment",
+      "Matcher": "S12.BandLadder",
+      "Inputs": [
+        "ltv"
+      ],
+      "Literals": [
+        "0.60",
+        "-0.15",
+        "0.75",
+        "0.00",
+        "0.85",
+        "0.40",
+        "0.90"
+      ],
+      "DecisionTable": {
+        "Input": "ltv",
+        "Rows": [
+          {
+            "Condition": "ltv \u003C= 0.60m",
+            "Result": "-0.15m"
+          },
+          {
+            "Condition": "ltv \u003C= 0.75m",
+            "Result": "0.00m"
+          },
+          {
+            "Condition": "ltv \u003C= 0.85m",
+            "Result": "0.40m"
+          },
+          {
+            "Condition": "otherwise",
+            "Result": "0.90m"
+          }
+        ]
+      },
+      "Provenance": {
+        "File": "src/LendingDesk/Core/LoanCalculator.cs",
+        "Line": 37,
+        "Matcher": "S12.BandLadder",
+        "Snippet": "GetLtvAdjustment"
+      },
+      "ParityCorpus": "parity/golden/BR-PRC-003_ltv_adjustment.json"
+    },
+    {
+      "Id": "BR-PRIC-46c911d8",
+      "Area": "Pricing",
+      "Statement": "Get relationship discount by depositBalance: depositBalance \u003E= 250000m \u2192 0.25m; depositBalance \u003E= 100000m \u2192 0.10m; otherwise \u2192 0.00m",
+      "Owner": "LoanCalculator.GetRelationshipDiscount",
+      "Matcher": "S12.BandLadder",
+      "Inputs": [
+        "depositBalance"
+      ],
+      "Literals": [
+        "250000",
+        "0.25",
+        "100000",
+        "0.10",
+        "0.00"
+      ],
+      "DecisionTable": {
+        "Input": "depositBalance",
+        "Rows": [
+          {
+            "Condition": "depositBalance \u003E= 250000m",
+            "Result": "0.25m"
+          },
+          {
+            "Condition": "depositBalance \u003E= 100000m",
+            "Result": "0.10m"
+          },
+          {
+            "Condition": "otherwise",
+            "Result": "0.00m"
+          }
+        ]
+      },
+      "Provenance": {
+        "File": "src/LendingDesk/Core/LoanCalculator.cs",
+        "Line": 45,
+        "Matcher": "S12.BandLadder",
+        "Snippet": "GetRelationshipDiscount"
+      },
+      "ParityCorpus": "parity/golden/BR-PRC-004_relationship_discount.json"
+    },
+    {
+      "Id": "BR-PRIC-1787d7e7",
+      "Area": "Pricing",
+      "Statement": "Price rate rounding contract: Math.Round(..., 2, MidpointRounding.AwayFromZero).",
+      "Owner": "LoanCalculator.PriceRate",
+      "Matcher": "S12.Rounding",
+      "Inputs": [],
+      "Literals": [],
+      "Rounding": "Math.Round(..., 2, MidpointRounding.AwayFromZero)",
+      "Provenance": {
+        "File": "src/LendingDesk/Core/LoanCalculator.cs",
+        "Line": 60,
+        "Matcher": "S12.Rounding",
+        "Snippet": "Math.Round(rate, 2, MidpointRounding.AwayFromZero)"
+      }
+    },
+    {
+      "Id": "BR-PRIC-9f885fdd",
+      "Area": "Pricing",
+      "Statement": "Calc origination fee rounding contract: Math.Round(..., 2, MidpointRounding.AwayFromZero).",
+      "Owner": "LoanCalculator.CalcOriginationFee",
+      "Matcher": "S12.Rounding",
+      "Inputs": [],
+      "Literals": [],
+      "Rounding": "Math.Round(..., 2, MidpointRounding.AwayFromZero)",
+      "Provenance": {
+        "File": "src/LendingDesk/Core/LoanCalculator.cs",
+        "Line": 69,
+        "Matcher": "S12.Rounding",
+        "Snippet": "Math.Round(amount * 0.0100m, 2, MidpointRounding.AwayFromZero)"
+      },
+      "ParityCorpus": "parity/golden/BR-PRC-006_origination_fee.json"
+    },
+    {
+      "Id": "BR-AMOR-4af7f3af",
+      "Area": "Amortization",
+      "Statement": "Monthly payment rounding contract: Math.Round(..., 2, MidpointRounding.AwayFromZero); binary floating point (Math.Pow on double) inside a decimal computation \u2014 result is not exactly representable and the drift is load-bearing for parity.",
+      "Owner": "LoanCalculator.MonthlyPayment",
+      "Matcher": "S12.Rounding",
+      "Inputs": [],
+      "Literals": [],
+      "Rounding": "Math.Round(..., 2, MidpointRounding.AwayFromZero); binary floating point (Math.Pow on double) inside a decimal computation \u2014 result is not exactly representable and the drift is load-bearing for parity",
+      "Provenance": {
+        "File": "src/LendingDesk/Core/LoanCalculator.cs",
+        "Line": 91,
+        "Matcher": "S12.Rounding",
+        "Snippet": "Math.Round(principal / termMonths, 2, MidpointRounding.AwayFromZero)"
+      },
+      "ParityCorpus": "parity/golden/BR-AMT-001_monthly_payment.json"
+    },
+    {
+      "Id": "BR-AMOR-db0ae2de",
+      "Area": "Amortization",
+      "Statement": "Build schedule rounding contract: Math.Round(..., 2, MidpointRounding.AwayFromZero).",
+      "Owner": "LoanCalculator.BuildSchedule",
+      "Matcher": "S12.Rounding",
+      "Inputs": [],
+      "Literals": [],
+      "Rounding": "Math.Round(..., 2, MidpointRounding.AwayFromZero)",
+      "Provenance": {
+        "File": "src/LendingDesk/Core/LoanCalculator.cs",
+        "Line": 110,
+        "Matcher": "S12.Rounding",
+        "Snippet": "Math.Round(balance * i, 2, MidpointRounding.AwayFromZero)"
+      },
+      "ParityCorpus": "parity/golden/BR-AMT-002_amortization_schedule.json"
+    },
+    {
+      "Id": "BR-PRIC-9fe851a0",
+      "Area": "Pricing",
+      "Statement": "Rate floor is 4.00m.",
+      "Owner": "LoanCalculator",
+      "Matcher": "S12.ThresholdConstant",
+      "Inputs": [],
+      "Literals": [
+        "4.00m"
+      ],
+      "Provenance": {
+        "File": "src/LendingDesk/Core/LoanCalculator.cs",
+        "Line": 13,
+        "Matcher": "S12.ThresholdConstant",
+        "Snippet": "public const decimal RateFloor = 4.00m;"
+      }
+    },
+    {
+      "Id": "BR-PRIC-9fe8b023",
+      "Area": "Pricing",
+      "Statement": "Rate ceiling is 12.50m.",
+      "Owner": "LoanCalculator",
+      "Matcher": "S12.ThresholdConstant",
+      "Inputs": [],
+      "Literals": [
+        "12.50m"
+      ],
+      "Provenance": {
+        "File": "src/LendingDesk/Core/LoanCalculator.cs",
+        "Line": 14,
+        "Matcher": "S12.ThresholdConstant",
+        "Snippet": "public const decimal RateCeiling = 12.50m;"
+      }
+    },
+    {
+      "Id": "BR-PREQ-f3cd2362",
+      "Area": "Prequalification",
+      "Statement": "Grid_ selection changed by score: score \u003E= 660 \u2192 \u0022TERM, LOC, EQUIP\u0022; score \u003E= 640 \u2192 \u0022TERM, EQUIP\u0022; score \u003E= 620 \u2192 \u0022EQUIP only\u0022",
+      "Owner": "BorrowerLookupForm.grid_SelectionChanged",
+      "Matcher": "S12.BandLadder",
+      "Inputs": [
+        "score"
+      ],
+      "Literals": [
+        "660",
+        "640",
+        "620"
+      ],
+      "DecisionTable": {
+        "Input": "score",
+        "Rows": [
+          {
+            "Condition": "score \u003E= 660",
+            "Result": "\u0022TERM, LOC, EQUIP\u0022"
+          },
+          {
+            "Condition": "score \u003E= 640",
+            "Result": "\u0022TERM, EQUIP\u0022"
+          },
+          {
+            "Condition": "score \u003E= 620",
+            "Result": "\u0022EQUIP only\u0022"
+          }
+        ]
+      },
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+        "Line": 54,
+        "Matcher": "S12.BandLadder",
+        "Snippet": "grid_SelectionChanged"
+      }
+    },
+    {
+      "Id": "BR-ELIG-c8c9c9e5",
+      "Area": "Eligibility",
+      "Statement": "Decline when amount \u003C 25000m. Message: \u0022Loan amount below $25,000 minimum.\u0022",
+      "Owner": "LoanApplicationForm.btnSubmit_Click",
+      "Matcher": "S12.GuardClauseReject",
+      "Inputs": [
+        "amount"
+      ],
+      "Literals": [
+        "25000"
+      ],
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+        "Line": 83,
+        "Matcher": "S12.GuardClauseReject",
+        "Snippet": "amount \u003C 25000m"
+      }
+    },
+    {
+      "Id": "BR-ELIG-c9385809",
+      "Area": "Eligibility",
+      "Statement": "Decline when amount \u003E 5000000m. Message: \u0022Loan amount exceeds $5,000,000 desk limit; refer to Credit Committee.\u0022",
+      "Owner": "LoanApplicationForm.btnSubmit_Click",
+      "Matcher": "S12.GuardClauseReject",
+      "Inputs": [
+        "amount"
+      ],
+      "Literals": [
+        "5000000"
+      ],
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+        "Line": 88,
+        "Matcher": "S12.GuardClauseReject",
+        "Snippet": "amount \u003E 5000000m"
+      }
+    },
+    {
+      "Id": "BR-ELIG-9b942ade",
+      "Area": "Eligibility",
+      "Statement": "Decline when termMonths \u003C 12 || termMonths \u003E maxTerm. Message: \u0022Term must be between 12 and \u0022 \u002B maxTerm \u002B \u0022 months for product \u0022 \u002B product \u002B \u0022.\u0022",
+      "Owner": "LoanApplicationForm.btnSubmit_Click",
+      "Matcher": "S12.GuardClauseReject",
+      "Inputs": [
+        "termMonths",
+        "maxTerm"
+      ],
+      "Literals": [
+        "12"
+      ],
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+        "Line": 96,
+        "Matcher": "S12.GuardClauseReject",
+        "Snippet": "termMonths \u003C 12 || termMonths \u003E maxTerm"
+      }
+    },
+    {
+      "Id": "BR-ELIG-0d645064",
+      "Area": "Eligibility",
+      "Statement": "Decline when creditScore \u003C minScore. Message: \u0022Credit score \u0022 \u002B creditScore \u002B \u0022 below product minimum of \u0022 \u002B minScore \u002B \u0022.\u0022",
+      "Owner": "LoanApplicationForm.btnSubmit_Click",
+      "Matcher": "S12.GuardClauseReject",
+      "Inputs": [
+        "creditScore",
+        "minScore"
+      ],
+      "Literals": [],
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+        "Line": 106,
+        "Matcher": "S12.GuardClauseReject",
+        "Snippet": "creditScore \u003C minScore"
+      }
+    },
+    {
+      "Id": "BR-ELIG-874fc535",
+      "Area": "Eligibility",
+      "Statement": "Decline when dti \u003E maxDti. Message: \u0022DTI \u0022 \u002B dti.ToString(\u00220.000\u0022) \u002B \u0022 exceeds maximum \u0022 \u002B maxDti.ToString(\u00220.00\u0022) \u002B \u0022.\u0022",
+      "Owner": "LoanApplicationForm.btnSubmit_Click",
+      "Matcher": "S12.GuardClauseReject",
+      "Inputs": [
+        "dti",
+        "maxDti"
+      ],
+      "Literals": [],
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+        "Line": 116,
+        "Matcher": "S12.GuardClauseReject",
+        "Snippet": "dti \u003E maxDti"
+      }
+    },
+    {
+      "Id": "BR-ELIG-fae637af",
+      "Area": "Eligibility",
+      "Statement": "Decline when collateral \u003C= 0m. Message: \u0022Collateral value required.\u0022",
+      "Owner": "LoanApplicationForm.btnSubmit_Click",
+      "Matcher": "S12.GuardClauseReject",
+      "Inputs": [
+        "collateral"
+      ],
+      "Literals": [
+        "0"
+      ],
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+        "Line": 123,
+        "Matcher": "S12.GuardClauseReject",
+        "Snippet": "collateral \u003C= 0m"
+      }
+    },
+    {
+      "Id": "BR-ELIG-bb2cee0f",
+      "Area": "Eligibility",
+      "Statement": "Decline when ltv \u003E maxLtv. Message: \u0022LTV \u0022 \u002B ltv.ToString(\u00220.000\u0022) \u002B \u0022 exceeds maximum \u0022 \u002B maxLtv.ToString(\u00220.00\u0022) \u002B \u0022 for \u0022 \u002B product \u002B \u0022.\u0022",
+      "Owner": "LoanApplicationForm.btnSubmit_Click",
+      "Matcher": "S12.GuardClauseReject",
+      "Inputs": [
+        "ltv",
+        "maxLtv"
+      ],
+      "Literals": [],
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+        "Line": 130,
+        "Matcher": "S12.GuardClauseReject",
+        "Snippet": "ltv \u003E maxLtv"
+      }
+    },
+    {
+      "Id": "BR-ELIG-739de34e",
+      "Area": "Eligibility",
+      "Statement": "Decline when product == \u0022LOC\u0022 \u0026\u0026 yearsInBusiness \u003C 2. Message: \u0022Lines of credit require at least 2 years in business.\u0022",
+      "Owner": "LoanApplicationForm.btnSubmit_Click",
+      "Matcher": "S12.GuardClauseReject",
+      "Inputs": [
+        "product",
+        "yearsInBusiness"
+      ],
+      "Literals": [
+        "LOC",
+        "2"
+      ],
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+        "Line": 137,
+        "Matcher": "S12.GuardClauseReject",
+        "Snippet": "product == \u0022LOC\u0022 \u0026\u0026 yearsInBusiness \u003C 2"
+      }
+    },
+    {
+      "Id": "BR-ELIG-899e36a7",
+      "Area": "Eligibility",
+      "Statement": "Max term by product: EQUIP \u2192 84; TERM \u2192 120; otherwise \u2192 36",
+      "Owner": "LoanApplicationForm.btnSubmit_Click",
+      "Matcher": "S12.KeyedConditional",
+      "Inputs": [
+        "product"
+      ],
+      "Literals": [
+        "84",
+        "120",
+        "36"
+      ],
+      "DecisionTable": {
+        "Input": "product",
+        "Rows": [
+          {
+            "Condition": "EQUIP",
+            "Result": "84"
+          },
+          {
+            "Condition": "TERM",
+            "Result": "120"
+          },
+          {
+            "Condition": "otherwise",
+            "Result": "36"
+          }
+        ]
+      },
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+        "Line": 95,
+        "Matcher": "S12.KeyedConditional",
+        "Snippet": "maxTerm = product == \u0022EQUIP\u0022 ? 84 : (product == \u0022TERM\u0022 ? 120 : 36)"
+      }
+    },
+    {
+      "Id": "BR-ELIG-a8471c46",
+      "Area": "Eligibility",
+      "Statement": "Max dti by product: LOC \u2192 0.40m; otherwise \u2192 0.45m",
+      "Owner": "LoanApplicationForm.btnSubmit_Click",
+      "Matcher": "S12.KeyedConditional",
+      "Inputs": [
+        "product"
+      ],
+      "Literals": [
+        "0.40m",
+        "0.45m"
+      ],
+      "DecisionTable": {
+        "Input": "product",
+        "Rows": [
+          {
+            "Condition": "LOC",
+            "Result": "0.40m"
+          },
+          {
+            "Condition": "otherwise",
+            "Result": "0.45m"
+          }
+        ]
+      },
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+        "Line": 115,
+        "Matcher": "S12.KeyedConditional",
+        "Snippet": "maxDti = product == \u0022LOC\u0022 ? 0.40m : 0.45m"
+      }
+    },
+    {
+      "Id": "BR-ELIG-7b8d2e2c",
+      "Area": "Eligibility",
+      "Statement": "Max ltv by product: TERM \u2192 0.90m; EQUIP \u2192 0.85m; otherwise \u2192 0.80m",
+      "Owner": "LoanApplicationForm.btnSubmit_Click",
+      "Matcher": "S12.KeyedConditional",
+      "Inputs": [
+        "product"
+      ],
+      "Literals": [
+        "0.90m",
+        "0.85m",
+        "0.80m"
+      ],
+      "DecisionTable": {
+        "Input": "product",
+        "Rows": [
+          {
+            "Condition": "TERM",
+            "Result": "0.90m"
+          },
+          {
+            "Condition": "EQUIP",
+            "Result": "0.85m"
+          },
+          {
+            "Condition": "otherwise",
+            "Result": "0.80m"
+          }
+        ]
+      },
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+        "Line": 129,
+        "Matcher": "S12.KeyedConditional",
+        "Snippet": "maxLtv = product == \u0022TERM\u0022 ? 0.90m : (product == \u0022EQUIP\u0022 ? 0.85m : 0.80m)"
+      }
+    },
+    {
+      "Id": "BR-ELIG-6616e077",
+      "Area": "Eligibility",
+      "Statement": "Save application rounding contract: Math.Round(..., 4, MidpointRounding.ToEven (implicit)).",
+      "Owner": "LoanApplicationForm.SaveApplication",
+      "Matcher": "S12.Rounding",
+      "Inputs": [],
+      "Literals": [],
+      "Rounding": "Math.Round(..., 4, MidpointRounding.ToEven (implicit))",
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+        "Line": 179,
+        "Matcher": "S12.Rounding",
+        "Snippet": "Math.Round(dti, 4)"
+      }
+    },
+    {
+      "Id": "BR-OTHE-e387da61",
+      "Area": "Other",
+      "Statement": "Decline when grid.DataSource == null. Message: \u0022Load a schedule first.\u0022",
+      "Owner": "StatementsForm.btnExport_Click",
+      "Matcher": "S12.GuardClauseReject",
+      "Inputs": [
+        "grid",
+        "DataSource"
+      ],
+      "Literals": [
+        "null"
+      ],
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/StatementsForm.cs",
+        "Line": 55,
+        "Matcher": "S12.GuardClauseReject",
+        "Snippet": "grid.DataSource == null"
+      }
+    }
+  ],
+  "Unresolved": [
+    {
+      "Id": "UNR-d662ed1c",
+      "Kind": "plaintext-credential",
+      "Question": "Connection string \u0027LendingDb\u0027 carries a plaintext database password in version control. Needs a secret-management decision before the target service layer is stood up.",
+      "Escalation": "SME",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/App.config",
+          "Line": 4,
+          "Matcher": "M3.ConfigKey",
+          "Snippet": "connectionStrings: LendingDb"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-9ff99789",
+      "Kind": "unread-config-key",
+      "Question": "Configuration key \u0027Environment\u0027 (= PROD) is never read by any code path. Confirm it is vestigial before carrying it into the target configuration.",
+      "Escalation": "SME",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/App.config",
+          "Line": 9,
+          "Matcher": "M3.ConfigKey",
+          "Snippet": "appSettings: Environment"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-ba44f846",
+      "Kind": "unread-config-key",
+      "Question": "Configuration key \u0027StatementExportPath\u0027 (= C:\\LendingDesk\\Exports) is never read by any code path. Confirm it is vestigial before carrying it into the target configuration.",
+      "Escalation": "SME",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/App.config",
+          "Line": 10,
+          "Matcher": "M3.ConfigKey",
+          "Snippet": "appSettings: StatementExportPath"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-b049cb6d",
+      "Kind": "no-parity-coverage",
+      "Question": "Rule BR-ELIG-c8c9c9e5 (Eligibility) has no golden record, so nothing will detect a behavioural change when it is reimplemented.",
+      "Escalation": "runtime",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 83,
+          "Matcher": "S12.GuardClauseReject",
+          "Snippet": "amount \u003C 25000m"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-eca850a9",
+      "Kind": "no-parity-coverage",
+      "Question": "Rule BR-ELIG-c9385809 (Eligibility) has no golden record, so nothing will detect a behavioural change when it is reimplemented.",
+      "Escalation": "runtime",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 88,
+          "Matcher": "S12.GuardClauseReject",
+          "Snippet": "amount \u003E 5000000m"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-543f4150",
+      "Kind": "no-parity-coverage",
+      "Question": "Rule BR-ELIG-9b942ade (Eligibility) has no golden record, so nothing will detect a behavioural change when it is reimplemented.",
+      "Escalation": "runtime",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 96,
+          "Matcher": "S12.GuardClauseReject",
+          "Snippet": "termMonths \u003C 12 || termMonths \u003E maxTerm"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-81ffc38c",
+      "Kind": "no-parity-coverage",
+      "Question": "Rule BR-ELIG-0d645064 (Eligibility) has no golden record, so nothing will detect a behavioural change when it is reimplemented.",
+      "Escalation": "runtime",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 106,
+          "Matcher": "S12.GuardClauseReject",
+          "Snippet": "creditScore \u003C minScore"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-682fa39c",
+      "Kind": "no-parity-coverage",
+      "Question": "Rule BR-ELIG-874fc535 (Eligibility) has no golden record, so nothing will detect a behavioural change when it is reimplemented.",
+      "Escalation": "runtime",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 116,
+          "Matcher": "S12.GuardClauseReject",
+          "Snippet": "dti \u003E maxDti"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-ef8584ba",
+      "Kind": "no-parity-coverage",
+      "Question": "Rule BR-ELIG-fae637af (Eligibility) has no golden record, so nothing will detect a behavioural change when it is reimplemented.",
+      "Escalation": "runtime",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 123,
+          "Matcher": "S12.GuardClauseReject",
+          "Snippet": "collateral \u003C= 0m"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-2b290786",
+      "Kind": "no-parity-coverage",
+      "Question": "Rule BR-ELIG-bb2cee0f (Eligibility) has no golden record, so nothing will detect a behavioural change when it is reimplemented.",
+      "Escalation": "runtime",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 130,
+          "Matcher": "S12.GuardClauseReject",
+          "Snippet": "ltv \u003E maxLtv"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-8041e768",
+      "Kind": "no-parity-coverage",
+      "Question": "Rule BR-ELIG-739de34e (Eligibility) has no golden record, so nothing will detect a behavioural change when it is reimplemented.",
+      "Escalation": "runtime",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 137,
+          "Matcher": "S12.GuardClauseReject",
+          "Snippet": "product == \u0022LOC\u0022 \u0026\u0026 yearsInBusiness \u003C 2"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-0565b55c",
+      "Kind": "no-parity-coverage",
+      "Question": "Rule BR-ELIG-899e36a7 (Eligibility) has no golden record, so nothing will detect a behavioural change when it is reimplemented.",
+      "Escalation": "runtime",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 95,
+          "Matcher": "S12.KeyedConditional",
+          "Snippet": "maxTerm = product == \u0022EQUIP\u0022 ? 84 : (product == \u0022TERM\u0022 ? 120 : 36)"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-631956eb",
+      "Kind": "no-parity-coverage",
+      "Question": "Rule BR-ELIG-a8471c46 (Eligibility) has no golden record, so nothing will detect a behavioural change when it is reimplemented.",
+      "Escalation": "runtime",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 115,
+          "Matcher": "S12.KeyedConditional",
+          "Snippet": "maxDti = product == \u0022LOC\u0022 ? 0.40m : 0.45m"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-0428c346",
+      "Kind": "no-parity-coverage",
+      "Question": "Rule BR-ELIG-7b8d2e2c (Eligibility) has no golden record, so nothing will detect a behavioural change when it is reimplemented.",
+      "Escalation": "runtime",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 129,
+          "Matcher": "S12.KeyedConditional",
+          "Snippet": "maxLtv = product == \u0022TERM\u0022 ? 0.90m : (product == \u0022EQUIP\u0022 ? 0.85m : 0.80m)"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-168a7c39",
+      "Kind": "no-parity-coverage",
+      "Question": "Rule BR-ELIG-6616e077 (Eligibility) has no golden record, so nothing will detect a behavioural change when it is reimplemented.",
+      "Escalation": "runtime",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 179,
+          "Matcher": "S12.Rounding",
+          "Snippet": "Math.Round(dti, 4)"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-1e32af50",
+      "Kind": "orphan-writer",
+      "Question": "LOAN_APPLICATION is written by this application and read by nothing in it. What consumes LOAN_APPLICATION, and is that consumer in the migration slice or outside it?",
+      "Escalation": "SME",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 169,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "INSERT INTO LOAN_APPLICATION (APP_ID, BORROWER_ID, PRODUCT_TYPE, AMOUNT, TERM_MONTHS, CREDIT_SCORE, DTI, LTV, STATUS, CREATED_AT) VALUES (SEQ_LOAN_APPLICATION.N"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 12,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO LOAN_APPLICATION VALUES (1, 1, \u0027TERM\u0027, 450000.00, 84, 742, 0.3120, 0.7200, \u0027FUNDED\u0027, DATE \u00272021-04-12\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 13,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO LOAN_APPLICATION VALUES (2, 2, \u0027EQUIP\u0027, 175000.00, 60, 688, 0.3810, 0.8100, \u0027FUNDED\u0027, DATE \u00272022-01-19\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 14,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO LOAN_APPLICATION VALUES (3, 3, \u0027TERM\u0027, 820000.00, 120, 731, 0.2950, 0.6400, \u0027FUNDED\u0027, DATE \u00272020-08-03\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 15,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO LOAN_APPLICATION VALUES (4, 5, \u0027LOC\u0027, 250000.00, 36, 778, 0.2210, 0.5500, \u0027FUNDED\u0027, DATE \u00272023-02-27\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 16,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO LOAN_APPLICATION VALUES (5, 7, \u0027EQUIP\u0027, 310000.00, 72, 702, 0.4020, 0.7900, \u0027FUNDED\u0027, DATE \u00272021-11-15\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 17,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO LOAN_APPLICATION VALUES (6, 4, \u0027TERM\u0027, 95000.00, 48, 655, 0.4380, 0.8800, \u0027DECLINED\u0027, DATE \u00272023-06-08\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 18,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO LOAN_APPLICATION VALUES (7, 8, \u0027TERM\u0027, 140000.00, 60, 664, 0.3650, 0.8300, \u0027SUBMITTED\u0027, DATE \u00272024-01-22\u0027)"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-ce70a60e",
+      "Kind": "orphan-reader",
+      "Question": "LOAN is read by this application but written by nothing in it. Which system populates LOAN? Until that is answered the write set of the slice is unbounded.",
+      "Escalation": "SME",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+          "Line": 44,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "SELECT B.BORROWER_ID, B.LEGAL_NAME, B.TAX_ID, B.CREDIT_SCORE, B.DEPOSIT_BALANCE, B.YEARS_IN_BUSINESS, (SELECT COUNT(*) FROM LOAN L WHERE L.BORROWER_ID = B.BORRO"
+        },
+        {
+          "File": "database/plsql/pkg_lending.sql",
+          "Line": 53,
+          "Matcher": "S5.PlSqlEmbeddedSql",
+          "Snippet": "SELECT L.ANNUAL_RATE INTO v_rate FROM LOAN L WHERE L.LOAN_ID = p_loan_id"
+        },
+        {
+          "File": "database/plsql/pkg_lending.sql",
+          "Line": 62,
+          "Matcher": "S5.PlSqlEmbeddedSql",
+          "Snippet": "SELECT L.PRINCIPAL INTO v_balance FROM LOAN L WHERE L.LOAN_ID = p_loan_id"
+        },
+        {
+          "File": "database/plsql/pkg_lending.sql",
+          "Line": 63,
+          "Matcher": "S5.PlSqlEmbeddedSql",
+          "Snippet": "SELECT L.FUNDED_DATE INTO v_last_due FROM LOAN L WHERE L.LOAN_ID = p_loan_id"
+        },
+        {
+          "File": "database/seed/generate_schedules.sql",
+          "Line": 16,
+          "Matcher": "S5.PlSqlEmbeddedSql",
+          "Snippet": "SELECT PRINCIPAL, ANNUAL_RATE, TERM_MONTHS, FUNDED_DATE INTO v_principal, v_rate, v_term, v_funded FROM LOAN WHERE LOAN_ID = p_loan_id"
+        },
+        {
+          "File": "database/seed/generate_schedules.sql",
+          "Line": 46,
+          "Matcher": "S5.PlSqlEmbeddedSql",
+          "Snippet": "SELECT LOAN_ID FROM LOAN) LOOP build_schedule(l.LOAN_ID)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 20,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO LOAN VALUES (1, 1, 1, \u0027TERM\u0027, 450000.00, 7.25, 84, 4500.00, DATE \u00272021-04-30\u0027, \u0027ACTIVE\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 21,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO LOAN VALUES (2, 2, 2, \u0027EQUIP\u0027, 175000.00, 8.15, 60, 2187.50, DATE \u00272022-02-01\u0027, \u0027ACTIVE\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 22,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO LOAN VALUES (3, 3, 3, \u0027TERM\u0027, 820000.00, 6.35, 120, 8200.00, DATE \u00272020-08-20\u0027, \u0027ACTIVE\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 23,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO LOAN VALUES (4, 4, 5, \u0027LOC\u0027, 250000.00, 7.00, 36, 1875.00, DATE \u00272023-03-10\u0027, \u0027ACTIVE\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 24,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO LOAN VALUES (5, 5, 7, \u0027EQUIP\u0027, 310000.00, 8.30, 72, 3875.00, DATE \u00272021-12-01\u0027, \u0027ACTIVE\u0027)"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-bee6b77f",
+      "Kind": "orphan-reader",
+      "Question": "BORROWER is read by this application but written by nothing in it. Which system populates BORROWER? Until that is answered the write set of the slice is unbounded.",
+      "Escalation": "SME",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+          "Line": 44,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "SELECT B.BORROWER_ID, B.LEGAL_NAME, B.TAX_ID, B.CREDIT_SCORE, B.DEPOSIT_BALANCE, B.YEARS_IN_BUSINESS, (SELECT COUNT(*) FROM LOAN L WHERE L.BORROWER_ID = B.BORRO"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 3,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO BORROWER VALUES (1, \u0027ACME INDUSTRIAL SUPPLY LLC\u0027, \u002784-1234567\u0027, 742, 310000.00, 12, DATE \u00272012-03-14\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 4,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO BORROWER VALUES (2, \u0027BLUE HARBOR SEAFOOD CO\u0027, \u002784-2345678\u0027, 688, 145000.00, 7, DATE \u00272015-07-02\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 5,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO BORROWER VALUES (3, \u0027CASCADE PRECISION MACHINING\u0027, \u002784-3456789\u0027, 731, 82000.00, 15, DATE \u00272010-11-20\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 6,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO BORROWER VALUES (4, \u0027DELTA LOGISTICS PARTNERS\u0027, \u002784-4567890\u0027, 655, 21000.00, 3, DATE \u00272019-01-08\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 7,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO BORROWER VALUES (5, \u0027EVERGREEN DENTAL GROUP\u0027, \u002784-5678901\u0027, 778, 505000.00, 9, DATE \u00272013-05-30\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 8,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO BORROWER VALUES (6, \u0027FOUNDRY COFFEE ROASTERS\u0027, \u002784-6789012\u0027, 631, 12000.00, 4, DATE \u00272020-09-17\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 9,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO BORROWER VALUES (7, \u0027GRANITE PEAK CONSTRUCTION\u0027, \u002784-7890123\u0027, 702, 96000.00, 18, DATE \u00272008-02-25\u0027)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 10,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO BORROWER VALUES (8, \u0027HARBORLIGHT MARINE SERVICES\u0027, \u002784-8901234\u0027, 664, 54000.00, 6, DATE \u00272016-10-04\u0027)"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-2d32ffc7",
+      "Kind": "orphan-reader",
+      "Question": "PAYMENT_SCHEDULE is read by this application but written by nothing in it. Which system populates PAYMENT_SCHEDULE? Until that is answered the write set of the slice is unbounded.",
+      "Escalation": "SME",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/StatementsForm.cs",
+          "Line": 47,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "SELECT PERIOD_NO, DUE_DATE, PAYMENT_AMT, INTEREST_AMT, PRINCIPAL_AMT, BALANCE_AFTER FROM PAYMENT_SCHEDULE WHERE LOAN_ID = :id ORDER BY PERIOD_NO"
+        },
+        {
+          "File": "database/plsql/pkg_lending.sql",
+          "Line": 55,
+          "Matcher": "S5.PlSqlEmbeddedSql",
+          "Snippet": "SELECT MIN(PS.BALANCE_AFTER), MAX(PS.DUE_DATE) INTO v_balance, v_last_due FROM PAYMENT_SCHEDULE PS WHERE PS.LOAN_ID = p_loan_id AND PS.DUE_DATE \u003C= p_as_of"
+        },
+        {
+          "File": "database/seed/generate_schedules.sql",
+          "Line": 38,
+          "Matcher": "S5.PlSqlEmbeddedSql",
+          "Snippet": "INSERT INTO PAYMENT_SCHEDULE VALUES ( p_loan_id, p, ADD_MONTHS(v_funded, p), ROUND(v_actual_pmt, 2), v_interest, ROUND(v_princ_part, 2), ROUND(v_balance, 2))"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-d37a7239",
+      "Kind": "orphan-reader",
+      "Question": "PAYMENT is read by this application but written by nothing in it. Which system populates PAYMENT? Until that is answered the write set of the slice is unbounded.",
+      "Escalation": "SME",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "database/plsql/pkg_lending.sql",
+          "Line": 71,
+          "Matcher": "S5.PlSqlEmbeddedSql",
+          "Snippet": "SELECT NVL(SUM(P.LATE_FEE), 0) INTO v_late_fees FROM PAYMENT P WHERE P.LOAN_ID = p_loan_id"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 27,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO PAYMENT VALUES (90001, 2, 1, DATE \u00272022-03-04\u0027, 3563.79, 3, 0.00)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 28,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO PAYMENT VALUES (90002, 2, 2, DATE \u00272022-04-15\u0027, 3563.79, 14, 150.00)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 29,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO PAYMENT VALUES (90003, 2, 3, DATE \u00272022-05-02\u0027, 3563.79, 1, 0.00)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 30,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO PAYMENT VALUES (90004, 1, 1, DATE \u00272021-06-01\u0027, 6851.30, 0, 0.00)"
+        },
+        {
+          "File": "database/seed/seed_data.sql",
+          "Line": 31,
+          "Matcher": "S6b.SeedScriptDml",
+          "Snippet": "INSERT INTO PAYMENT VALUES (90005, 1, 2, DATE \u00272021-07-01\u0027, 6851.30, 0, 0.00)"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-520e964f",
+      "Kind": "unproduced-status-value",
+      "Question": "LOAN_APPLICATION.STATUS takes the value \u0027FUNDED\u0027 in seeded data, but no statement in this repository ever writes it. Which actor performs the transition to \u0027FUNDED\u0027?",
+      "Escalation": "SME",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "database/schema.sql",
+          "Line": 14,
+          "Matcher": "S6.CreateTable",
+          "Snippet": "CREATE TABLE LOAN_APPLICATION"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-cba9de0e",
+      "Kind": "unproduced-status-value",
+      "Question": "LOAN_APPLICATION.STATUS takes the value \u0027DECLINED\u0027 in seeded data, but no statement in this repository ever writes it. Which actor performs the transition to \u0027DECLINED\u0027?",
+      "Escalation": "SME",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "database/schema.sql",
+          "Line": 14,
+          "Matcher": "S6.CreateTable",
+          "Snippet": "CREATE TABLE LOAN_APPLICATION"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-ba9335a2",
+      "Kind": "unproduced-status-value",
+      "Question": "LOAN.STATUS takes the value \u0027ACTIVE\u0027 in seeded data, but no statement in this repository ever writes it. Which actor performs the transition to \u0027ACTIVE\u0027?",
+      "Escalation": "SME",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "database/schema.sql",
+          "Line": 27,
+          "Matcher": "S6.CreateTable",
+          "Snippet": "CREATE TABLE LOAN"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-e2240c6b",
+      "Kind": "inferred-edge-refused",
+      "Question": "This application writes LOAN_APPLICATION and only ever reads LOAN, so a handoff from LOAN_APPLICATION to LOAN is the natural inference and a foreign key (LOAN.APP_ID) is consistent with it, but no code path in this repository performs it. It is therefore NOT recorded as an edge. What moves a record from LOAN_APPLICATION to LOAN?",
+      "Escalation": "SME",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+          "Line": 44,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "SELECT B.BORROWER_ID, B.LEGAL_NAME, B.TAX_ID, B.CREDIT_SCORE, B.DEPOSIT_BALANCE, B.YEARS_IN_BUSINESS, (SELECT COUNT(*) FROM LOAN L WHERE L.BORROWER_ID = B.BORRO"
+        },
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 169,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "INSERT INTO LOAN_APPLICATION (APP_ID, BORROWER_ID, PRODUCT_TYPE, AMOUNT, TERM_MONTHS, CREDIT_SCORE, DTI, LTV, STATUS, CREATED_AT) VALUES (SEQ_LOAN_APPLICATION.N"
+        },
+        {
+          "File": "database/plsql/pkg_lending.sql",
+          "Line": 53,
+          "Matcher": "S5.PlSqlEmbeddedSql",
+          "Snippet": "SELECT L.ANNUAL_RATE INTO v_rate FROM LOAN L WHERE L.LOAN_ID = p_loan_id"
+        },
+        {
+          "File": "database/plsql/pkg_lending.sql",
+          "Line": 62,
+          "Matcher": "S5.PlSqlEmbeddedSql",
+          "Snippet": "SELECT L.PRINCIPAL INTO v_balance FROM LOAN L WHERE L.LOAN_ID = p_loan_id"
+        },
+        {
+          "File": "database/plsql/pkg_lending.sql",
+          "Line": 63,
+          "Matcher": "S5.PlSqlEmbeddedSql",
+          "Snippet": "SELECT L.FUNDED_DATE INTO v_last_due FROM LOAN L WHERE L.LOAN_ID = p_loan_id"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-484252ef",
+      "Kind": "inferred-edge-refused",
+      "Question": "This application writes LOAN_APPLICATION and only ever reads BORROWER, so a handoff from LOAN_APPLICATION to BORROWER is the natural inference \u2014 but no foreign key and no code path in this repository performs it. It is therefore NOT recorded as an edge. What moves a record from LOAN_APPLICATION to BORROWER?",
+      "Escalation": "SME",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+          "Line": 44,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "SELECT B.BORROWER_ID, B.LEGAL_NAME, B.TAX_ID, B.CREDIT_SCORE, B.DEPOSIT_BALANCE, B.YEARS_IN_BUSINESS, (SELECT COUNT(*) FROM LOAN L WHERE L.BORROWER_ID = B.BORRO"
+        },
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 169,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "INSERT INTO LOAN_APPLICATION (APP_ID, BORROWER_ID, PRODUCT_TYPE, AMOUNT, TERM_MONTHS, CREDIT_SCORE, DTI, LTV, STATUS, CREATED_AT) VALUES (SEQ_LOAN_APPLICATION.N"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-b6a46d3a",
+      "Kind": "inferred-edge-refused",
+      "Question": "This application writes LOAN_APPLICATION and only ever reads PAYMENT_SCHEDULE, so a handoff from LOAN_APPLICATION to PAYMENT_SCHEDULE is the natural inference \u2014 but no foreign key and no code path in this repository performs it. It is therefore NOT recorded as an edge. What moves a record from LOAN_APPLICATION to PAYMENT_SCHEDULE?",
+      "Escalation": "SME",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/StatementsForm.cs",
+          "Line": 47,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "SELECT PERIOD_NO, DUE_DATE, PAYMENT_AMT, INTEREST_AMT, PRINCIPAL_AMT, BALANCE_AFTER FROM PAYMENT_SCHEDULE WHERE LOAN_ID = :id ORDER BY PERIOD_NO"
+        },
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 169,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "INSERT INTO LOAN_APPLICATION (APP_ID, BORROWER_ID, PRODUCT_TYPE, AMOUNT, TERM_MONTHS, CREDIT_SCORE, DTI, LTV, STATUS, CREATED_AT) VALUES (SEQ_LOAN_APPLICATION.N"
+        },
+        {
+          "File": "database/plsql/pkg_lending.sql",
+          "Line": 55,
+          "Matcher": "S5.PlSqlEmbeddedSql",
+          "Snippet": "SELECT MIN(PS.BALANCE_AFTER), MAX(PS.DUE_DATE) INTO v_balance, v_last_due FROM PAYMENT_SCHEDULE PS WHERE PS.LOAN_ID = p_loan_id AND PS.DUE_DATE \u003C= p_as_of"
+        }
+      ]
+    },
+    {
+      "Id": "UNR-6a7bed20",
+      "Kind": "inferred-edge-refused",
+      "Question": "This application writes LOAN_APPLICATION and only ever reads PAYMENT, so a handoff from LOAN_APPLICATION to PAYMENT is the natural inference \u2014 but no foreign key and no code path in this repository performs it. It is therefore NOT recorded as an edge. What moves a record from LOAN_APPLICATION to PAYMENT?",
+      "Escalation": "SME",
+      "Owner": "UNASSIGNED",
+      "Evidence": [
+        {
+          "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+          "Line": 169,
+          "Matcher": "S5.CallerSuppliedSql",
+          "Snippet": "INSERT INTO LOAN_APPLICATION (APP_ID, BORROWER_ID, PRODUCT_TYPE, AMOUNT, TERM_MONTHS, CREDIT_SCORE, DTI, LTV, STATUS, CREATED_AT) VALUES (SEQ_LOAN_APPLICATION.N"
+        },
+        {
+          "File": "database/plsql/pkg_lending.sql",
+          "Line": 71,
+          "Matcher": "S5.PlSqlEmbeddedSql",
+          "Snippet": "SELECT NVL(SUM(P.LATE_FEE), 0) INTO v_late_fees FROM PAYMENT P WHERE P.LOAN_ID = p_loan_id"
+        }
+      ]
+    }
+  ],
+  "SqlStatements": [
+    {
+      "Id": "sql:1f64d8b8",
+      "Kind": "SELECT",
+      "Text": "SELECT B.BORROWER_ID, B.LEGAL_NAME, B.TAX_ID, B.CREDIT_SCORE, B.DEPOSIT_BALANCE, B.YEARS_IN_BUSINESS, (SELECT COUNT(*) FROM LOAN L WHERE L.BORROWER_ID = B.BORROWER_ID) AS ACTIVE_LOANS FROM BORROWER B WHERE UPPER(B.LEGAL_NAME) LIKE :term OR B.TAX_ID LIKE :term ORDER BY B.LEGAL_NAME",
+      "Tables": [
+        "LOAN",
+        "BORROWER"
+      ],
+      "Columns": [
+        "BORROWER_ID",
+        "LEGAL_NAME",
+        "TAX_ID",
+        "CREDIT_SCORE",
+        "DEPOSIT_BALANCE",
+        "YEARS_IN_BUSINESS",
+        "ACTIVE_LOANS"
+      ],
+      "BindVariables": [
+        "term"
+      ],
+      "StatusLiterals": [],
+      "SiteId": "dataaccess:1f64d8b8",
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+        "Line": 44,
+        "Matcher": "S5.CallerSuppliedSql",
+        "Snippet": "SELECT B.BORROWER_ID, B.LEGAL_NAME, B.TAX_ID, B.CREDIT_SCORE, B.DEPOSIT_BALANCE, B.YEARS_IN_BUSINESS, (SELECT COUNT(*) FROM LOAN L WHERE L.BORROWER_ID = B.BORRO"
+      },
+      "Classification": "production",
+      "IsProduction": true
+    },
+    {
+      "Id": "sql:195d7e0a",
+      "Kind": "SELECT",
+      "Text": "SELECT PERIOD_NO, DUE_DATE, PAYMENT_AMT, INTEREST_AMT, PRINCIPAL_AMT, BALANCE_AFTER FROM PAYMENT_SCHEDULE WHERE LOAN_ID = :id ORDER BY PERIOD_NO",
+      "Tables": [
+        "PAYMENT_SCHEDULE"
+      ],
+      "Columns": [
+        "PERIOD_NO",
+        "DUE_DATE",
+        "PAYMENT_AMT",
+        "INTEREST_AMT",
+        "PRINCIPAL_AMT",
+        "BALANCE_AFTER",
+        "LOAN_ID"
+      ],
+      "BindVariables": [
+        "id"
+      ],
+      "StatusLiterals": [],
+      "SiteId": "dataaccess:195d7e0a",
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/StatementsForm.cs",
+        "Line": 47,
+        "Matcher": "S5.CallerSuppliedSql",
+        "Snippet": "SELECT PERIOD_NO, DUE_DATE, PAYMENT_AMT, INTEREST_AMT, PRINCIPAL_AMT, BALANCE_AFTER FROM PAYMENT_SCHEDULE WHERE LOAN_ID = :id ORDER BY PERIOD_NO"
+      },
+      "Classification": "production",
+      "IsProduction": true
+    },
+    {
+      "Id": "sql:ee5f6888",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO LOAN_APPLICATION (APP_ID, BORROWER_ID, PRODUCT_TYPE, AMOUNT, TERM_MONTHS, CREDIT_SCORE, DTI, LTV, STATUS, CREATED_AT) VALUES (SEQ_LOAN_APPLICATION.NEXTVAL, :bid, :prod, :amt, :term, :score, :dti, :ltv, \u0027SUBMITTED\u0027, SYSDATE)",
+      "Tables": [
+        "LOAN_APPLICATION"
+      ],
+      "Columns": [
+        "APP_ID",
+        "BORROWER_ID",
+        "PRODUCT_TYPE",
+        "AMOUNT",
+        "TERM_MONTHS",
+        "CREDIT_SCORE",
+        "DTI",
+        "LTV",
+        "STATUS",
+        "CREATED_AT"
+      ],
+      "BindVariables": [
+        "bid",
+        "prod",
+        "amt",
+        "term",
+        "score",
+        "dti",
+        "ltv"
+      ],
+      "StatusLiterals": [
+        "SUBMITTED"
+      ],
+      "SiteId": "dataaccess:ee5f6888",
+      "Provenance": {
+        "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+        "Line": 169,
+        "Matcher": "S5.CallerSuppliedSql",
+        "Snippet": "INSERT INTO LOAN_APPLICATION (APP_ID, BORROWER_ID, PRODUCT_TYPE, AMOUNT, TERM_MONTHS, CREDIT_SCORE, DTI, LTV, STATUS, CREATED_AT) VALUES (SEQ_LOAN_APPLICATION.N"
+      },
+      "Classification": "production",
+      "IsProduction": true
+    },
+    {
+      "Id": "sql:8e5ed88d",
+      "Kind": "SELECT",
+      "Text": "SELECT L.ANNUAL_RATE INTO v_rate FROM LOAN L WHERE L.LOAN_ID = p_loan_id",
+      "Tables": [
+        "LOAN"
+      ],
+      "Columns": [
+        "ANNUAL_RATE",
+        "LOAN_ID"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "plsql:PKG_LENDING.GET_PAYOFF_AMOUNT",
+      "Provenance": {
+        "File": "database/plsql/pkg_lending.sql",
+        "Line": 53,
+        "Matcher": "S5.PlSqlEmbeddedSql",
+        "Snippet": "SELECT L.ANNUAL_RATE INTO v_rate FROM LOAN L WHERE L.LOAN_ID = p_loan_id"
+      },
+      "Classification": "production",
+      "IsProduction": true
+    },
+    {
+      "Id": "sql:1014d1a6",
+      "Kind": "SELECT",
+      "Text": "SELECT MIN(PS.BALANCE_AFTER), MAX(PS.DUE_DATE) INTO v_balance, v_last_due FROM PAYMENT_SCHEDULE PS WHERE PS.LOAN_ID = p_loan_id AND PS.DUE_DATE \u003C= p_as_of",
+      "Tables": [
+        "PAYMENT_SCHEDULE"
+      ],
+      "Columns": [
+        "BALANCE_AFTER",
+        "DUE_DATE",
+        "LOAN_ID"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "plsql:PKG_LENDING.GET_PAYOFF_AMOUNT",
+      "Provenance": {
+        "File": "database/plsql/pkg_lending.sql",
+        "Line": 55,
+        "Matcher": "S5.PlSqlEmbeddedSql",
+        "Snippet": "SELECT MIN(PS.BALANCE_AFTER), MAX(PS.DUE_DATE) INTO v_balance, v_last_due FROM PAYMENT_SCHEDULE PS WHERE PS.LOAN_ID = p_loan_id AND PS.DUE_DATE \u003C= p_as_of"
+      },
+      "Classification": "production",
+      "IsProduction": true
+    },
+    {
+      "Id": "sql:72492f84",
+      "Kind": "SELECT",
+      "Text": "SELECT L.PRINCIPAL INTO v_balance FROM LOAN L WHERE L.LOAN_ID = p_loan_id",
+      "Tables": [
+        "LOAN"
+      ],
+      "Columns": [
+        "PRINCIPAL",
+        "LOAN_ID"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "plsql:PKG_LENDING.GET_PAYOFF_AMOUNT",
+      "Provenance": {
+        "File": "database/plsql/pkg_lending.sql",
+        "Line": 62,
+        "Matcher": "S5.PlSqlEmbeddedSql",
+        "Snippet": "SELECT L.PRINCIPAL INTO v_balance FROM LOAN L WHERE L.LOAN_ID = p_loan_id"
+      },
+      "Classification": "production",
+      "IsProduction": true
+    },
+    {
+      "Id": "sql:32de188b",
+      "Kind": "SELECT",
+      "Text": "SELECT L.FUNDED_DATE INTO v_last_due FROM LOAN L WHERE L.LOAN_ID = p_loan_id",
+      "Tables": [
+        "LOAN"
+      ],
+      "Columns": [
+        "FUNDED_DATE",
+        "LOAN_ID"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "plsql:PKG_LENDING.GET_PAYOFF_AMOUNT",
+      "Provenance": {
+        "File": "database/plsql/pkg_lending.sql",
+        "Line": 63,
+        "Matcher": "S5.PlSqlEmbeddedSql",
+        "Snippet": "SELECT L.FUNDED_DATE INTO v_last_due FROM LOAN L WHERE L.LOAN_ID = p_loan_id"
+      },
+      "Classification": "production",
+      "IsProduction": true
+    },
+    {
+      "Id": "sql:0ce6d0a9",
+      "Kind": "SELECT",
+      "Text": "SELECT NVL(SUM(P.LATE_FEE), 0) INTO v_late_fees FROM PAYMENT P WHERE P.LOAN_ID = p_loan_id",
+      "Tables": [
+        "PAYMENT"
+      ],
+      "Columns": [
+        "LATE_FEE",
+        "LOAN_ID"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "plsql:PKG_LENDING.GET_PAYOFF_AMOUNT",
+      "Provenance": {
+        "File": "database/plsql/pkg_lending.sql",
+        "Line": 71,
+        "Matcher": "S5.PlSqlEmbeddedSql",
+        "Snippet": "SELECT NVL(SUM(P.LATE_FEE), 0) INTO v_late_fees FROM PAYMENT P WHERE P.LOAN_ID = p_loan_id"
+      },
+      "Classification": "production",
+      "IsProduction": true
+    },
+    {
+      "Id": "sql:e5a3cfeb",
+      "Kind": "SELECT",
+      "Text": "SELECT PRINCIPAL, ANNUAL_RATE, TERM_MONTHS, FUNDED_DATE INTO v_principal, v_rate, v_term, v_funded FROM LOAN WHERE LOAN_ID = p_loan_id",
+      "Tables": [
+        "LOAN"
+      ],
+      "Columns": [
+        "PRINCIPAL",
+        "ANNUAL_RATE",
+        "TERM_MONTHS",
+        "FUNDED_DATE",
+        "LOAN_ID"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "plsql:BUILD_SCHEDULE",
+      "Provenance": {
+        "File": "database/seed/generate_schedules.sql",
+        "Line": 16,
+        "Matcher": "S5.PlSqlEmbeddedSql",
+        "Snippet": "SELECT PRINCIPAL, ANNUAL_RATE, TERM_MONTHS, FUNDED_DATE INTO v_principal, v_rate, v_term, v_funded FROM LOAN WHERE LOAN_ID = p_loan_id"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:2f81bc41",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO PAYMENT_SCHEDULE VALUES ( p_loan_id, p, ADD_MONTHS(v_funded, p), ROUND(v_actual_pmt, 2), v_interest, ROUND(v_princ_part, 2), ROUND(v_balance, 2))",
+      "Tables": [
+        "PAYMENT_SCHEDULE"
+      ],
+      "Columns": [
+        "P"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "plsql:BUILD_SCHEDULE",
+      "Provenance": {
+        "File": "database/seed/generate_schedules.sql",
+        "Line": 38,
+        "Matcher": "S5.PlSqlEmbeddedSql",
+        "Snippet": "INSERT INTO PAYMENT_SCHEDULE VALUES ( p_loan_id, p, ADD_MONTHS(v_funded, p), ROUND(v_actual_pmt, 2), v_interest, ROUND(v_princ_part, 2), ROUND(v_balance, 2))"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:85db16e2",
+      "Kind": "SELECT",
+      "Text": "SELECT LOAN_ID FROM LOAN) LOOP build_schedule(l.LOAN_ID)",
+      "Tables": [
+        "LOAN"
+      ],
+      "Columns": [
+        "LOAN_ID",
+        "LOOP",
+        "BUILD_SCHEDULE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "plsql:BUILD_SCHEDULE",
+      "Provenance": {
+        "File": "database/seed/generate_schedules.sql",
+        "Line": 46,
+        "Matcher": "S5.PlSqlEmbeddedSql",
+        "Snippet": "SELECT LOAN_ID FROM LOAN) LOOP build_schedule(l.LOAN_ID)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:c1738825",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO BORROWER VALUES (1, \u0027ACME INDUSTRIAL SUPPLY LLC\u0027, \u002784-1234567\u0027, 742, 310000.00, 12, DATE \u00272012-03-14\u0027)",
+      "Tables": [
+        "BORROWER"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 3,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO BORROWER VALUES (1, \u0027ACME INDUSTRIAL SUPPLY LLC\u0027, \u002784-1234567\u0027, 742, 310000.00, 12, DATE \u00272012-03-14\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:f5221c02",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO BORROWER VALUES (2, \u0027BLUE HARBOR SEAFOOD CO\u0027, \u002784-2345678\u0027, 688, 145000.00, 7, DATE \u00272015-07-02\u0027)",
+      "Tables": [
+        "BORROWER"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 4,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO BORROWER VALUES (2, \u0027BLUE HARBOR SEAFOOD CO\u0027, \u002784-2345678\u0027, 688, 145000.00, 7, DATE \u00272015-07-02\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:743f1131",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO BORROWER VALUES (3, \u0027CASCADE PRECISION MACHINING\u0027, \u002784-3456789\u0027, 731, 82000.00, 15, DATE \u00272010-11-20\u0027)",
+      "Tables": [
+        "BORROWER"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 5,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO BORROWER VALUES (3, \u0027CASCADE PRECISION MACHINING\u0027, \u002784-3456789\u0027, 731, 82000.00, 15, DATE \u00272010-11-20\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:929172e2",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO BORROWER VALUES (4, \u0027DELTA LOGISTICS PARTNERS\u0027, \u002784-4567890\u0027, 655, 21000.00, 3, DATE \u00272019-01-08\u0027)",
+      "Tables": [
+        "BORROWER"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 6,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO BORROWER VALUES (4, \u0027DELTA LOGISTICS PARTNERS\u0027, \u002784-4567890\u0027, 655, 21000.00, 3, DATE \u00272019-01-08\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:ea136378",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO BORROWER VALUES (5, \u0027EVERGREEN DENTAL GROUP\u0027, \u002784-5678901\u0027, 778, 505000.00, 9, DATE \u00272013-05-30\u0027)",
+      "Tables": [
+        "BORROWER"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 7,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO BORROWER VALUES (5, \u0027EVERGREEN DENTAL GROUP\u0027, \u002784-5678901\u0027, 778, 505000.00, 9, DATE \u00272013-05-30\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:1bb82d3e",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO BORROWER VALUES (6, \u0027FOUNDRY COFFEE ROASTERS\u0027, \u002784-6789012\u0027, 631, 12000.00, 4, DATE \u00272020-09-17\u0027)",
+      "Tables": [
+        "BORROWER"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 8,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO BORROWER VALUES (6, \u0027FOUNDRY COFFEE ROASTERS\u0027, \u002784-6789012\u0027, 631, 12000.00, 4, DATE \u00272020-09-17\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:d093a37b",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO BORROWER VALUES (7, \u0027GRANITE PEAK CONSTRUCTION\u0027, \u002784-7890123\u0027, 702, 96000.00, 18, DATE \u00272008-02-25\u0027)",
+      "Tables": [
+        "BORROWER"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 9,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO BORROWER VALUES (7, \u0027GRANITE PEAK CONSTRUCTION\u0027, \u002784-7890123\u0027, 702, 96000.00, 18, DATE \u00272008-02-25\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:8e14f662",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO BORROWER VALUES (8, \u0027HARBORLIGHT MARINE SERVICES\u0027, \u002784-8901234\u0027, 664, 54000.00, 6, DATE \u00272016-10-04\u0027)",
+      "Tables": [
+        "BORROWER"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 10,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO BORROWER VALUES (8, \u0027HARBORLIGHT MARINE SERVICES\u0027, \u002784-8901234\u0027, 664, 54000.00, 6, DATE \u00272016-10-04\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:6a4225e4",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO LOAN_APPLICATION VALUES (1, 1, \u0027TERM\u0027, 450000.00, 84, 742, 0.3120, 0.7200, \u0027FUNDED\u0027, DATE \u00272021-04-12\u0027)",
+      "Tables": [
+        "LOAN_APPLICATION"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 12,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO LOAN_APPLICATION VALUES (1, 1, \u0027TERM\u0027, 450000.00, 84, 742, 0.3120, 0.7200, \u0027FUNDED\u0027, DATE \u00272021-04-12\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:7b1de13d",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO LOAN_APPLICATION VALUES (2, 2, \u0027EQUIP\u0027, 175000.00, 60, 688, 0.3810, 0.8100, \u0027FUNDED\u0027, DATE \u00272022-01-19\u0027)",
+      "Tables": [
+        "LOAN_APPLICATION"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 13,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO LOAN_APPLICATION VALUES (2, 2, \u0027EQUIP\u0027, 175000.00, 60, 688, 0.3810, 0.8100, \u0027FUNDED\u0027, DATE \u00272022-01-19\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:35feb204",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO LOAN_APPLICATION VALUES (3, 3, \u0027TERM\u0027, 820000.00, 120, 731, 0.2950, 0.6400, \u0027FUNDED\u0027, DATE \u00272020-08-03\u0027)",
+      "Tables": [
+        "LOAN_APPLICATION"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 14,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO LOAN_APPLICATION VALUES (3, 3, \u0027TERM\u0027, 820000.00, 120, 731, 0.2950, 0.6400, \u0027FUNDED\u0027, DATE \u00272020-08-03\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:aa159cf2",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO LOAN_APPLICATION VALUES (4, 5, \u0027LOC\u0027, 250000.00, 36, 778, 0.2210, 0.5500, \u0027FUNDED\u0027, DATE \u00272023-02-27\u0027)",
+      "Tables": [
+        "LOAN_APPLICATION"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 15,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO LOAN_APPLICATION VALUES (4, 5, \u0027LOC\u0027, 250000.00, 36, 778, 0.2210, 0.5500, \u0027FUNDED\u0027, DATE \u00272023-02-27\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:21e4ce77",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO LOAN_APPLICATION VALUES (5, 7, \u0027EQUIP\u0027, 310000.00, 72, 702, 0.4020, 0.7900, \u0027FUNDED\u0027, DATE \u00272021-11-15\u0027)",
+      "Tables": [
+        "LOAN_APPLICATION"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 16,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO LOAN_APPLICATION VALUES (5, 7, \u0027EQUIP\u0027, 310000.00, 72, 702, 0.4020, 0.7900, \u0027FUNDED\u0027, DATE \u00272021-11-15\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:cc0d9841",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO LOAN_APPLICATION VALUES (6, 4, \u0027TERM\u0027, 95000.00, 48, 655, 0.4380, 0.8800, \u0027DECLINED\u0027, DATE \u00272023-06-08\u0027)",
+      "Tables": [
+        "LOAN_APPLICATION"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 17,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO LOAN_APPLICATION VALUES (6, 4, \u0027TERM\u0027, 95000.00, 48, 655, 0.4380, 0.8800, \u0027DECLINED\u0027, DATE \u00272023-06-08\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:60af3606",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO LOAN_APPLICATION VALUES (7, 8, \u0027TERM\u0027, 140000.00, 60, 664, 0.3650, 0.8300, \u0027SUBMITTED\u0027, DATE \u00272024-01-22\u0027)",
+      "Tables": [
+        "LOAN_APPLICATION"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 18,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO LOAN_APPLICATION VALUES (7, 8, \u0027TERM\u0027, 140000.00, 60, 664, 0.3650, 0.8300, \u0027SUBMITTED\u0027, DATE \u00272024-01-22\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:84605061",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO LOAN VALUES (1, 1, 1, \u0027TERM\u0027, 450000.00, 7.25, 84, 4500.00, DATE \u00272021-04-30\u0027, \u0027ACTIVE\u0027)",
+      "Tables": [
+        "LOAN"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 20,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO LOAN VALUES (1, 1, 1, \u0027TERM\u0027, 450000.00, 7.25, 84, 4500.00, DATE \u00272021-04-30\u0027, \u0027ACTIVE\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:cbbb5032",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO LOAN VALUES (2, 2, 2, \u0027EQUIP\u0027, 175000.00, 8.15, 60, 2187.50, DATE \u00272022-02-01\u0027, \u0027ACTIVE\u0027)",
+      "Tables": [
+        "LOAN"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 21,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO LOAN VALUES (2, 2, 2, \u0027EQUIP\u0027, 175000.00, 8.15, 60, 2187.50, DATE \u00272022-02-01\u0027, \u0027ACTIVE\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:c98c097c",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO LOAN VALUES (3, 3, 3, \u0027TERM\u0027, 820000.00, 6.35, 120, 8200.00, DATE \u00272020-08-20\u0027, \u0027ACTIVE\u0027)",
+      "Tables": [
+        "LOAN"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 22,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO LOAN VALUES (3, 3, 3, \u0027TERM\u0027, 820000.00, 6.35, 120, 8200.00, DATE \u00272020-08-20\u0027, \u0027ACTIVE\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:bd5327d9",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO LOAN VALUES (4, 4, 5, \u0027LOC\u0027, 250000.00, 7.00, 36, 1875.00, DATE \u00272023-03-10\u0027, \u0027ACTIVE\u0027)",
+      "Tables": [
+        "LOAN"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 23,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO LOAN VALUES (4, 4, 5, \u0027LOC\u0027, 250000.00, 7.00, 36, 1875.00, DATE \u00272023-03-10\u0027, \u0027ACTIVE\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:3c329eb6",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO LOAN VALUES (5, 5, 7, \u0027EQUIP\u0027, 310000.00, 8.30, 72, 3875.00, DATE \u00272021-12-01\u0027, \u0027ACTIVE\u0027)",
+      "Tables": [
+        "LOAN"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 24,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO LOAN VALUES (5, 5, 7, \u0027EQUIP\u0027, 310000.00, 8.30, 72, 3875.00, DATE \u00272021-12-01\u0027, \u0027ACTIVE\u0027)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:731d9e40",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO PAYMENT VALUES (90001, 2, 1, DATE \u00272022-03-04\u0027, 3563.79, 3, 0.00)",
+      "Tables": [
+        "PAYMENT"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 27,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO PAYMENT VALUES (90001, 2, 1, DATE \u00272022-03-04\u0027, 3563.79, 3, 0.00)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:6cc40647",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO PAYMENT VALUES (90002, 2, 2, DATE \u00272022-04-15\u0027, 3563.79, 14, 150.00)",
+      "Tables": [
+        "PAYMENT"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 28,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO PAYMENT VALUES (90002, 2, 2, DATE \u00272022-04-15\u0027, 3563.79, 14, 150.00)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:14fab1b4",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO PAYMENT VALUES (90003, 2, 3, DATE \u00272022-05-02\u0027, 3563.79, 1, 0.00)",
+      "Tables": [
+        "PAYMENT"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 29,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO PAYMENT VALUES (90003, 2, 3, DATE \u00272022-05-02\u0027, 3563.79, 1, 0.00)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:eb28c254",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO PAYMENT VALUES (90004, 1, 1, DATE \u00272021-06-01\u0027, 6851.30, 0, 0.00)",
+      "Tables": [
+        "PAYMENT"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 30,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO PAYMENT VALUES (90004, 1, 1, DATE \u00272021-06-01\u0027, 6851.30, 0, 0.00)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    },
+    {
+      "Id": "sql:31e1584d",
+      "Kind": "INSERT",
+      "Text": "INSERT INTO PAYMENT VALUES (90005, 1, 2, DATE \u00272021-07-01\u0027, 6851.30, 0, 0.00)",
+      "Tables": [
+        "PAYMENT"
+      ],
+      "Columns": [
+        "DATE"
+      ],
+      "BindVariables": [],
+      "StatusLiterals": [],
+      "SiteId": "script:database/seed/seed_data.sql",
+      "Provenance": {
+        "File": "database/seed/seed_data.sql",
+        "Line": 31,
+        "Matcher": "S6b.SeedScriptDml",
+        "Snippet": "INSERT INTO PAYMENT VALUES (90005, 1, 2, DATE \u00272021-07-01\u0027, 6851.30, 0, 0.00)"
+      },
+      "Classification": "seed-tooling",
+      "IsProduction": false
+    }
+  ],
+  "Schema": [
+    {
+      "Name": "BORROWER",
+      "Columns": [
+        {
+          "Name": "BORROWER_ID",
+          "Type": "NUMBER(10)",
+          "NotNull": false,
+          "CheckValues": []
+        },
+        {
+          "Name": "LEGAL_NAME",
+          "Type": "VARCHAR2(200)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "TAX_ID",
+          "Type": "VARCHAR2(20)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "CREDIT_SCORE",
+          "Type": "NUMBER(4)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "DEPOSIT_BALANCE",
+          "Type": "NUMBER(14,2)",
+          "NotNull": true,
+          "CheckValues": [],
+          "Default": "0"
+        },
+        {
+          "Name": "YEARS_IN_BUSINESS",
+          "Type": "NUMBER(3)",
+          "NotNull": true,
+          "CheckValues": [],
+          "Default": "0"
+        },
+        {
+          "Name": "CREATED_AT",
+          "Type": "DATE",
+          "NotNull": true,
+          "CheckValues": [],
+          "Default": "SYSDATE"
+        }
+      ],
+      "Provenance": {
+        "File": "database/schema.sql",
+        "Line": 4,
+        "Matcher": "S6.CreateTable",
+        "Snippet": "CREATE TABLE BORROWER"
+      }
+    },
+    {
+      "Name": "LOAN_APPLICATION",
+      "Columns": [
+        {
+          "Name": "APP_ID",
+          "Type": "NUMBER(10)",
+          "NotNull": false,
+          "CheckValues": []
+        },
+        {
+          "Name": "BORROWER_ID",
+          "Type": "NUMBER(10)",
+          "NotNull": true,
+          "References": "BORROWER(BORROWER_ID)",
+          "CheckValues": []
+        },
+        {
+          "Name": "PRODUCT_TYPE",
+          "Type": "VARCHAR2(10)",
+          "NotNull": true,
+          "CheckValues": [
+            "TERM",
+            "LOC",
+            "EQUIP"
+          ]
+        },
+        {
+          "Name": "AMOUNT",
+          "Type": "NUMBER(14,2)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "TERM_MONTHS",
+          "Type": "NUMBER(4)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "CREDIT_SCORE",
+          "Type": "NUMBER(4)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "DTI",
+          "Type": "NUMBER(6,4)",
+          "NotNull": false,
+          "CheckValues": []
+        },
+        {
+          "Name": "LTV",
+          "Type": "NUMBER(6,4)",
+          "NotNull": false,
+          "CheckValues": []
+        },
+        {
+          "Name": "STATUS",
+          "Type": "VARCHAR2(20)",
+          "NotNull": true,
+          "CheckValues": [],
+          "Default": "\u0027SUBMITTED\u0027"
+        },
+        {
+          "Name": "CREATED_AT",
+          "Type": "DATE",
+          "NotNull": true,
+          "CheckValues": [],
+          "Default": "SYSDATE"
+        }
+      ],
+      "Provenance": {
+        "File": "database/schema.sql",
+        "Line": 14,
+        "Matcher": "S6.CreateTable",
+        "Snippet": "CREATE TABLE LOAN_APPLICATION"
+      }
+    },
+    {
+      "Name": "LOAN",
+      "Columns": [
+        {
+          "Name": "LOAN_ID",
+          "Type": "NUMBER(10)",
+          "NotNull": false,
+          "CheckValues": []
+        },
+        {
+          "Name": "APP_ID",
+          "Type": "NUMBER(10)",
+          "NotNull": false,
+          "References": "LOAN_APPLICATION(APP_ID)",
+          "CheckValues": []
+        },
+        {
+          "Name": "BORROWER_ID",
+          "Type": "NUMBER(10)",
+          "NotNull": true,
+          "References": "BORROWER(BORROWER_ID)",
+          "CheckValues": []
+        },
+        {
+          "Name": "PRODUCT_TYPE",
+          "Type": "VARCHAR2(10)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "PRINCIPAL",
+          "Type": "NUMBER(14,2)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "ANNUAL_RATE",
+          "Type": "NUMBER(6,3)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "TERM_MONTHS",
+          "Type": "NUMBER(4)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "ORIG_FEE",
+          "Type": "NUMBER(12,2)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "FUNDED_DATE",
+          "Type": "DATE",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "STATUS",
+          "Type": "VARCHAR2(20)",
+          "NotNull": true,
+          "CheckValues": [],
+          "Default": "\u0027ACTIVE\u0027"
+        }
+      ],
+      "Provenance": {
+        "File": "database/schema.sql",
+        "Line": 27,
+        "Matcher": "S6.CreateTable",
+        "Snippet": "CREATE TABLE LOAN"
+      }
+    },
+    {
+      "Name": "PAYMENT_SCHEDULE",
+      "Columns": [
+        {
+          "Name": "LOAN_ID",
+          "Type": "NUMBER(10)",
+          "NotNull": true,
+          "References": "LOAN(LOAN_ID)",
+          "CheckValues": []
+        },
+        {
+          "Name": "PERIOD_NO",
+          "Type": "NUMBER(4)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "DUE_DATE",
+          "Type": "DATE",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "PAYMENT_AMT",
+          "Type": "NUMBER(12,2)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "INTEREST_AMT",
+          "Type": "NUMBER(12,2)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "PRINCIPAL_AMT",
+          "Type": "NUMBER(12,2)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "BALANCE_AFTER",
+          "Type": "NUMBER(14,2)",
+          "NotNull": true,
+          "CheckValues": []
+        }
+      ],
+      "Provenance": {
+        "File": "database/schema.sql",
+        "Line": 40,
+        "Matcher": "S6.CreateTable",
+        "Snippet": "CREATE TABLE PAYMENT_SCHEDULE"
+      }
+    },
+    {
+      "Name": "PAYMENT",
+      "Columns": [
+        {
+          "Name": "PAYMENT_ID",
+          "Type": "NUMBER(10)",
+          "NotNull": false,
+          "CheckValues": []
+        },
+        {
+          "Name": "LOAN_ID",
+          "Type": "NUMBER(10)",
+          "NotNull": true,
+          "References": "LOAN(LOAN_ID)",
+          "CheckValues": []
+        },
+        {
+          "Name": "PERIOD_NO",
+          "Type": "NUMBER(4)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "PAID_DATE",
+          "Type": "DATE",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "AMOUNT",
+          "Type": "NUMBER(12,2)",
+          "NotNull": true,
+          "CheckValues": []
+        },
+        {
+          "Name": "DAYS_LATE",
+          "Type": "NUMBER(4)",
+          "NotNull": true,
+          "CheckValues": [],
+          "Default": "0"
+        },
+        {
+          "Name": "LATE_FEE",
+          "Type": "NUMBER(10,2)",
+          "NotNull": true,
+          "CheckValues": [],
+          "Default": "0"
+        }
+      ],
+      "Provenance": {
+        "File": "database/schema.sql",
+        "Line": 51,
+        "Matcher": "S6.CreateTable",
+        "Snippet": "CREATE TABLE PAYMENT"
+      }
+    }
+  ],
+  "Equivalence": [
+    {
+      "Id": "EQ-a54d6c56",
+      "Verdict": "divergent",
+      "LeftRuleId": "BR-PRIC-03888b15",
+      "RightRuleId": "BR-PRIC-1ddf4124",
+      "Summary": "LoanCalculator.GetRiskSpread and LoanCalculator.GetLtvAdjustment share thresholds {0.00, 0.85} but are not the same decision table.",
+      "Differences": [
+        "LoanCalculator.GetRiskSpread thresholds {0.00, 0.35, 0.85, 1.60, 2.75, 640, 680, 720, 760} vs LoanCalculator.GetLtvAdjustment thresholds {-0.15, 0.00, 0.40, 0.60, 0.75, 0.85, 0.90}",
+        "result columns differ: [0.00m, 0.35m, 0.85m, 1.60m, 2.75m] vs [-0.15m, 0.00m, 0.40m, 0.90m]"
+      ]
+    },
+    {
+      "Id": "EQ-e59a875a",
+      "Verdict": "divergent",
+      "LeftRuleId": "BR-PRIC-1ddf4124",
+      "RightRuleId": "BR-ELIG-7b8d2e2c",
+      "Summary": "LoanCalculator.GetLtvAdjustment and LoanApplicationForm.btnSubmit_Click share thresholds {0.85, 0.90} but are not the same decision table.",
+      "Differences": [
+        "LoanCalculator.GetLtvAdjustment thresholds {-0.15, 0.00, 0.40, 0.60, 0.75, 0.85, 0.90} vs LoanApplicationForm.btnSubmit_Click thresholds {0.80, 0.85, 0.90}",
+        "result columns differ: [-0.15m, 0.00m, 0.40m, 0.90m] vs [0.90m, 0.85m, 0.80m]"
+      ]
+    },
+    {
+      "Id": "EQ-c90fca39",
+      "Verdict": "candidate-clone",
+      "LeftRuleId": "database/seed/generate_schedules.sql",
+      "RightRuleId": "database/plsql/pkg_lending.sql",
+      "Summary": "Normalised arithmetic signatures match at 77 % across database/seed/generate_schedules.sql and database/plsql/pkg_lending.sql.",
+      "Differences": [
+        "database/seed/generate_schedules.sql: -----///**\u002B/\u002B-*-\u002B-/^R",
+        "database/plsql/pkg_lending.sql: ----/---*--\u002B--/\u002B*/*-/\u002B\u002B/R"
+      ]
+    }
+  ]
+}

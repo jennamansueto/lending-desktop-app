@@ -61,3 +61,28 @@ Generates `parity/golden/*.json` — the behavioral contract (rule ID → input 
 | Pricing | base rate, risk spread, LTV adjustment, relationship discount, rate floor/ceiling, origination fees | `Core/LoanCalculator.cs` |
 | Amortization | annuity payment, per-period rounding, final-payment drift absorption | `Core/LoanCalculator.cs` |
 | Servicing | late fee (grace/percent/min/cap), payoff quote (accrued interest + fees) | `database/plsql/pkg_lending.sql` |
+
+## Discovery pipeline
+
+Deterministic inventory and journey reconstruction over this solution, used to plan the migration to PostgreSQL + .NET 8 + Temporal + React. It reads the code, not a description of it: Roslyn for C#, a PL/SQL extractor for the package body, and Oracle itself for the rules that only exist in the database.
+
+```bash
+docker compose up -d && ./database/setup-db.sh   # required for runtime (E6) evidence
+./tools/ServicingParityProbe/probe.sh            # executes PKG_LENDING over a boundary matrix
+dotnet run --project tools/DiscoveryPipeline -- .
+```
+
+Artifacts land in `discovery/`. `discovery/adjudication.json` records human decisions on candidate edges and is preserved across reruns; `discovery/run-diff.md` shows what each rerun changed.
+
+| Artifact | Answers |
+|---|---|
+| `slice-boundary.md` | what can migrate first, and what must not move yet |
+| `unresolved-register.md` | every question the code cannot answer, with an owner |
+| `journey-graph.md` | typed, evidence-classed flow graph and end-to-end paths |
+| `traceability.md` | rule → journey → golden record → blocking question |
+| `matrices.md` | screen × table, table × writer (application vs seed/setup) |
+| `rule-catalogue.md`, `duplicated-rules.md` | located rules and divergent copies of the same rule |
+| `runtime-evidence.md` | observed behaviour of the PL/SQL rules |
+| `sweep-log.md` | every sweep, its matcher, and its hit count including zeros |
+
+Design notes and the adaptation from the generic methodology: `docs/discovery-methodology-adaptation.md`.
