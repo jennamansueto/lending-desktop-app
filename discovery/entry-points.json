@@ -1,0 +1,86 @@
+[
+  {
+    "Channel": "process-start",
+    "MethodId": "method:Program.Main",
+    "NodeId": "screen:MainForm",
+    "Owner": "Program",
+    "Provenance": {
+      "File": "src/LendingDesk/Program.cs",
+      "Line": 9,
+      "Matcher": "A1.ProcessEntryPoint",
+      "Snippet": "static void Main"
+    }
+  },
+  {
+    "Channel": "process-start",
+    "MethodId": "method:Program.Main",
+    "NodeId": "screen:MainForm",
+    "Owner": "Program",
+    "Provenance": {
+      "File": "tools/ParityCorpusGenerator/Program.cs",
+      "Line": 19,
+      "Matcher": "A1.ProcessEntryPoint",
+      "Snippet": "static void Main"
+    }
+  },
+  {
+    "Channel": "fat-client screen",
+    "MethodId": "method:BorrowerLookupForm..ctor",
+    "NodeId": "screen:BorrowerLookupForm",
+    "Owner": "LendingDesk",
+    "Provenance": {
+      "File": "src/LendingDesk/Forms/BorrowerLookupForm.cs",
+      "Line": 9,
+      "Matcher": "S1.FormDerivedClass",
+      "Snippet": "class BorrowerLookupForm : Form"
+    }
+  },
+  {
+    "Channel": "fat-client screen",
+    "MethodId": "method:LoanApplicationForm..ctor",
+    "NodeId": "screen:LoanApplicationForm",
+    "Owner": "LendingDesk",
+    "Provenance": {
+      "File": "src/LendingDesk/Forms/LoanApplicationForm.cs",
+      "Line": 9,
+      "Matcher": "S1.FormDerivedClass",
+      "Snippet": "class LoanApplicationForm : Form"
+    }
+  },
+  {
+    "Channel": "fat-client screen",
+    "MethodId": "method:MainForm..ctor",
+    "NodeId": "screen:MainForm",
+    "Owner": "LendingDesk",
+    "Provenance": {
+      "File": "src/LendingDesk/Forms/MainForm.cs",
+      "Line": 7,
+      "Matcher": "S1.FormDerivedClass",
+      "Snippet": "class MainForm : Form"
+    }
+  },
+  {
+    "Channel": "fat-client screen",
+    "MethodId": "method:PricingForm..ctor",
+    "NodeId": "screen:PricingForm",
+    "Owner": "LendingDesk",
+    "Provenance": {
+      "File": "src/LendingDesk/Forms/PricingForm.cs",
+      "Line": 9,
+      "Matcher": "S1.FormDerivedClass",
+      "Snippet": "class PricingForm : Form"
+    }
+  },
+  {
+    "Channel": "fat-client screen",
+    "MethodId": "method:StatementsForm..ctor",
+    "NodeId": "screen:StatementsForm",
+    "Owner": "LendingDesk",
+    "Provenance": {
+      "File": "src/LendingDesk/Forms/StatementsForm.cs",
+      "Line": 11,
+      "Matcher": "S1.FormDerivedClass",
+      "Snippet": "class StatementsForm : Form"
+    }
+  }
+]

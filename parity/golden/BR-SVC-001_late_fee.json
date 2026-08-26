@@ -1,0 +1,642 @@
+[
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 100,
+      "daysLate": 0
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 100,
+      "daysLate": 1
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 100,
+      "daysLate": 9
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 100,
+      "daysLate": 10
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 100,
+      "daysLate": 11
+    },
+    "expected": 25
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 100,
+      "daysLate": 30
+    },
+    "expected": 25
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 100,
+      "daysLate": 90
+    },
+    "expected": 25
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 100,
+      "daysLate": 365
+    },
+    "expected": 25
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 400,
+      "daysLate": 0
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 400,
+      "daysLate": 1
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 400,
+      "daysLate": 9
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 400,
+      "daysLate": 10
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 400,
+      "daysLate": 11
+    },
+    "expected": 25
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 400,
+      "daysLate": 30
+    },
+    "expected": 25
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 400,
+      "daysLate": 90
+    },
+    "expected": 25
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 400,
+      "daysLate": 365
+    },
+    "expected": 25
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 500,
+      "daysLate": 0
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 500,
+      "daysLate": 1
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 500,
+      "daysLate": 9
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 500,
+      "daysLate": 10
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 500,
+      "daysLate": 11
+    },
+    "expected": 25
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 500,
+      "daysLate": 30
+    },
+    "expected": 25
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 500,
+      "daysLate": 90
+    },
+    "expected": 25
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 500,
+      "daysLate": 365
+    },
+    "expected": 25
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 501,
+      "daysLate": 0
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 501,
+      "daysLate": 1
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 501,
+      "daysLate": 9
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 501,
+      "daysLate": 10
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 501,
+      "daysLate": 11
+    },
+    "expected": 25.05
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 501,
+      "daysLate": 30
+    },
+    "expected": 25.05
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 501,
+      "daysLate": 90
+    },
+    "expected": 25.05
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 501,
+      "daysLate": 365
+    },
+    "expected": 25.05
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 1000,
+      "daysLate": 0
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 1000,
+      "daysLate": 1
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 1000,
+      "daysLate": 9
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 1000,
+      "daysLate": 10
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 1000,
+      "daysLate": 11
+    },
+    "expected": 50
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 1000,
+      "daysLate": 30
+    },
+    "expected": 50
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 1000,
+      "daysLate": 90
+    },
+    "expected": 50
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 1000,
+      "daysLate": 365
+    },
+    "expected": 50
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 2500,
+      "daysLate": 0
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 2500,
+      "daysLate": 1
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 2500,
+      "daysLate": 9
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 2500,
+      "daysLate": 10
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 2500,
+      "daysLate": 11
+    },
+    "expected": 125
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 2500,
+      "daysLate": 30
+    },
+    "expected": 125
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 2500,
+      "daysLate": 90
+    },
+    "expected": 125
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 2500,
+      "daysLate": 365
+    },
+    "expected": 125
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3000,
+      "daysLate": 0
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3000,
+      "daysLate": 1
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3000,
+      "daysLate": 9
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3000,
+      "daysLate": 10
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3000,
+      "daysLate": 11
+    },
+    "expected": 150
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3000,
+      "daysLate": 30
+    },
+    "expected": 150
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3000,
+      "daysLate": 90
+    },
+    "expected": 150
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3000,
+      "daysLate": 365
+    },
+    "expected": 150
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3001,
+      "daysLate": 0
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3001,
+      "daysLate": 1
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3001,
+      "daysLate": 9
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3001,
+      "daysLate": 10
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3001,
+      "daysLate": 11
+    },
+    "expected": 150
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3001,
+      "daysLate": 30
+    },
+    "expected": 150
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3001,
+      "daysLate": 90
+    },
+    "expected": 150
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 3001,
+      "daysLate": 365
+    },
+    "expected": 150
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 12500,
+      "daysLate": 0
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 12500,
+      "daysLate": 1
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 12500,
+      "daysLate": 9
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 12500,
+      "daysLate": 10
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 12500,
+      "daysLate": 11
+    },
+    "expected": 150
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 12500,
+      "daysLate": 30
+    },
+    "expected": 150
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 12500,
+      "daysLate": 90
+    },
+    "expected": 150
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 12500,
+      "daysLate": 365
+    },
+    "expected": 150
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 50000,
+      "daysLate": 0
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 50000,
+      "daysLate": 1
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 50000,
+      "daysLate": 9
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 50000,
+      "daysLate": 10
+    },
+    "expected": 0
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 50000,
+      "daysLate": 11
+    },
+    "expected": 150
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 50000,
+      "daysLate": 30
+    },
+    "expected": 150
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 50000,
+      "daysLate": 90
+    },
+    "expected": 150
+  },
+  {
+    "ruleId": "BR-SVC-001",
+    "input": {
+      "paymentAmount": 50000,
+      "daysLate": 365
+    },
+    "expected": 150
+  }
+]

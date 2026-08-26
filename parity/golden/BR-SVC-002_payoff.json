@@ -1,0 +1,162 @@
+[
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 1,
+      "asOfDate": "2021-04-30"
+    },
+    "expected": 450000
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 1,
+      "asOfDate": "2021-05-30"
+    },
+    "expected": 452681.51
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 1,
+      "asOfDate": "2021-10-27"
+    },
+    "expected": 431410.01
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 1,
+      "asOfDate": "2022-04-30"
+    },
+    "expected": 398783.37
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 2,
+      "asOfDate": "2022-02-01"
+    },
+    "expected": 175150
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 2,
+      "asOfDate": "2022-03-03"
+    },
+    "expected": 172854.68
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 2,
+      "asOfDate": "2022-07-31"
+    },
+    "expected": 164217.44
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 2,
+      "asOfDate": "2023-02-01"
+    },
+    "expected": 145593.22
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 3,
+      "asOfDate": "2020-08-20"
+    },
+    "expected": 820000
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 3,
+      "asOfDate": "2020-09-19"
+    },
+    "expected": 824279.73
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 3,
+      "asOfDate": "2021-02-16"
+    },
+    "expected": 798927.56
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 3,
+      "asOfDate": "2021-08-20"
+    },
+    "expected": 759343.19
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 4,
+      "asOfDate": "2023-03-10"
+    },
+    "expected": 250000
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 4,
+      "asOfDate": "2023-04-09"
+    },
+    "expected": 251438.36
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 4,
+      "asOfDate": "2023-09-06"
+    },
+    "expected": 219458.48
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 4,
+      "asOfDate": "2024-03-09"
+    },
+    "expected": 180047.07
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 5,
+      "asOfDate": "2021-12-01"
+    },
+    "expected": 310000
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 5,
+      "asOfDate": "2021-12-31"
+    },
+    "expected": 312114.79
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 5,
+      "asOfDate": "2022-05-30"
+    },
+    "expected": 295017.05
+  },
+  {
+    "ruleId": "BR-SVC-002",
+    "input": {
+      "loanId": 5,
+      "asOfDate": "2022-12-01"
+    },
+    "expected": 268401.2
+  }
+]
