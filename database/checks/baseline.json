@@ -1,0 +1,99 @@
+{
+  "algorithm_version": 1,
+  "source": "oracle",
+  "schema": "LENDING",
+  "hash": "sha256",
+  "tables": {
+    "BORROWER": {
+      "row_count": 8,
+      "column_sums": {
+        "BORROWER_ID": "36",
+        "CREDIT_SCORE": "5591",
+        "DEPOSIT_BALANCE": "1225000.00",
+        "YEARS_IN_BUSINESS": "74"
+      },
+      "row_hash_sum": "5766579804728249198",
+      "table_hash": "f3d7e0efbf8d10dc63abdf1dd78babdd15958f3ec8c772e73f3738fd33b180b4"
+    },
+    "LOAN_APPLICATION": {
+      "row_count": 7,
+      "column_sums": {
+        "APP_ID": "28",
+        "BORROWER_ID": "30",
+        "AMOUNT": "2240000.00",
+        "TERM_MONTHS": "480",
+        "CREDIT_SCORE": "4960",
+        "DTI": "2.4140",
+        "LTV": "5.2200"
+      },
+      "row_hash_sum": "4136514167874847976",
+      "table_hash": "a2f988bc76a0a579825f6affe4b81c4ff1235d3d480e6aa0301794a62ffc69b5"
+    },
+    "LOAN": {
+      "row_count": 5,
+      "column_sums": {
+        "LOAN_ID": "15",
+        "APP_ID": "15",
+        "BORROWER_ID": "18",
+        "PRINCIPAL": "2005000.00",
+        "ANNUAL_RATE": "37.050",
+        "TERM_MONTHS": "372",
+        "ORIG_FEE": "20637.50"
+      },
+      "row_hash_sum": "3654257538860189711",
+      "table_hash": "7c8bfab5ba77822dcc02880ea704102443ad4cbfb11be8ba753a30480ae2b0b2"
+    },
+    "PAYMENT_SCHEDULE": {
+      "row_count": 372,
+      "column_sums": {
+        "LOAN_ID": "1068",
+        "PERIOD_NO": "15954",
+        "PAYMENT_AMT": "2571120.98",
+        "INTEREST_AMT": "566120.98",
+        "PRINCIPAL_AMT": "2005000.00",
+        "BALANCE_AFTER": "96183113.62"
+      },
+      "row_hash_sum": "215121777415346679858",
+      "table_hash": "11864c02045ab578aef9f583344184a3c6d1b2ec71ab5ecc9002012660786081"
+    },
+    "PAYMENT": {
+      "row_count": 5,
+      "column_sums": {
+        "PAYMENT_ID": "450015",
+        "LOAN_ID": "8",
+        "PERIOD_NO": "9",
+        "AMOUNT": "24393.97",
+        "DAYS_LATE": "18",
+        "LATE_FEE": "150.00"
+      },
+      "row_hash_sum": "2440008913594436805",
+      "table_hash": "9515d4adf53bb08c28360f8f3f27372a862948bdef228822ad5b9434e2ab8925"
+    }
+  },
+  "sequences": {
+    "SEQ_LOAN": {
+      "last_number": 5000,
+      "increment_by": 1,
+      "min_value": "1",
+      "max_value": "9999999999999999999999999999",
+      "cycle": false,
+      "cache_size": 20
+    },
+    "SEQ_LOAN_APPLICATION": {
+      "last_number": 1000,
+      "increment_by": 1,
+      "min_value": "1",
+      "max_value": "9999999999999999999999999999",
+      "cycle": false,
+      "cache_size": 20
+    },
+    "SEQ_PAYMENT": {
+      "last_number": 90000,
+      "increment_by": 1,
+      "min_value": "1",
+      "max_value": "9999999999999999999999999999",
+      "cycle": false,
+      "cache_size": 20
+    }
+  }
+}
