@@ -30,7 +30,29 @@ namespace Contoso.LendingDesk.ParityCorpus
             WriteCorpus(outDir, "BR-AMT-001_monthly_payment.json", GenMonthlyPayment());
             WriteCorpus(outDir, "BR-AMT-002_amortization_schedule.json", GenSchedules());
 
+            var eligibility = Eligibility.Generate();
+            WriteCorpus(outDir, "BR-ELG-001_amount_minimum.json", eligibility["BR-ELG-001"]);
+            WriteCorpus(outDir, "BR-ELG-002_amount_maximum.json", eligibility["BR-ELG-002"]);
+            WriteCorpus(outDir, "BR-ELG-003_term_limits.json", eligibility["BR-ELG-003"]);
+            WriteCorpus(outDir, "BR-ELG-004_minimum_credit_score.json", eligibility["BR-ELG-004"]);
+            WriteCorpus(outDir, "BR-ELG-005_dti_cap.json", eligibility["BR-ELG-005"]);
+            WriteCorpus(outDir, "BR-ELG-006_collateral_required.json", eligibility["BR-ELG-006"]);
+            WriteCorpus(outDir, "BR-ELG-007_ltv_cap.json", eligibility["BR-ELG-007"]);
+            WriteCorpus(outDir, "BR-ELG-008_years_in_business.json", eligibility["BR-ELG-008"]);
+            WriteCorpus(outDir, "BR-ELG-009_approval_result.json", eligibility["BR-ELG-009"]);
+
+            WriteCorpus(outDir, "BR-PQL-001_prequalification_hint.json", Prequalification.Generate());
+
+            // Servicing rules execute inside Oracle; the database must be up and seeded.
+            WriteCorpus(outDir, "BR-SVC-001_late_fee.json", Servicing.GenerateLateFee());
+            WriteCorpus(outDir, "BR-SVC-002_payoff_quote.json", Servicing.GeneratePayoff());
+
             Console.WriteLine("Parity corpus written to " + Path.GetFullPath(outDir));
+
+            // ODP.NET keeps a pool-manager thread alive; under mono it faults while the
+            // runtime tears down, so exit explicitly once every file is on disk.
+            Console.Out.Flush();
+            Environment.Exit(0);
         }
 
         private static void WriteCorpus(string dir, string file, object records)
